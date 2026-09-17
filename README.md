@@ -1,0 +1,43 @@
+# A01 / B01 E2 需求与接口契约
+
+本目录仅包含 PPT 要求的 E2 设计材料。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义任务模型、接口、样例和设计记录，不要求部署API，也不把样例当作真实工具结果。
+
+## 研究对象
+
+- 项目：`https://github.com/clibs/clib.git`
+- C0：`29b81162e796c6efa45d2ad42db8b191a04f771f`
+- C1：`2e8f12fe76f21fb5f0fb09338f06743a17a7592e`
+- C2：`99a5d33a1b597267b22374edd5b0eef9ce3d1275`
+- 配置：`ubuntu22.04-gcc-make-default`
+- 构建：`make clean && make -j2`
+- 验证：`./clib -V`，E3真实执行时补充`make test`
+
+## 文件
+
+| 文件 | 用途 |
+|---|---|
+| `INTERFACE.md` | 四服务输入输出、交接文件、状态与错误码 |
+| `task.schema.json` | 四类异步任务统一Schema |
+| `contract-examples.json` | 请求、响应、错误和Artifact样例 |
+| `ADR.md` | 架构决策记录 |
+| `BACKLOG.md` | 任务、责任组、产物和验收条件 |
+| `AI_USAGE.md` | AI建议、人工判断和验证 |
+| `CONTRIBUTIONS.md` | A组和B组工作划分 |
+| `validate.py` | PPT要求的有效/无效样例检查 |
+| `requirements.txt` | 校验依赖 |
+
+## 验证
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 validate.py
+```
+
+预期结果：四类请求和响应通过；未知任务类型、缺少baseline、REPAIR输入RD均被拒绝；检测到MD仍是`SUCCEEDED`。
+
+## 当前状态
+
+- E2文档和契约样例完整。
+- Git仓库已初始化，但没有commit。
+- DRAFT、BuildChecker、EChecker、MDFixer真实运行属于E3后续任务。
+

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A01/B01 E2 asynchronous job",
+  "oneOf": [
+    { "$ref": "#/$defs/createRequest" },
+    { "$ref": "#/$defs/jobRecord" }
+  ],
+  "$defs": {
+    "jobType": {
+      "enum": ["DRAFT", "FULL_CHECK", "INCREMENTAL_CHECK", "REPAIR"]
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "commit"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "draftInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "configuration_id", "build_command", "verify_command", "max_iterations"],
+      "properties": {
+        "repository": { "$ref": "#/$defs/repository" },
+        "configuration_id": { "type": "string" },
+        "build_command": { "type": "string", "minLength": 1 },
+        "verify_command": { "type": "string", "minLength": 1 },
+        "max_iterations": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "fullInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "configuration_id", "image_uri", "clean_build_command"],
+      "properties": {
+        "repository": { "$ref": "#/$defs/repository" },
+        "configuration_id": { "type": "string" },
+        "image_uri": { "type": "string", "pattern": "^oci://" },
+        "clean_build_command": { "type": "string", "minLength": 1 }
+      }
+    },
+    "incrementalInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "base_commit", "configuration_id", "baseline", "build_command"],
+      "properties": {
+        "repository": { "$ref": "#/$defs/repository" },
+        "base_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "configuration_id": { "type": "string" },
+        "baseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["actual_graph_uri", "commit", "configuration_id"],
+          "properties": {
+            "actual_graph_uri": { "type": "string", "pattern": "^artifact://" },
+            "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+            "configuration_id": { "type": "string" }
+          }
+        },
+        "build_command": { "type": "string", "minLength": 1 }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_id", "type", "target", "dependency", "commit", "review_status", "evidence_uri"],
+      "properties": {
+        "finding_id": { "type": "string" },
+        "type": { "const": "MISSING" },
+        "target": { "type": "string" },
+        "dependency": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "review_status": { "const": "CONFIRMED" },
+        "evidence_uri": { "type": "string", "pattern": "^artifact://" }
+      }
+    },
+    "repairInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "configuration_id", "report_uri", "build_file", "finding", "build_command", "verify_command"],
+      "properties": {
+        "repository": { "$ref": "#/$defs/repository" },
+        "configuration_id": { "type": "string" },
+        "report_uri": { "type": "string", "pattern": "^artifact://" },
+        "build_file": { "type": "string" },
+        "finding": { "$ref": "#/$defs/finding" },
+        "build_command": { "type": "string" },
+        "verify_command": { "type": "string" }
+      }
+    },
+    "createRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "trace_id", "idempotency_key", "job_type", "input"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "trace_id": { "type": "string" },
+        "idempotency_key": { "type": "string" },
+        "job_type": { "$ref": "#/$defs/jobType" },
+        "input": { "type": "object" }
+      },
+      "allOf": [
+        { "if": { "properties": { "job_type": { "const": "DRAFT" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/draftInput" } } } },
+        { "if": { "properties": { "job_type": { "const": "FULL_CHECK" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/fullInput" } } } },
+        { "if": { "properties": { "job_type": { "const": "INCREMENTAL_CHECK" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/incrementalInput" } } } },
+        { "if": { "properties": { "job_type": { "const": "REPAIR" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/repairInput" } } } }
+      ]
+    },
+    "jobRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "job_id", "trace_id", "job_type", "status", "input", "output", "error"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "job_id": { "type": "string" },
+        "trace_id": { "type": "string" },
+        "job_type": { "$ref": "#/$defs/jobType" },
+        "status": { "enum": ["QUEUED", "RUNNING", "SUCCEEDED", "FAILED", "TIMED_OUT", "CANCELLED"] },
+        "input": { "type": "object" },
+        "output": { "type": ["object", "null"] },
+        "error": { "type": ["object", "null"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "job_type": { "const": "DRAFT" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/draftInput" } } } },
+        { "if": { "properties": { "job_type": { "const": "FULL_CHECK" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/fullInput" } } } },
+        { "if": { "properties": { "job_type": { "const": "INCREMENTAL_CHECK" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/incrementalInput" } } } },
+        { "if": { "properties": { "job_type": { "const": "REPAIR" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/repairInput" } } } },
+        { "if": { "properties": { "status": { "const": "SUCCEEDED" } } }, "then": { "properties": { "output": { "type": "object" }, "error": { "type": "null" } } } },
+        { "if": { "properties": { "status": { "enum": ["FAILED", "TIMED_OUT"] } } }, "then": { "properties": { "error": { "type": "object" } } } }
+      ]
+    }
+  }
+}
+

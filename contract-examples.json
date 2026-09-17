@@ -1,0 +1,148 @@
+{
+  "valid_requests": [
+    {
+      "schema_version": "1.0",
+      "trace_id": "trace-c0",
+      "idempotency_key": "draft-c0-v1",
+      "job_type": "DRAFT",
+      "input": {
+        "repository": { "url": "https://github.com/clibs/clib.git", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f" },
+        "configuration_id": "ubuntu22.04-gcc-make-default",
+        "build_command": "make clean && make -j2",
+        "verify_command": "./clib -V",
+        "max_iterations": 10
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "trace_id": "trace-c0",
+      "idempotency_key": "full-c0-v1",
+      "job_type": "FULL_CHECK",
+      "input": {
+        "repository": { "url": "https://github.com/clibs/clib.git", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f" },
+        "configuration_id": "ubuntu22.04-gcc-make-default",
+        "image_uri": "oci://local/clib:c0",
+        "clean_build_command": "make clean && make -j2"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "trace_id": "trace-c0-c1",
+      "idempotency_key": "incremental-c0-c1-v1",
+      "job_type": "INCREMENTAL_CHECK",
+      "input": {
+        "repository": { "url": "https://github.com/clibs/clib.git", "commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e" },
+        "base_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "configuration_id": "ubuntu22.04-gcc-make-default",
+        "baseline": {
+          "actual_graph_uri": "artifact://pair01/full-c0/actual.json",
+          "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+          "configuration_id": "ubuntu22.04-gcc-make-default"
+        },
+        "build_command": "make -j2"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "trace_id": "trace-c0-repair",
+      "idempotency_key": "repair-c0-md1-v1",
+      "job_type": "REPAIR",
+      "input": {
+        "repository": { "url": "https://github.com/clibs/clib.git", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f" },
+        "configuration_id": "ubuntu22.04-gcc-make-default",
+        "report_uri": "artifact://pair01/full-c0/error-report.json",
+        "build_file": "Makefile",
+        "finding": {
+          "finding_id": "MD-CLIB-001",
+          "type": "MISSING",
+          "target": "clib-configure",
+          "dependency": "src/common/clib-settings.c",
+          "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+          "review_status": "CONFIRMED",
+          "evidence_uri": "artifact://pair01/full-c0/MD-CLIB-001.json"
+        },
+        "build_command": "make clean && make -j2",
+        "verify_command": "./clib -V"
+      }
+    }
+  ],
+  "valid_responses": [
+    {
+      "schema_version": "1.0", "job_id": "job-draft-c0", "trace_id": "trace-c0", "job_type": "DRAFT", "status": "SUCCEEDED",
+      "input": {
+        "repository": { "url": "https://github.com/clibs/clib.git", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f" },
+        "configuration_id": "ubuntu22.04-gcc-make-default", "build_command": "make clean && make -j2", "verify_command": "./clib -V", "max_iterations": 10
+      },
+      "output": { "dockerfile_uri": "artifact://pair01/draft-c0/Dockerfile", "image_uri": "oci://local/clib:c0", "verification": "PASSED" },
+      "error": null
+    },
+    {
+      "schema_version": "1.0", "job_id": "job-full-c0", "trace_id": "trace-c0", "job_type": "FULL_CHECK", "status": "SUCCEEDED",
+      "input": {
+        "repository": { "url": "https://github.com/clibs/clib.git", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f" },
+        "configuration_id": "ubuntu22.04-gcc-make-default", "image_uri": "oci://local/clib:c0", "clean_build_command": "make clean && make -j2"
+      },
+      "output": { "actual_graph_uri": "artifact://pair01/full-c0/actual.json", "declared_graph_uri": "artifact://pair01/full-c0/declared.json", "findings": [{ "type": "MISSING", "target": "clib-configure", "dependency": "src/common/clib-settings.c" }] },
+      "error": null
+    },
+    {
+      "schema_version": "1.0", "job_id": "job-inc-c1", "trace_id": "trace-c0-c1", "job_type": "INCREMENTAL_CHECK", "status": "SUCCEEDED",
+      "input": {
+        "repository": { "url": "https://github.com/clibs/clib.git", "commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e" },
+        "base_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f", "configuration_id": "ubuntu22.04-gcc-make-default",
+        "baseline": { "actual_graph_uri": "artifact://pair01/full-c0/actual.json", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f", "configuration_id": "ubuntu22.04-gcc-make-default" },
+        "build_command": "make -j2"
+      },
+      "output": { "updated_graph_uri": "artifact://pair01/inc-c1/actual.json", "resolved_finding_ids": ["MD-CLIB-001"] },
+      "error": null
+    },
+    {
+      "schema_version": "1.0", "job_id": "job-repair-c0", "trace_id": "trace-c0-repair", "job_type": "REPAIR", "status": "SUCCEEDED",
+      "input": {
+        "repository": { "url": "https://github.com/clibs/clib.git", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f" },
+        "configuration_id": "ubuntu22.04-gcc-make-default", "report_uri": "artifact://pair01/full-c0/error-report.json", "build_file": "Makefile",
+        "finding": { "finding_id": "MD-CLIB-001", "type": "MISSING", "target": "clib-configure", "dependency": "src/common/clib-settings.c", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f", "review_status": "CONFIRMED", "evidence_uri": "artifact://pair01/full-c0/MD-CLIB-001.json" },
+        "build_command": "make clean && make -j2", "verify_command": "./clib -V"
+      },
+      "output": { "patch_uri": "artifact://pair01/repair-c0/fix.patch", "build": "PASSED", "recheck": "PENDING_A_GROUP" },
+      "error": null
+    }
+  ],
+  "invalid_requests": [
+    {
+      "name": "unknown job type",
+      "expected_error_code": "VALIDATION_1001",
+      "request": { "schema_version": "1.0", "trace_id": "bad-1", "idempotency_key": "bad-1", "job_type": "ABC", "input": {} }
+    },
+    {
+      "name": "incremental check without baseline",
+      "expected_error_code": "BASELINE_2001",
+      "request": {
+        "schema_version": "1.0", "trace_id": "bad-2", "idempotency_key": "bad-2", "job_type": "INCREMENTAL_CHECK",
+        "input": { "repository": { "url": "https://github.com/clibs/clib.git", "commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e" }, "base_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f", "configuration_id": "ubuntu22.04-gcc-make-default", "build_command": "make -j2" }
+      }
+    },
+    {
+      "name": "repair receives redundant dependency",
+      "expected_error_code": "REPAIR_6001",
+      "request": {
+        "schema_version": "1.0", "trace_id": "bad-3", "idempotency_key": "bad-3", "job_type": "REPAIR",
+        "input": {
+          "repository": { "url": "https://github.com/clibs/clib.git", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f" },
+          "configuration_id": "ubuntu22.04-gcc-make-default", "report_uri": "artifact://pair01/full-c0/error-report.json", "build_file": "Makefile",
+          "finding": { "finding_id": "RD-1", "type": "REDUNDANT", "target": "clib-configure", "dependency": "unused.h", "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f", "review_status": "CONFIRMED", "evidence_uri": "artifact://pair01/full-c0/RD-1.json" },
+          "build_command": "make clean && make -j2", "verify_command": "./clib -V"
+        }
+      }
+    }
+  ],
+  "artifact_example": {
+    "artifact_id": "contract-examples",
+    "type": "CONTRACT_EXAMPLES",
+    "uri": "artifact://pair01/contract-examples.json",
+    "media_type": "application/json",
+    "producer_job_id": "job-contract-design",
+    "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "configuration_id": "ubuntu22.04-gcc-make-default"
+  }
+}
