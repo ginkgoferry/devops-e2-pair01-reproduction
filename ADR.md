@@ -1,6 +1,6 @@
 # ADR：E2接口设计决策
 
-- 状态：Proposed，待A/B完成E2-09后共同确认
+- 状态：Accepted for E2
 - 参与角色：A组、B组
 - 日期：2026-09-16
 
@@ -34,7 +34,7 @@
 - A组需要实现或提供图格式转换。
 - 所有任务必须携带完整commit和`configuration_id`。
 - Schema破坏性修改需要同步更新样例和校验脚本。
-- E2-09未确认前，相关Backlog保持`REVIEW`或`TODO`，不得提前标记完成。
+- E2-09三轮接口交换已完成，演练结论记录在`PAIRING_EXERCISE.md`。
 
 ## Verification
 

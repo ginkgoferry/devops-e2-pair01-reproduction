@@ -10,7 +10,7 @@
 | E2-06 | 定义Artifact和错误码 | A/B共同 | `INTERFACE.md`、样例 | 另一组能解释读取方式 | REVIEW |
 | E2-07 | 记录架构决策 | A/B共同 | `ADR.md` | 包含选择、替代方案和代价 | DONE |
 | E2-08 | 记录AI使用 | B组 | `AI_USAGE.md` | 有AI建议、人工判断和验证 | DONE |
-| E2-09 | 配对课堂演练 | A/B共同 | 双方口头解释同一请求/响应 | 完成三轮交换 | TODO |
+| E2-09 | 配对课堂演练 | A/B共同 | 双方口头解释同一请求/响应 | 完成三轮交换 | DONE |
 | E2-10 | A组契约复核 | A组 | Schema、样例、校验脚本和复核记录 | PR通过校验并由B组确认 | DONE |
 | E3-B01 | DRAFT真实运行 | B组 | Dockerfile、镜像、日志 | 构建和验证通过 | TODO |
 | E3-A01 | C0全量检测 | A组 | 实际图、声明图、MD/RD | commit和配置匹配 | TODO |

@@ -42,6 +42,6 @@ python3 validate.py
 
 - B组已提交E2契约初稿，A组正在通过独立分支审核检测侧契约。
 - FULL_CHECK和INCREMENTAL_CHECK输入输出、MD/RD及REPAIR边界已有可校验样例。
-- E2-09须在双方完成三轮解释并确认记录后才能标记完成。
+- E2-09三轮接口交换已经完成，结论记录在`PAIRING_EXERCISE.md`。
 - DRAFT、BuildChecker、EChecker、MDFixer真实运行属于E3后续任务。
 
