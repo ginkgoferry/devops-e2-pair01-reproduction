@@ -24,6 +24,7 @@ A/B双方选定以下项目和提交用于E2契约及E3复现。三个commit已�
 | `ADR.md` | 架构决策记录 |
 | `BACKLOG.md` | 任务、责任组、产物和验收条件 |
 | `AI_USAGE.md` | AI建议、人工判断和验证 |
+| `REFERENCES.md` | 四篇论文与E2字段的对应关系 |
 | `CONTRIBUTIONS.md` | A组和B组工作划分 |
 | `PAIRING_EXERCISE.md` | E2-09三轮接口交换记录 |
 | `validate.py` | PPT要求的有效/无效样例检查 |

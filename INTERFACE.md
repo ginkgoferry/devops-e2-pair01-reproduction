@@ -15,6 +15,14 @@
 
 创建任务采用异步模式：POST接受任务后返回202和`job_id`，客户端通过`GET /v1/jobs/{job_id}`查询。
 
+四类创建接口分别为：
+
+- `POST /v1/dockerfile-jobs`：创建`DRAFT`任务；
+- `POST /v1/full-check-jobs`：创建`FULL_CHECK`任务；
+- `POST /v1/incremental-check-jobs`：创建`INCREMENTAL_CHECK`任务；
+- `POST /v1/repair-jobs`：创建`REPAIR`任务；
+- `GET /v1/jobs/{job_id}`：查询统一Job状态。
+
 ## DRAFT：B组发送
 
 输入：仓库、完整commit、`configuration_id`、构建命令、验证命令、迭代和时间限制。
@@ -62,6 +70,22 @@ artifact://pair01/{job_id}/{file}
 E2中该URI映射到双方共享目录；镜像使用`oci://local/clib:c0`，不内嵌到JSON。E3开始前，双方还需把“共享目录”落实为同一仓库目录、对象存储或下载接口之一。
 
 当前可读取样例：`artifact://pair01/contract-examples.json`映射为本目录的`contract-examples.json`。
+
+Artifact 元数据至少包含：
+
+```json
+{
+  "artifact_id": "graph-001",
+  "type": "ACTUAL_GRAPH",
+  "uri": "artifact://pair01/full-c0/actual.json",
+  "media_type": "application/json",
+  "producer_job_id": "job-full-c0",
+  "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "configuration_id": "ubuntu22.04-gcc-make-default"
+}
+```
+
+接收方先校验 URI 可读，再校验 producer job、commit 和配置是否与当前任务一致。E2 不要求实现真实下载服务。
 
 ## 环境交接检查
 
