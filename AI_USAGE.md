@@ -34,7 +34,7 @@
 | 使用角色 | A组 |
 | 工具 | OpenAI Codex desktop agent；底层精确模型未向会话暴露 |
 | 任务 | 按课件BuildChecker要求重做全量检测Artifact交付，覆盖原先只有URI的占位内容 |
-| 提示摘要 | 完成A组约三分之一任务，保留其余组员工作，通过独立提交和PR记录个人贡献 |
+| 提示摘要 | 重做 A 组 BuildChecker 的全量检测 Artifact 交付，用可读取的实际图、声明图、MD/RD 报告和 finding 证据 JSON 替换原有 URI 占位内容，补充 Artifact Schema 及跨文件一致性校验 |
 | AI建议 | 将实际图、声明图、ERROR_REPORT和finding证据落为可读取JSON，并单独定义Artifact Schema |
 | 人工采纳 | 采用上述文件边界；所有样例标记`sample_only=true`，避免把E2契约样例写成真实检测结果 |
 | 验证 | `validate.py`同时校验任务Schema、Artifact Schema、URI可读性、版本一致性和报告finding一致性 |
