@@ -9,6 +9,20 @@
     "jobType": { "enum": ["DRAFT", "FULL_CHECK", "INCREMENTAL_CHECK", "REPAIR"] },
     "artifactUri": { "type": "string", "pattern": "^artifact://" },
     "imageUri": { "type": "string", "pattern": "^oci://" },
+    "errorCode": {
+      "enum": [
+        "VALIDATION_1001",
+        "BASELINE_2001",
+        "BASELINE_2002",
+        "CONFIG_2003",
+        "ARTIFACT_2004",
+        "ENV_3002",
+        "EXEC_4002",
+        "ANALYSIS_5001",
+        "REPAIR_6001",
+        "VERIFY_7001"
+      ]
+    },
     "repository": {
       "type": "object",
       "additionalProperties": false,
@@ -167,7 +181,7 @@
       "additionalProperties": false,
       "required": ["code", "message"],
       "properties": {
-        "code": { "type": "string", "minLength": 1 },
+        "code": { "$ref": "#/$defs/errorCode" },
         "message": { "type": "string", "minLength": 1 }
       }
     },

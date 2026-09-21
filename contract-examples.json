@@ -321,6 +321,30 @@
           "verify_command": "./clib -V"
         }
       }
+    },
+    {
+      "name": "incremental configuration does not match baseline",
+      "validation_mode": "semantic",
+      "expected_error_code": "CONFIG_2003",
+      "request": {
+        "schema_version": "1.0",
+        "trace_id": "bad-6",
+        "idempotency_key": "bad-6",
+        "job_type": "INCREMENTAL_CHECK",
+        "input": {
+          "repository": { "url": "https://github.com/clibs/clib.git", "commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e" },
+          "base_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+          "configuration_id": "ubuntu22.04-gcc-make-default",
+          "image_uri": "oci://local/clib:c0",
+          "project_root": "/workspace/clib",
+          "baseline": {
+            "actual_graph_uri": "artifact://pair01/full-c0/actual.json",
+            "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+            "configuration_id": "ubuntu20.04-gcc-make-default"
+          },
+          "build_command": "make -j2"
+        }
+      }
     }
   ],
   "artifact_example": {

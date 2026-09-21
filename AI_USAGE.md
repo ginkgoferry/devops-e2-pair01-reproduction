@@ -13,6 +13,15 @@
 | 后续变更 | 获得明确授权后创建Private研究仓库，接收A组PR #1并完成E2-09记录 |
 | 验证 | JSON Schema验证有效样例；确认无效任务类型、缺baseline和RD修复请求被拒绝 |
 
+## 论文到设计的对应
+
+论文名称、文件位置和字段级映射见 `REFERENCES.md`。本次采用的对应关系是：
+
+- ICSE 2026 DRAFT：支持迭代次数、迭代日志、Dockerfile、镜像和最终验证结果；
+- TSE BuildChecker：支持实际图、声明图以及 MD/RD finding；
+- ISSTA 2024 EChecker：支持 base commit、历史 baseline 和增量 finding 变化；
+- ASE 2025 MDfixer：支持确认后的 MD、声明风格、Patch 和独立复检。
+
 ## A组契约复核
 
 | 项目 | 记录 |
