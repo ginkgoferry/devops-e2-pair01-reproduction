@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | E2-01 | 统一任务模型 | A/B共同 | `task.schema.json` | 四类任务可表达 | DONE |
 | E2-02 | 定义DRAFT契约 | B组 | DRAFT请求/响应样例 | 缺验证命令被拒绝 | DONE |
-| E2-03 | 定义全量检测契约 | A组 | FULL_CHECK输入、输出及MD/RD样例 | 输出字段受Schema约束，成功结果可包含MD/RD | DONE |
+| E2-03 | 定义全量检测契约 | A组 | FULL_CHECK输入、输出、图、MD/RD及证据样例 | 输出与Artifact均受Schema约束，引用可读取，成功结果可包含MD/RD | DONE |
 | E2-04 | 定义增量检测契约 | A组 | INCREMENTAL_CHECK输入、输出及基线检查 | 缺baseline或基线不匹配被拒绝 | DONE |
 | E2-05 | 定义修复契约 | B组 | REPAIR样例 | 只接受CONFIRMED MISSING | DONE |
 | E2-06 | 定义Artifact和错误码 | A/B共同 | `INTERFACE.md`、样例 | 另一组能解释读取方式 | DONE |

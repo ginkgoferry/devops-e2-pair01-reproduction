@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "declared-graph-c0",
+  "artifact_type": "DECLARED_GRAPH",
+  "producer_job_id": "job-full-c0",
+  "repository": {
+    "url": "https://github.com/clibs/clib.git",
+    "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f"
+  },
+  "configuration_id": "ubuntu22.04-gcc-make-default",
+  "sample_only": true,
+  "graph": {
+    "nodes": [
+      { "id": "target:clib-configure", "kind": "TARGET", "label": "clib-configure" },
+      { "id": "target:clib-search", "kind": "TARGET", "label": "clib-search" },
+      { "id": "file:src/common/unused-example.h", "kind": "FILE", "label": "unused-example.h", "path": "src/common/unused-example.h", "external": false }
+    ],
+    "edges": [
+      { "source": "target:clib-search", "target": "file:src/common/unused-example.h", "relation": "DECLARES", "build_file": "Makefile", "declaration_line": 23, "evidence_uri": "artifact://pair01/artifacts/full-c0/RD-CLIB-001.json" }
+    ]
+  }
+}

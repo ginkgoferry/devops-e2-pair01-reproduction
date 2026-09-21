@@ -21,6 +21,8 @@ A/B双方选定以下项目和提交用于E2契约及E3复现。三个commit已�
 | `INTERFACE.md` | 四服务输入输出、交接文件、状态与错误码 |
 | `task.schema.json` | 四类异步任务统一Schema |
 | `contract-examples.json` | 请求、响应、错误和Artifact样例 |
+| `artifact.schema.json` | BuildChecker图、报告和证据Artifact的Schema |
+| `artifacts/full-c0/` | 可读取的全量检测契约样例，不代表真实运行结果 |
 | `ADR.md` | 架构决策记录 |
 | `BACKLOG.md` | 任务、责任组、产物和验收条件 |
 | `AI_USAGE.md` | AI建议、人工判断和验证 |
@@ -36,12 +38,12 @@ python3 -m pip install -r requirements.txt
 python3 validate.py
 ```
 
-预期结果：四类请求和响应通过；未知任务类型、缺少baseline、REPAIR输入RD均被拒绝；检测到MD仍是`SUCCEEDED`。
+预期结果：四类请求和响应通过；未知任务类型、缺少baseline、REPAIR输入RD均被拒绝；检测到MD仍是`SUCCEEDED`；BuildChecker的图、报告与证据Artifact可读取且跨文件一致。
 
 ## 当前状态
 
 - B组已提交E2契约初稿，A组已通过PR #1完成检测侧契约复核。
-- FULL_CHECK和INCREMENTAL_CHECK输入输出、MD/RD及REPAIR边界已有可校验样例。
+- FULL_CHECK输入输出已连接到可读取的实际图、声明图、MD/RD报告和证据样例；INCREMENTAL_CHECK及REPAIR边界已有可校验样例。
 - E2-09三轮接口交换已经完成，结论记录在`PAIRING_EXERCISE.md`。
 - DRAFT、BuildChecker、EChecker、MDFixer真实运行属于E3后续任务。
 

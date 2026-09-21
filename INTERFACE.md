@@ -61,7 +61,7 @@ artifact://pair01/{job_id}/{file}
 
 E2中该URI映射到双方共享目录；镜像使用`oci://local/clib:c0`，不内嵌到JSON。E3开始前，双方还需把“共享目录”落实为同一仓库目录、对象存储或下载接口之一。
 
-当前可读取样例：`artifact://pair01/contract-examples.json`映射为本目录的`contract-examples.json`。
+当前可读取样例：`artifact://pair01/artifacts/full-c0/actual.json`映射为本目录的`artifacts/full-c0/actual.json`。全量检测的实际图、声明图、错误报告和两条finding证据均使用`artifact.schema.json`校验，并明确标记为契约样例。
 
 ## 环境交接检查
 

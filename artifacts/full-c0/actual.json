@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "actual-graph-c0",
+  "artifact_type": "ACTUAL_GRAPH",
+  "producer_job_id": "job-full-c0",
+  "repository": {
+    "url": "https://github.com/clibs/clib.git",
+    "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f"
+  },
+  "configuration_id": "ubuntu22.04-gcc-make-default",
+  "sample_only": true,
+  "graph": {
+    "nodes": [
+      { "id": "target:clib-configure", "kind": "TARGET", "label": "clib-configure" },
+      { "id": "process:cc-clib-configure", "kind": "PROCESS", "label": "cc for clib-configure" },
+      { "id": "file:src/common/clib-settings.c", "kind": "FILE", "label": "clib-settings.c", "path": "src/common/clib-settings.c", "external": false },
+      { "id": "target:clib-search", "kind": "TARGET", "label": "clib-search" }
+    ],
+    "edges": [
+      { "source": "target:clib-configure", "target": "process:cc-clib-configure", "relation": "SPAWNS" },
+      { "source": "process:cc-clib-configure", "target": "file:src/common/clib-settings.c", "relation": "READS", "evidence_uri": "artifact://pair01/artifacts/full-c0/MD-CLIB-001.json" }
+    ]
+  }
+}
