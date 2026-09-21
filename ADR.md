@@ -13,11 +13,13 @@
 1. 使用统一异步Job，POST返回202，GET查询状态。
 2. 使用`trace_id`串联DRAFT、全量检测、增量检测、修复和复检。
 3. 大文件通过Artifact URI交接，不内嵌到响应。
-4. 项目采用`clibs/clib`，测试C0、C1、C2三个连续commit。
+4. E2契约样例暂用`clibs/clib`及C0、C1、C2；E3前验证三个commit的顺序、可构建性和预期错误变化。
 5. BuildChecker和EChecker之间的图转换由A组负责。
 6. MDFixer只消费确认后的MD，不处理RD。
 7. B组负责构建测试，A组负责独立复检。
 8. 检测发现与工具执行错误分开表示。
+9. FULL_CHECK输出允许`MISSING`和`REDUNDANT`；REPAIR只接受`CONFIRMED MISSING`。
+10. Schema约束四类成功输出；校验脚本额外检查baseline、finding与任务之间的commit和配置一致性。
 
 ## Alternatives
 
@@ -32,6 +34,7 @@
 - A组需要实现或提供图格式转换。
 - 所有任务必须携带完整commit和`configuration_id`。
 - Schema破坏性修改需要同步更新样例和校验脚本。
+- E2-09三轮接口交换已完成，演练结论记录在`PAIRING_EXERCISE.md`。
 
 ## Verification
 
@@ -40,4 +43,6 @@
 - INCREMENTAL_CHECK缺少baseline被拒绝。
 - REPAIR输入REDUNDANT被拒绝。
 - FULL_CHECK检测到MD时仍可返回`SUCCEEDED`。
+- FULL_CHECK结果缺少实际图等必填Artifact时被拒绝。
+- baseline commit或finding commit与任务版本不匹配时被拒绝。
 

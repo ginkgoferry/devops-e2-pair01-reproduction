@@ -6,9 +6,9 @@
     { "$ref": "#/$defs/jobRecord" }
   ],
   "$defs": {
-    "jobType": {
-      "enum": ["DRAFT", "FULL_CHECK", "INCREMENTAL_CHECK", "REPAIR"]
-    },
+    "jobType": { "enum": ["DRAFT", "FULL_CHECK", "INCREMENTAL_CHECK", "REPAIR"] },
+    "artifactUri": { "type": "string", "pattern": "^artifact://" },
+    "imageUri": { "type": "string", "pattern": "^oci://" },
     "repository": {
       "type": "object",
       "additionalProperties": false,
@@ -24,70 +24,151 @@
       "required": ["repository", "configuration_id", "build_command", "verify_command", "max_iterations"],
       "properties": {
         "repository": { "$ref": "#/$defs/repository" },
-        "configuration_id": { "type": "string" },
+        "configuration_id": { "type": "string", "minLength": 1 },
         "build_command": { "type": "string", "minLength": 1 },
         "verify_command": { "type": "string", "minLength": 1 },
-        "max_iterations": { "type": "integer", "minimum": 1 }
+        "max_iterations": { "type": "integer", "minimum": 1 },
+        "timeout_seconds": { "type": "integer", "minimum": 1 }
       }
     },
     "fullInput": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repository", "configuration_id", "image_uri", "clean_build_command"],
+      "required": ["repository", "configuration_id", "image_uri", "project_root", "clean_build_command"],
       "properties": {
         "repository": { "$ref": "#/$defs/repository" },
-        "configuration_id": { "type": "string" },
-        "image_uri": { "type": "string", "pattern": "^oci://" },
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "image_uri": { "$ref": "#/$defs/imageUri" },
+        "project_root": { "type": "string", "minLength": 1 },
         "clean_build_command": { "type": "string", "minLength": 1 }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actual_graph_uri", "commit", "configuration_id"],
+      "properties": {
+        "actual_graph_uri": { "$ref": "#/$defs/artifactUri" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "configuration_id": { "type": "string", "minLength": 1 }
       }
     },
     "incrementalInput": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repository", "base_commit", "configuration_id", "baseline", "build_command"],
+      "required": ["repository", "base_commit", "configuration_id", "image_uri", "project_root", "baseline", "build_command"],
       "properties": {
         "repository": { "$ref": "#/$defs/repository" },
         "base_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-        "configuration_id": { "type": "string" },
-        "baseline": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["actual_graph_uri", "commit", "configuration_id"],
-          "properties": {
-            "actual_graph_uri": { "type": "string", "pattern": "^artifact://" },
-            "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-            "configuration_id": { "type": "string" }
-          }
-        },
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "image_uri": { "$ref": "#/$defs/imageUri" },
+        "project_root": { "type": "string", "minLength": 1 },
+        "baseline": { "$ref": "#/$defs/baseline" },
         "build_command": { "type": "string", "minLength": 1 }
       }
     },
-    "finding": {
+    "detectionFinding": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["finding_id", "type", "target", "dependency", "commit", "review_status", "evidence_uri"],
+      "required": ["finding_id", "type", "target", "dependency", "commit", "configuration_id", "evidence_uri"],
       "properties": {
-        "finding_id": { "type": "string" },
-        "type": { "const": "MISSING" },
-        "target": { "type": "string" },
-        "dependency": { "type": "string" },
+        "finding_id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["MISSING", "REDUNDANT"] },
+        "target": { "type": "string", "minLength": 1 },
+        "dependency": { "type": "string", "minLength": 1 },
         "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-        "review_status": { "const": "CONFIRMED" },
-        "evidence_uri": { "type": "string", "pattern": "^artifact://" }
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "build_file": { "type": "string", "minLength": 1 },
+        "declaration_line": { "type": "integer", "minimum": 1 },
+        "review_status": { "enum": ["UNREVIEWED", "CONFIRMED", "REJECTED"] },
+        "evidence_uri": { "$ref": "#/$defs/artifactUri" }
       }
+    },
+    "repairFinding": {
+      "allOf": [
+        { "$ref": "#/$defs/detectionFinding" },
+        {
+          "required": ["review_status"],
+          "properties": {
+            "type": { "const": "MISSING" },
+            "review_status": { "const": "CONFIRMED" }
+          }
+        }
+      ]
     },
     "repairInput": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repository", "configuration_id", "report_uri", "build_file", "finding", "build_command", "verify_command"],
+      "required": ["repository", "configuration_id", "image_uri", "project_root", "report_uri", "build_file", "finding", "build_command", "verify_command"],
       "properties": {
         "repository": { "$ref": "#/$defs/repository" },
-        "configuration_id": { "type": "string" },
-        "report_uri": { "type": "string", "pattern": "^artifact://" },
-        "build_file": { "type": "string" },
-        "finding": { "$ref": "#/$defs/finding" },
-        "build_command": { "type": "string" },
-        "verify_command": { "type": "string" }
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "image_uri": { "$ref": "#/$defs/imageUri" },
+        "project_root": { "type": "string", "minLength": 1 },
+        "report_uri": { "$ref": "#/$defs/artifactUri" },
+        "build_file": { "type": "string", "minLength": 1 },
+        "finding": { "$ref": "#/$defs/repairFinding" },
+        "build_command": { "type": "string", "minLength": 1 },
+        "verify_command": { "type": "string", "minLength": 1 }
+      }
+    },
+    "draftOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dockerfile_uri", "image_uri", "iteration_log_uri", "verification"],
+      "properties": {
+        "dockerfile_uri": { "$ref": "#/$defs/artifactUri" },
+        "image_uri": { "$ref": "#/$defs/imageUri" },
+        "iteration_log_uri": { "$ref": "#/$defs/artifactUri" },
+        "verification": { "enum": ["PASSED", "FAILED"] }
+      }
+    },
+    "fullOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actual_graph_uri", "declared_graph_uri", "error_report_uri", "findings"],
+      "properties": {
+        "actual_graph_uri": { "$ref": "#/$defs/artifactUri" },
+        "declared_graph_uri": { "$ref": "#/$defs/artifactUri" },
+        "error_report_uri": { "$ref": "#/$defs/artifactUri" },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/detectionFinding" } }
+      }
+    },
+    "incrementalOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["updated_actual_graph_uri", "current_findings", "added_findings", "resolved_finding_ids"],
+      "properties": {
+        "updated_actual_graph_uri": { "$ref": "#/$defs/artifactUri" },
+        "current_findings": { "type": "array", "items": { "$ref": "#/$defs/detectionFinding" } },
+        "added_findings": { "type": "array", "items": { "$ref": "#/$defs/detectionFinding" } },
+        "resolved_finding_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+    "repairOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patch_uri", "repair_report_uri", "declaration_style", "build", "test", "recheck"],
+      "properties": {
+        "patch_uri": { "$ref": "#/$defs/artifactUri" },
+        "repair_report_uri": { "$ref": "#/$defs/artifactUri" },
+        "declaration_style": { "type": "string", "minLength": 1 },
+        "build": { "enum": ["PASSED", "FAILED"] },
+        "test": { "enum": ["PASSED", "FAILED", "NOT_AVAILABLE"] },
+        "recheck": { "enum": ["PASSED", "FAILED", "PENDING_A_GROUP"] }
+      }
+    },
+    "errorRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 }
       }
     },
     "createRequest": {
@@ -96,8 +177,8 @@
       "required": ["schema_version", "trace_id", "idempotency_key", "job_type", "input"],
       "properties": {
         "schema_version": { "const": "1.0" },
-        "trace_id": { "type": "string" },
-        "idempotency_key": { "type": "string" },
+        "trace_id": { "type": "string", "minLength": 1 },
+        "idempotency_key": { "type": "string", "minLength": 1 },
         "job_type": { "$ref": "#/$defs/jobType" },
         "input": { "type": "object" }
       },
@@ -114,23 +195,26 @@
       "required": ["schema_version", "job_id", "trace_id", "job_type", "status", "input", "output", "error"],
       "properties": {
         "schema_version": { "const": "1.0" },
-        "job_id": { "type": "string" },
-        "trace_id": { "type": "string" },
+        "job_id": { "type": "string", "minLength": 1 },
+        "trace_id": { "type": "string", "minLength": 1 },
         "job_type": { "$ref": "#/$defs/jobType" },
         "status": { "enum": ["QUEUED", "RUNNING", "SUCCEEDED", "FAILED", "TIMED_OUT", "CANCELLED"] },
         "input": { "type": "object" },
         "output": { "type": ["object", "null"] },
-        "error": { "type": ["object", "null"] }
+        "error": { "oneOf": [{ "$ref": "#/$defs/errorRecord" }, { "type": "null" }] }
       },
       "allOf": [
         { "if": { "properties": { "job_type": { "const": "DRAFT" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/draftInput" } } } },
         { "if": { "properties": { "job_type": { "const": "FULL_CHECK" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/fullInput" } } } },
         { "if": { "properties": { "job_type": { "const": "INCREMENTAL_CHECK" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/incrementalInput" } } } },
         { "if": { "properties": { "job_type": { "const": "REPAIR" } } }, "then": { "properties": { "input": { "$ref": "#/$defs/repairInput" } } } },
-        { "if": { "properties": { "status": { "const": "SUCCEEDED" } } }, "then": { "properties": { "output": { "type": "object" }, "error": { "type": "null" } } } },
-        { "if": { "properties": { "status": { "enum": ["FAILED", "TIMED_OUT"] } } }, "then": { "properties": { "error": { "type": "object" } } } }
+        { "if": { "properties": { "status": { "const": "SUCCEEDED" } }, "required": ["status"] }, "then": { "properties": { "output": { "type": "object" }, "error": { "type": "null" } } } },
+        { "if": { "properties": { "status": { "enum": ["FAILED", "TIMED_OUT"] } }, "required": ["status"] }, "then": { "properties": { "error": { "$ref": "#/$defs/errorRecord" } } } },
+        { "if": { "properties": { "job_type": { "const": "DRAFT" }, "status": { "const": "SUCCEEDED" } }, "required": ["job_type", "status"] }, "then": { "properties": { "output": { "$ref": "#/$defs/draftOutput" } } } },
+        { "if": { "properties": { "job_type": { "const": "FULL_CHECK" }, "status": { "const": "SUCCEEDED" } }, "required": ["job_type", "status"] }, "then": { "properties": { "output": { "$ref": "#/$defs/fullOutput" } } } },
+        { "if": { "properties": { "job_type": { "const": "INCREMENTAL_CHECK" }, "status": { "const": "SUCCEEDED" } }, "required": ["job_type", "status"] }, "then": { "properties": { "output": { "$ref": "#/$defs/incrementalOutput" } } } },
+        { "if": { "properties": { "job_type": { "const": "REPAIR" }, "status": { "const": "SUCCEEDED" } }, "required": ["job_type", "status"] }, "then": { "properties": { "output": { "$ref": "#/$defs/repairOutput" } } } }
       ]
     }
   }
 }
-
