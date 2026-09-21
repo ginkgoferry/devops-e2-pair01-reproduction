@@ -2,9 +2,9 @@
 
 本目录仅包含 PPT 要求的 E2 设计材料。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义任务模型、接口、样例和设计记录，不要求部署API，也不把样例当作真实工具结果。
 
-## 候选研究对象
+## 研究对象
 
-以下项目、提交和命令用于E2契约样例，需在E3真实运行前由A/B双方确认并验证，不代表工具已经实际执行。
+A/B双方选定以下项目和提交用于E2契约及E3复现。三个commit已确认存在且顺序连续；可构建性和预期错误变化由E3真实运行验证。
 
 - 项目：`https://github.com/clibs/clib.git`
 - C0：`29b81162e796c6efa45d2ad42db8b191a04f771f`
@@ -40,8 +40,15 @@ python3 validate.py
 
 ## 当前状态
 
-- B组已提交E2契约初稿，A组正在通过独立分支审核检测侧契约。
+- B组已提交E2契约初稿，A组已通过PR #1完成检测侧契约复核。
 - FULL_CHECK和INCREMENTAL_CHECK输入输出、MD/RD及REPAIR边界已有可校验样例。
 - E2-09三轮接口交换已经完成，结论记录在`PAIRING_EXERCISE.md`。
 - DRAFT、BuildChecker、EChecker、MDFixer真实运行属于E3后续任务。
 
+## 可追溯记录
+
+- Private研究仓库：`https://github.com/ginkgoferry/devops-e2-pair01-reproduction`
+- B组初始提交：`6a4158e`
+- A组契约复核：PR #1
+- A组PR合并提交：`e1f8a08`
+- 契约验证：`python3 validate.py`

@@ -13,7 +13,7 @@
 1. 使用统一异步Job，POST返回202，GET查询状态。
 2. 使用`trace_id`串联DRAFT、全量检测、增量检测、修复和复检。
 3. 大文件通过Artifact URI交接，不内嵌到响应。
-4. E2契约样例暂用`clibs/clib`及C0、C1、C2；E3前验证三个commit的顺序、可构建性和预期错误变化。
+4. E2契约和E3复现选用`clibs/clib`及C0、C1、C2；三个commit已确认存在且顺序连续，可构建性和预期错误变化在E3验证。
 5. BuildChecker和EChecker之间的图转换由A组负责。
 6. MDFixer只消费确认后的MD，不处理RD。
 7. B组负责构建测试，A组负责独立复检。
@@ -45,4 +45,3 @@
 - FULL_CHECK检测到MD时仍可返回`SUCCEEDED`。
 - FULL_CHECK结果缺少实际图等必填Artifact时被拒绝。
 - baseline commit或finding commit与任务版本不匹配时被拒绝。
-

@@ -2,8 +2,8 @@
 
 - 状态：DONE
 - 日期：2026-09-21
-- A组确认人：GuKongZhiMeng
-- B组确认人：ginkgoferry
+- A组确认：已确认
+- B组确认：已确认
 
 只有双方完成下面三轮解释并确认后，才能将状态改为`DONE`，并同步更新`BACKLOG.md`。
 
