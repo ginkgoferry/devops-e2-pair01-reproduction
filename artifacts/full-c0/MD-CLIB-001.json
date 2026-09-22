@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "artifact_id": "evidence-md-clib-001",
+  "artifact_type": "FINDING_EVIDENCE",
+  "producer_job_id": "job-full-c0",
+  "repository": {
+    "url": "https://github.com/clibs/clib.git",
+    "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f"
+  },
+  "configuration_id": "ubuntu22.04-gcc-make-default",
+  "sample_only": true,
+  "finding_id": "MD-CLIB-001",
+  "observation": {
+    "kind": "PROCESS_FILE_ACCESS",
+    "target": "clib-configure",
+    "dependency": "src/common/clib-settings.c",
+    "detail": "The contract sample records a compiler process reading the dependency while the declared graph has no matching edge."
+  }
+}

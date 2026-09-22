@@ -39,7 +39,7 @@
         "image_uri": "oci://local/clib:c0",
         "project_root": "/workspace/clib",
         "baseline": {
-          "actual_graph_uri": "artifact://pair01/full-c0/actual.json",
+          "actual_graph_uri": "artifact://pair01/artifacts/full-c0/actual.json",
           "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
           "configuration_id": "ubuntu22.04-gcc-make-default"
         },
@@ -56,7 +56,7 @@
         "configuration_id": "ubuntu22.04-gcc-make-default",
         "image_uri": "oci://local/clib:c0",
         "project_root": "/workspace/clib",
-        "report_uri": "artifact://pair01/full-c0/error-report.json",
+        "report_uri": "artifact://pair01/artifacts/full-c0/error-report.json",
         "build_file": "Makefile",
         "finding": {
           "finding_id": "MD-CLIB-001",
@@ -68,7 +68,7 @@
           "build_file": "Makefile",
           "declaration_line": 18,
           "review_status": "CONFIRMED",
-          "evidence_uri": "artifact://pair01/full-c0/MD-CLIB-001.json"
+          "evidence_uri": "artifact://pair01/artifacts/full-c0/MD-CLIB-001.json"
         },
         "build_command": "make clean && make -j2",
         "verify_command": "./clib -V"
@@ -112,9 +112,9 @@
         "clean_build_command": "make clean && make -j2"
       },
       "output": {
-        "actual_graph_uri": "artifact://pair01/full-c0/actual.json",
-        "declared_graph_uri": "artifact://pair01/full-c0/declared.json",
-        "error_report_uri": "artifact://pair01/full-c0/error-report.json",
+        "actual_graph_uri": "artifact://pair01/artifacts/full-c0/actual.json",
+        "declared_graph_uri": "artifact://pair01/artifacts/full-c0/declared.json",
+        "error_report_uri": "artifact://pair01/artifacts/full-c0/error-report.json",
         "findings": [
           {
             "finding_id": "MD-CLIB-001",
@@ -126,7 +126,7 @@
             "build_file": "Makefile",
             "declaration_line": 18,
             "review_status": "CONFIRMED",
-            "evidence_uri": "artifact://pair01/full-c0/MD-CLIB-001.json"
+            "evidence_uri": "artifact://pair01/artifacts/full-c0/MD-CLIB-001.json"
           },
           {
             "finding_id": "RD-CLIB-001",
@@ -138,7 +138,7 @@
             "build_file": "Makefile",
             "declaration_line": 23,
             "review_status": "UNREVIEWED",
-            "evidence_uri": "artifact://pair01/full-c0/RD-CLIB-001.json"
+            "evidence_uri": "artifact://pair01/artifacts/full-c0/RD-CLIB-001.json"
           }
         ]
       },
@@ -157,7 +157,7 @@
         "image_uri": "oci://local/clib:c0",
         "project_root": "/workspace/clib",
         "baseline": {
-          "actual_graph_uri": "artifact://pair01/full-c0/actual.json",
+          "actual_graph_uri": "artifact://pair01/artifacts/full-c0/actual.json",
           "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
           "configuration_id": "ubuntu22.04-gcc-make-default"
         },
@@ -182,7 +182,7 @@
         "configuration_id": "ubuntu22.04-gcc-make-default",
         "image_uri": "oci://local/clib:c0",
         "project_root": "/workspace/clib",
-        "report_uri": "artifact://pair01/full-c0/error-report.json",
+        "report_uri": "artifact://pair01/artifacts/full-c0/error-report.json",
         "build_file": "Makefile",
         "finding": {
           "finding_id": "MD-CLIB-001",
@@ -194,7 +194,7 @@
           "build_file": "Makefile",
           "declaration_line": 18,
           "review_status": "CONFIRMED",
-          "evidence_uri": "artifact://pair01/full-c0/MD-CLIB-001.json"
+          "evidence_uri": "artifact://pair01/artifacts/full-c0/MD-CLIB-001.json"
         },
         "build_command": "make clean && make -j2",
         "verify_command": "./clib -V"
@@ -250,7 +250,7 @@
           "configuration_id": "ubuntu22.04-gcc-make-default",
           "image_uri": "oci://local/clib:c0",
           "project_root": "/workspace/clib",
-          "report_uri": "artifact://pair01/full-c0/error-report.json",
+          "report_uri": "artifact://pair01/artifacts/full-c0/error-report.json",
           "build_file": "Makefile",
           "finding": {
             "finding_id": "RD-1",
@@ -260,7 +260,7 @@
             "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
             "configuration_id": "ubuntu22.04-gcc-make-default",
             "review_status": "CONFIRMED",
-            "evidence_uri": "artifact://pair01/full-c0/RD-1.json"
+            "evidence_uri": "artifact://pair01/artifacts/full-c0/RD-1.json"
           },
           "build_command": "make clean && make -j2",
           "verify_command": "./clib -V"
@@ -283,7 +283,7 @@
           "image_uri": "oci://local/clib:c0",
           "project_root": "/workspace/clib",
           "baseline": {
-            "actual_graph_uri": "artifact://pair01/full-c0/actual.json",
+            "actual_graph_uri": "artifact://pair01/artifacts/full-c0/actual.json",
             "commit": "99a5d33a1b597267b22374edd5b0eef9ce3d1275",
             "configuration_id": "ubuntu22.04-gcc-make-default"
           },
@@ -305,7 +305,7 @@
           "configuration_id": "ubuntu22.04-gcc-make-default",
           "image_uri": "oci://local/clib:c0",
           "project_root": "/workspace/clib",
-          "report_uri": "artifact://pair01/full-c0/error-report.json",
+          "report_uri": "artifact://pair01/artifacts/full-c0/error-report.json",
           "build_file": "Makefile",
           "finding": {
             "finding_id": "MD-1",
@@ -315,7 +315,7 @@
             "commit": "99a5d33a1b597267b22374edd5b0eef9ce3d1275",
             "configuration_id": "ubuntu22.04-gcc-make-default",
             "review_status": "CONFIRMED",
-            "evidence_uri": "artifact://pair01/full-c0/MD-1.json"
+            "evidence_uri": "artifact://pair01/artifacts/full-c0/MD-1.json"
           },
           "build_command": "make clean && make -j2",
           "verify_command": "./clib -V"
@@ -348,11 +348,11 @@
     }
   ],
   "artifact_example": {
-    "artifact_id": "contract-examples",
-    "type": "CONTRACT_EXAMPLES",
-    "uri": "artifact://pair01/contract-examples.json",
+    "artifact_id": "actual-graph-c0",
+    "type": "ACTUAL_GRAPH",
+    "uri": "artifact://pair01/artifacts/full-c0/actual.json",
     "media_type": "application/json",
-    "producer_job_id": "job-contract-design",
+    "producer_job_id": "job-full-c0",
     "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
     "configuration_id": "ubuntu22.04-gcc-make-default"
   }

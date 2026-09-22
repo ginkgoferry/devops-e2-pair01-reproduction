@@ -35,3 +35,15 @@
 | 人工修改 | A组明确所有JSON均为E2契约样例，不代表真实工具结果；修正A/B构建与复检职责；完成E2-09三轮演练记录，E3实际环境信息在真实运行后补充 |
 | 人工拒绝 | 在三轮演练完成前不提前把E2-09标记为DONE；不把JSON样例写成真实工具输出 |
 | 验证 | 运行`validate.py`检查有效请求/响应、输出必填字段、非法任务、缺baseline、RD修复请求和版本不匹配 |
+
+## A组全量检测Artifact补充
+
+| 项目 | 记录 |
+|---|---|
+| 使用角色 | A组 |
+| 工具 | OpenAI Codex desktop agent；底层精确模型未向会话暴露 |
+| 任务 | 按课件BuildChecker要求重做全量检测Artifact交付，覆盖原先只有URI的占位内容 |
+| 提示摘要 | 重做 A 组 BuildChecker 的全量检测 Artifact 交付，用可读取的实际图、声明图、MD/RD 报告和 finding 证据 JSON 替换原有 URI 占位内容，补充 Artifact Schema 及跨文件一致性校验 |
+| AI建议 | 将实际图、声明图、ERROR_REPORT和finding证据落为可读取JSON，并单独定义Artifact Schema |
+| 人工采纳 | 采用上述文件边界；所有样例标记`sample_only=true`，避免把E2契约样例写成真实检测结果 |
+| 验证 | `validate.py`同时校验任务Schema、Artifact Schema、URI可读性、版本一致性和报告finding一致性 |

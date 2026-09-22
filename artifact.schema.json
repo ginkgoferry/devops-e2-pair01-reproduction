@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A01 BuildChecker artifact",
+  "oneOf": [
+    { "$ref": "#/$defs/graphArtifact" },
+    { "$ref": "#/$defs/errorReport" },
+    { "$ref": "#/$defs/findingEvidence" }
+  ],
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "commit"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["schema_version", "artifact_id", "artifact_type", "producer_job_id", "repository", "configuration_id", "sample_only"],
+      "properties": {
+        "schema_version": { "const": "1.0" },
+        "artifact_id": { "type": "string", "minLength": 1 },
+        "artifact_type": { "enum": ["ACTUAL_GRAPH", "DECLARED_GRAPH", "ERROR_REPORT", "FINDING_EVIDENCE"] },
+        "producer_job_id": { "type": "string", "minLength": 1 },
+        "repository": { "$ref": "#/$defs/repository" },
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "sample_only": { "const": true }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "label"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["TARGET", "PROCESS", "FILE"] },
+        "label": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "external": { "type": "boolean" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "target", "relation"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "minLength": 1 },
+        "relation": { "enum": ["SPAWNS", "READS", "DECLARES"] },
+        "evidence_uri": { "type": "string", "pattern": "^artifact://" },
+        "build_file": { "type": "string", "minLength": 1 },
+        "declaration_line": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/node" } },
+        "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_id", "type", "target", "dependency", "commit", "configuration_id", "build_file", "declaration_line", "review_status", "evidence_uri"],
+      "properties": {
+        "finding_id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["MISSING", "REDUNDANT"] },
+        "target": { "type": "string", "minLength": 1 },
+        "dependency": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "configuration_id": { "type": "string", "minLength": 1 },
+        "build_file": { "type": "string", "minLength": 1 },
+        "declaration_line": { "type": "integer", "minimum": 1 },
+        "review_status": { "enum": ["UNREVIEWED", "CONFIRMED", "REJECTED"] },
+        "evidence_uri": { "type": "string", "pattern": "^artifact://" }
+      }
+    },
+    "graphArtifact": {
+      "allOf": [
+        { "$ref": "#/$defs/metadata" },
+        {
+          "type": "object",
+          "required": ["graph"],
+          "properties": {
+            "artifact_type": { "enum": ["ACTUAL_GRAPH", "DECLARED_GRAPH"] },
+            "graph": { "$ref": "#/$defs/graph" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "errorReport": {
+      "allOf": [
+        { "$ref": "#/$defs/metadata" },
+        {
+          "type": "object",
+          "required": ["findings"],
+          "properties": {
+            "artifact_type": { "const": "ERROR_REPORT" },
+            "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "findingEvidence": {
+      "allOf": [
+        { "$ref": "#/$defs/metadata" },
+        {
+          "type": "object",
+          "required": ["finding_id", "observation"],
+          "properties": {
+            "artifact_type": { "const": "FINDING_EVIDENCE" },
+            "finding_id": { "type": "string", "minLength": 1 },
+            "observation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "target", "dependency", "detail"],
+              "properties": {
+                "kind": { "enum": ["PROCESS_FILE_ACCESS", "DECLARATION_LOCATION"] },
+                "target": { "type": "string", "minLength": 1 },
+                "dependency": { "type": "string", "minLength": 1 },
+                "detail": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}
