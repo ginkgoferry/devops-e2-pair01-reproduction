@@ -1,6 +1,6 @@
 # A01 / B01 E2 需求与接口契约
 
-本目录仅包含 PPT 要求的 E2 设计材料。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义任务模型、接口、样例和设计记录，不要求部署API，也不把样例当作真实工具结果。
+本仓库保存E2接口设计和逐步加入的E3测试基线。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义任务模型、接口、样例和设计记录，不要求部署API，也不把样例当作真实工具结果。
 
 ## 研究对象
 
@@ -55,3 +55,10 @@ python3 validate.py
 - A组契约复核：PR #1
 - A组PR合并提交：`e1f8a08`
 - 契约验证：`python3 validate.py`
+
+## E3：B组组长已完成的独立基线
+
+- 分工与截止时间：[B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)。
+- 实验、环境、预期与实际日志：[e3/verification/README.md](e3/verification/README.md)。
+- 运行：`python3 e3/verification/verify.py`；无需额外Python依赖。
+- 已在Mac完成Implicit参考修复、增量重建、无效候选拒绝和恢复。固定答案为B组自行构造的人工样本，尚未接入其他成员或A组的真实数据。
