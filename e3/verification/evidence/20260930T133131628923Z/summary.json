@@ -1,0 +1,128 @@
+{
+  "mode": "leader-baseline",
+  "status": "PASSED",
+  "error": null,
+  "checks": [
+    {
+      "name": "original-build",
+      "passed": true
+    },
+    {
+      "name": "original-output",
+      "passed": true
+    },
+    {
+      "name": "header-value-2-newer-than-object",
+      "passed": true
+    },
+    {
+      "name": "unrepaired-incremental",
+      "passed": true
+    },
+    {
+      "name": "stale-output",
+      "passed": true
+    },
+    {
+      "name": "unrepaired-clean",
+      "passed": true
+    },
+    {
+      "name": "unrepaired-rebuild",
+      "passed": true
+    },
+    {
+      "name": "clean-output",
+      "passed": true
+    },
+    {
+      "name": "implicit-apply-check",
+      "passed": true
+    },
+    {
+      "name": "implicit-apply",
+      "passed": true
+    },
+    {
+      "name": "implicit-clean",
+      "passed": true
+    },
+    {
+      "name": "implicit-build",
+      "passed": true
+    },
+    {
+      "name": "implicit-output-1",
+      "passed": true
+    },
+    {
+      "name": "generated-dependency-includes-config",
+      "passed": true
+    },
+    {
+      "name": "header-value-2-newer-than-object",
+      "passed": true
+    },
+    {
+      "name": "implicit-incremental-2",
+      "passed": true
+    },
+    {
+      "name": "compiler-ran-for-value-2",
+      "passed": true
+    },
+    {
+      "name": "implicit-output-2",
+      "passed": true
+    },
+    {
+      "name": "header-value-3-newer-than-object",
+      "passed": true
+    },
+    {
+      "name": "implicit-incremental-3",
+      "passed": true
+    },
+    {
+      "name": "compiler-ran-for-value-3",
+      "passed": true
+    },
+    {
+      "name": "implicit-output-3",
+      "passed": true
+    },
+    {
+      "name": "invalid-apply-check",
+      "passed": true
+    },
+    {
+      "name": "invalid-apply",
+      "passed": true
+    },
+    {
+      "name": "invalid-clean",
+      "passed": true
+    },
+    {
+      "name": "invalid-build",
+      "passed": true
+    },
+    {
+      "name": "known-good-makefile-restored",
+      "passed": true
+    },
+    {
+      "name": "restored-clean",
+      "passed": true
+    },
+    {
+      "name": "restored-build",
+      "passed": true
+    },
+    {
+      "name": "restored-output",
+      "passed": true
+    }
+  ],
+  "scope": "Reference baseline behavior; no DRAFT/MDFixer automatic execution or A-group recheck asserted"
+}

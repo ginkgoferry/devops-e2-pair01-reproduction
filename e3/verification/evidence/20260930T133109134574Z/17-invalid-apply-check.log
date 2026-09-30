@@ -1,0 +1,8 @@
+argv: ['git', 'apply', '--check', 'e3/verification/patches/invalid.patch']
+cwd: <isolated-workspace>
+exit_code: 128
+stdout:
+
+stderr:
+error: corrupt patch at e3/verification/patches/invalid.patch:13
+
