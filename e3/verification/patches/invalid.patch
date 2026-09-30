@@ -1,0 +1,13 @@
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -2,7 +2,8 @@ CC = cc
+ CFLAGS = -O0
+ 
+ app: main.o
+-	$(CC) main.o -o app
++	@echo "intentional invalid candidate"
++	@false
+ 
+ %.o: %.c
+ 	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
