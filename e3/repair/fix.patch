@@ -1,0 +1,34 @@
+From: B组 成员2 <e3-repair@pair01.local>
+Subject: [PATCH] fix: declare missing header dependency for clib-configure
+
+Reference patch for MISSING dependency MD-CLIB-001.
+
+`clib-configure` embeds CLIB_VERSION from src/common/clib-settings.h, but
+the Makefile rule only listed .c prerequisites.  Editing the header
+therefore did not trigger a rebuild (漏重建).  Fix by declaring the header
+prerequisite through a Makefile macro, matching the existing
+`declaration_style = "macro"`.
+
+--- a/e3/repair/repro/Makefile
++++ b/e3/repair/repro/Makefile
+@@ -12,11 +12,13 @@
+
+ all: $(BINS)
+
+-# MISSING dependency (MD-CLIB-001):
+-#   target       : clib-configure
+-#   dependency   : src/common/clib-settings.h
+-#   build_file   : Makefile (this rule, below)
+-clib-configure: src/clib-configure.c src/common/clib-settings.c
++# Declare header prerequisites via a macro so that editing a header
++# rebuilds the targets that include it (declaration_style = "macro").
++CLIB_CONFIGURE_HDRS = src/common/clib-settings.h
++
++# MISSING dependency (MD-CLIB-001) — FIXED: the macro above adds
++# src/common/clib-settings.h as a prerequisite of clib-configure.
++clib-configure: src/clib-configure.c src/common/clib-settings.c $(CLIB_CONFIGURE_HDRS)
+ 	$(CC) $(CFLAGS) -o $@ src/clib-configure.c src/common/clib-settings.c
+
+ # REDUNDANT dependency (RD-CLIB-001):
+--
+2.39.5

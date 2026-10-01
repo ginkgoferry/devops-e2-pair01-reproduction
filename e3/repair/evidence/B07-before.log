@@ -1,0 +1,52 @@
+==================================================================
+B-07  修复前漏重建行为复现 (MISSING header dependency)
+==================================================================
+## 环境
+date    : 2026-10-01 19:20:24 CST
+make    : GNU Make 3.81
+cc      : Apple clang version 16.0.0 (clang-1600.0.26.6)
+uname   : Darwin RosolioMacbook.local 24.6.0 Darwin Kernel Version 24.6.0: Fri Feb 27 19:34:43 PST 2026; root:xnu-11417.140.69.709.8~1/RELEASE_ARM64_T8103 arm64
+
+------------------------------------------------------------------
+## 步骤1：干净构建（header 中 CLIB_VERSION = 0.1.0）
+------------------------------------------------------------------
+$ make clean && make
+rm -f clib-configure clib-search
+cc -Wall -std=c99 -Isrc -o clib-configure src/clib-configure.c src/common/clib-settings.c
+cc -Wall -std=c99 -Isrc -o clib-search src/clib-search.c
+make exit code: 0
+
+------------------------------------------------------------------
+## 步骤2：运行 clib-configure（预期 0.1.0）
+------------------------------------------------------------------
+$ ./clib-configure
+clib-configure 0.1.0
+exit code: 0
+
+------------------------------------------------------------------
+## 步骤3：修改头文件 CLIB_VERSION 0.1.0 -> 0.2.0
+------------------------------------------------------------------
+修改后头文件中的宏：
+5: * The CLIB_VERSION macro below is the value the incremental-build bug
+14: * Reproduction (B-07): change CLIB_VERSION 0.1.0 -> 0.2.0, run `make`,
+17:#define CLIB_VERSION "0.2.0"
+
+------------------------------------------------------------------
+## 步骤4：普通增量构建 make（不 clean）
+------------------------------------------------------------------
+$ make
+make: Nothing to be done for `all'.
+make exit code: 0
+
+------------------------------------------------------------------
+## 步骤5：再次运行 clib-configure（BUG 复现：仍输出 0.1.0）
+------------------------------------------------------------------
+$ ./clib-configure
+clib-configure 0.1.0
+exit code: 0
+
+------------------------------------------------------------------
+## 结论
+修改头文件后，普通增量 make 未触发 clib-configure 重编译，
+二进制仍输出旧版本 0.1.0 —— 即 MISSING 依赖导致的漏重建。
+==================================================================

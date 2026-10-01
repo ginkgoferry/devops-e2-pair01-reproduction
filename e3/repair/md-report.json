@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-repair-c0",
+  "trace_id": "trace-c0-repair",
+  "job_type": "REPAIR",
+  "status": "SUCCEEDED",
+  "input": {
+    "repository": {
+      "url": "https://github.com/clibs/clib.git",
+      "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f"
+    },
+    "configuration_id": "ubuntu22.04-gcc-make-default",
+    "image_uri": "oci://local/clib:c0",
+    "project_root": "/workspace/clib",
+    "report_uri": "artifact://pair01/e3/repair/md-report.json",
+    "build_file": "Makefile",
+    "finding": {
+      "finding_id": "MD-CLIB-001",
+      "type": "MISSING",
+      "target": "clib-configure",
+      "dependency": "src/common/clib-settings.h",
+      "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "configuration_id": "ubuntu22.04-gcc-make-default",
+      "build_file": "Makefile",
+      "declaration_line": 19,
+      "review_status": "CONFIRMED",
+      "evidence_uri": "artifact://pair01/e3/repair/evidence/B07-before.log"
+    },
+    "build_command": "make clean && make",
+    "verify_command": "./clib-configure"
+  },
+  "output": {
+    "patch_uri": "artifact://pair01/e3/repair/fix.patch",
+    "repair_report_uri": "artifact://pair01/e3/repair/repair-report.md",
+    "declaration_style": "macro",
+    "build": "PASSED",
+    "test": "PASSED",
+    "recheck": "PENDING_A_GROUP"
+  },
+  "error": null,
+  "_note": "E3 real-run MD report (not an E2 contract sample). The E2 sample listed dependency src/common/clib-settings.c as a placeholder; the E3 reproduction confirms the actual MISSING dependency is the header src/common/clib-settings.h, whose edit does not trigger a rebuild (see B07-before.log). declaration_line 19 is the clib-configure rule in e3/repair/repro/Makefile."
+}
