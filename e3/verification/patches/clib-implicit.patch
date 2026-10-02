@@ -1,0 +1,45 @@
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -20,6 +20,8 @@
+ DEPS = $(filter-out $(ODEPS), $(SDEPS))
+ OBJS = $(DEPS:.c=.o)
+ MAKEFILES = $(wildcard deps/*/Makefile)
++PROJECT_OBJS = $(SRC:.c=.o) $(COMMON_SRC:.c=.o)
++COMMON_OBJS = $(COMMON_SRC:.c=.o)
+ 
+ export CC
+ 
+@@ -49,8 +51,8 @@
+ 
+ build: $(BINS)
+ 
+-$(BINS): $(SRC) $(COMMON_SRC) $(MAKEFILES) $(OBJS)
+-	$(CC) $(CFLAGS) -o $@ $(COMMON_SRC) src/$(@:.exe=).c $(OBJS) $(LDFLAGS)
++$(BINS): %: src/%.o $(COMMON_OBJS) $(MAKEFILES) $(OBJS)
++	$(CC) $(CFLAGS) -o $@ src/$(@:.exe=).o $(COMMON_OBJS) $(OBJS) $(LDFLAGS)
+ 
+ $(MAKEFILES):
+ 	$(MAKE) -C $@
+@@ -58,10 +60,10 @@
+ 
+ %.o: %.c
+-	$(CC) $< -c -o $@ $(CFLAGS) -MMD
++	$(CC) $< -c -o $@ $(CFLAGS) -MMD -MP
+ 
+ clean:
+ 	$(foreach c, $(BINS), $(RM) $(c);)
+-	$(RM) $(OBJS)
++	$(RM) $(OBJS) $(PROJECT_OBJS)
+ 	$(RM) $(AUTODEPS)
+ 	cd test/cache && make clean
+ 	cd test/package && make clean
+@@ -79,7 +81,7 @@
+ 	@./test.sh
+ 
+ # create a list of auto dependencies
+-AUTODEPS:= $(patsubst %.c,%.d, $(DEPS)) $(patsubst %.c,%.d, $(SRC))
++AUTODEPS:= $(patsubst %.o,%.d, $(OBJS) $(PROJECT_OBJS))
+ 
+ # include by auto dependencies
+ -include $(AUTODEPS)

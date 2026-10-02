@@ -207,9 +207,14 @@ def replay_manifest(path, recorder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, help="Replay a member's JSON command manifest")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--manifest", type=Path, help="Replay a member's JSON command manifest")
+    modes.add_argument("--clib-source", type=Path, help="Verify real clib using a local upstream clone")
+    parser.add_argument("--repair-ref", help="Full research-repo commit containing member2 e3/repair inputs")
     parser.add_argument("--output", type=Path, help="New evidence directory; existing paths rejected")
     args = parser.parse_args()
+    if args.repair_ref and not args.clib_source:
+        parser.error("--repair-ref requires --clib-source")
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     output = args.output or ROOT / "evidence" / timestamp
     output.mkdir(parents=True, exist_ok=False)
@@ -218,19 +223,25 @@ def main():
               *sorted((ROOT / "patches").iterdir())]
     if args.manifest:
         inputs.append(args.manifest.resolve())
+    if args.clib_source:
+        inputs += [ROOT / "clib_baseline.py", ROOT / "fixtures" / "clib" / "oracle.json"]
     write_json(output / "input-hashes.json", {
         recorder.normalize(str(p)): sha256(p) for p in inputs if p.is_file()})
     environment(output)
     failure = None
     try:
-        if args.manifest:
+        if args.clib_source:
+            from clib_baseline import clib_baseline
+            clib_baseline(recorder, args.clib_source.resolve(), args.repair_ref)
+        elif args.manifest:
             replay_manifest(args.manifest.resolve(), recorder)
         else:
             leader_baseline(recorder)
     except Exception as exc:
         failure = str(exc)
     write_json(output / "summary.json", {
-        "mode": "member-manifest" if args.manifest else "leader-baseline",
+        "mode": "clib-leader-baseline" if args.clib_source else
+                "member-manifest" if args.manifest else "leader-baseline",
         "status": "FAILED" if failure else "PASSED", "error": failure,
         "checks": recorder.checks,
         "scope": "Reference baseline behavior; no DRAFT/MDFixer automatic execution or A-group recheck asserted"})
