@@ -1,0 +1,332 @@
+{
+  "mode": "clib-leader-baseline",
+  "status": "PASSED",
+  "error": null,
+  "checks": [
+    {
+      "name": "member-ref-is-full-sha",
+      "passed": true
+    },
+    {
+      "name": "local-upstream-clone-exists",
+      "passed": true
+    },
+    {
+      "name": "read-member-fix.patch",
+      "passed": true
+    },
+    {
+      "name": "read-member-PINNED.json",
+      "passed": true
+    },
+    {
+      "name": "read-member-md-report.json",
+      "passed": true
+    },
+    {
+      "name": "member-source-version-matches",
+      "passed": true
+    },
+    {
+      "name": "clone-upstream-local",
+      "passed": true
+    },
+    {
+      "name": "checkout-clib-c0",
+      "passed": true
+    },
+    {
+      "name": "source-sha",
+      "passed": true
+    },
+    {
+      "name": "original-sha256-Makefile",
+      "passed": true
+    },
+    {
+      "name": "original-sha256-src/common/clib-settings.c",
+      "passed": true
+    },
+    {
+      "name": "read-upstream-c1-makefile",
+      "passed": true
+    },
+    {
+      "name": "curl-config-version",
+      "passed": true
+    },
+    {
+      "name": "curl-config-cflags",
+      "passed": true
+    },
+    {
+      "name": "curl-config-libs",
+      "passed": true
+    },
+    {
+      "name": "c0-clean",
+      "passed": true
+    },
+    {
+      "name": "c0-build",
+      "passed": true
+    },
+    {
+      "name": "c0-version",
+      "passed": true
+    },
+    {
+      "name": "c0-manifest",
+      "passed": true
+    },
+    {
+      "name": "c0-manifest-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "member-source-edit-newer-than-binary",
+      "passed": true
+    },
+    {
+      "name": "c0-source-incremental",
+      "passed": true
+    },
+    {
+      "name": "c0-missed-source-rebuild",
+      "passed": true
+    },
+    {
+      "name": "c0-stale-manifest",
+      "passed": true
+    },
+    {
+      "name": "c0-stale-manifest-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "c0-control-clean",
+      "passed": true
+    },
+    {
+      "name": "c0-control-build",
+      "passed": true
+    },
+    {
+      "name": "c0-control-new-manifest",
+      "passed": true
+    },
+    {
+      "name": "c0-control-new-manifest-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "c0-control-matching-manifest",
+      "passed": true
+    },
+    {
+      "name": "c0-control-matching-manifest-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "member-patch-check",
+      "passed": true
+    },
+    {
+      "name": "member-patch-apply",
+      "passed": true
+    },
+    {
+      "name": "member-patch-equals-upstream-c1",
+      "passed": true
+    },
+    {
+      "name": "member-clean",
+      "passed": true
+    },
+    {
+      "name": "member-build",
+      "passed": true
+    },
+    {
+      "name": "member-original-manifest",
+      "passed": true
+    },
+    {
+      "name": "member-original-manifest-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "member-fixed-source-edit-newer-than-binary",
+      "passed": true
+    },
+    {
+      "name": "member-source-incremental",
+      "passed": true
+    },
+    {
+      "name": "member-source-relinked",
+      "passed": true
+    },
+    {
+      "name": "member-fixed-manifest",
+      "passed": true
+    },
+    {
+      "name": "member-fixed-manifest-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "member-fixed-matching-manifest",
+      "passed": true
+    },
+    {
+      "name": "member-fixed-matching-manifest-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "header-baseline-clean",
+      "passed": true
+    },
+    {
+      "name": "header-baseline-build",
+      "passed": true
+    },
+    {
+      "name": "member-version",
+      "passed": true
+    },
+    {
+      "name": "header-boundary-edit-newer-than-binary",
+      "passed": true
+    },
+    {
+      "name": "member-header-incremental",
+      "passed": true
+    },
+    {
+      "name": "member-header-still-missing",
+      "passed": true
+    },
+    {
+      "name": "member-header-stale-version",
+      "passed": true
+    },
+    {
+      "name": "header-control-clean",
+      "passed": true
+    },
+    {
+      "name": "header-control-build",
+      "passed": true
+    },
+    {
+      "name": "header-control-version",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-check",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-apply",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-clean",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-build",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-initial-version",
+      "passed": true
+    },
+    {
+      "name": "clib-dot-d-includes-version-header",
+      "passed": true
+    },
+    {
+      "name": "implicit-header-9.9.2-newer-than-binary",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-incremental-9.9.2",
+      "passed": true
+    },
+    {
+      "name": "clib-configure-recompiled-9.9.2",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-version-9.9.2",
+      "passed": true
+    },
+    {
+      "name": "implicit-header-9.9.3-newer-than-binary",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-incremental-9.9.3",
+      "passed": true
+    },
+    {
+      "name": "clib-configure-recompiled-9.9.3",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-version-9.9.3",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-manifest-regression",
+      "passed": true
+    },
+    {
+      "name": "clib-implicit-manifest-regression-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "clib-invalid-check",
+      "passed": true
+    },
+    {
+      "name": "clib-invalid-apply",
+      "passed": true
+    },
+    {
+      "name": "clib-invalid-build",
+      "passed": true
+    },
+    {
+      "name": "clib-invalid-failure-cause",
+      "passed": true
+    },
+    {
+      "name": "clib-known-good-makefile-restored",
+      "passed": true
+    },
+    {
+      "name": "clib-restored-clean",
+      "passed": true
+    },
+    {
+      "name": "clib-restored-build",
+      "passed": true
+    },
+    {
+      "name": "clib-restored-version",
+      "passed": true
+    },
+    {
+      "name": "clib-restored-manifest",
+      "passed": true
+    },
+    {
+      "name": "clib-restored-manifest-semantic-output",
+      "passed": true
+    }
+  ],
+  "scope": "Reference baseline behavior; no DRAFT/MDFixer automatic execution or A-group recheck asserted"
+}

@@ -1,0 +1,8 @@
+argv: ['git', 'checkout', '--detach', '29b81162e796c6efa45d2ad42db8b191a04f771f']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 0
+stdout:
+
+stderr:
+HEAD is now at 29b8116 ci: Upgrade actions
+

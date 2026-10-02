@@ -1,0 +1,100 @@
+{
+  "mode": "clib-leader-baseline",
+  "status": "FAILED",
+  "error": "Check failed: c0-missed-source-rebuild; see evidence logs",
+  "checks": [
+    {
+      "name": "member-ref-is-full-sha",
+      "passed": true
+    },
+    {
+      "name": "local-upstream-clone-exists",
+      "passed": true
+    },
+    {
+      "name": "read-member-fix.patch",
+      "passed": true
+    },
+    {
+      "name": "read-member-PINNED.json",
+      "passed": true
+    },
+    {
+      "name": "read-member-md-report.json",
+      "passed": true
+    },
+    {
+      "name": "member-source-version-matches",
+      "passed": true
+    },
+    {
+      "name": "clone-upstream-local",
+      "passed": true
+    },
+    {
+      "name": "checkout-clib-c0",
+      "passed": true
+    },
+    {
+      "name": "source-sha",
+      "passed": true
+    },
+    {
+      "name": "original-sha256-Makefile",
+      "passed": true
+    },
+    {
+      "name": "original-sha256-src/common/clib-settings.c",
+      "passed": true
+    },
+    {
+      "name": "read-upstream-c1-makefile",
+      "passed": true
+    },
+    {
+      "name": "curl-config-version",
+      "passed": true
+    },
+    {
+      "name": "curl-config-cflags",
+      "passed": true
+    },
+    {
+      "name": "curl-config-libs",
+      "passed": true
+    },
+    {
+      "name": "c0-clean",
+      "passed": true
+    },
+    {
+      "name": "c0-build",
+      "passed": true
+    },
+    {
+      "name": "c0-version",
+      "passed": true
+    },
+    {
+      "name": "c0-manifest",
+      "passed": true
+    },
+    {
+      "name": "c0-manifest-semantic-output",
+      "passed": true
+    },
+    {
+      "name": "member-source-edit-newer-than-binary",
+      "passed": true
+    },
+    {
+      "name": "c0-source-incremental",
+      "passed": true
+    },
+    {
+      "name": "c0-missed-source-rebuild",
+      "passed": false
+    }
+  ],
+  "scope": "Reference baseline behavior; no DRAFT/MDFixer automatic execution or A-group recheck asserted"
+}

@@ -1,0 +1,55 @@
+argv: ['git', 'show', 'bdf5b3888e48b50516dda3ddaaf8df4fb51e5938:e3/repair/md-report.json']
+cwd: .
+exit_code: 0
+stdout:
+{
+  "schema_version": "1.0",
+  "job_id": "job-repair-c0",
+  "trace_id": "trace-c0-repair",
+  "job_type": "REPAIR",
+  "status": "SUCCEEDED",
+  "input": {
+    "repository": {
+      "url": "https://github.com/clibs/clib.git",
+      "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f"
+    },
+    "configuration_id": "ubuntu22.04-gcc-make-default",
+    "project_root": "clibs/clib @ C0（由 rerun.sh 克隆并校验 sha256）",
+    "report_uri": "artifact://pair01/artifacts/full-c0/error-report.json",
+    "build_file": "Makefile",
+    "finding": {
+      "finding_id": "MD-CLIB-001",
+      "type": "MISSING",
+      "target": "clib-configure",
+      "target_rule": "$(BINS)",
+      "dependency": "src/common/clib-settings.c",
+      "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "configuration_id": "ubuntu22.04-gcc-make-default",
+      "build_file": "Makefile",
+      "declaration_line": 52,
+      "review_status": "CONFIRMED",
+      "evidence_uri": "artifact://pair01/e3/repair/evidence/B07-before.log"
+    },
+    "build_command": "make clean && make",
+    "verify_command": "cd <含 clib.json 的目录> && <repo>/clib-configure"
+  },
+  "output": {
+    "patch_uri": "artifact://pair01/e3/repair/fix.patch",
+    "repair_report_uri": "artifact://pair01/e3/repair/repair-report.md",
+    "declaration_style": "macro",
+    "build": "PASSED",
+    "test": "PASSED",
+    "recheck": "PENDING_A_GROUP"
+  },
+  "error": null,
+  "executed_environment": {
+    "configuration_match": "EQUIVALENT",
+    "actual": "macOS 24.6.0 (arm64) + Apple clang 16.0.0 + GNU Make 3.81",
+    "contract_value": "ubuntu22.04-gcc-make-default",
+    "why": "本机无 Docker，无法在 ubuntu:22.04 容器内运行；漏重建属 make 前置依赖机理，与编译器实现无关。详见 environment.md。"
+  },
+  "_note": "E3 真实运行结果（非 E2 契约样例）。dependency 采用实测值 src/common/clib-settings.c，与 E2 契约样例 artifacts/full-c0/MD-CLIB-001.json 记录一致。declaration_line=52 指 C0 Makefile 第 52 行 ``$(BINS): $(SRC) $(MAKEFILES) $(OBJS)``，该行漏掉了 $(COMMON_SRC)。上游继任提交 C1 (2e8f12f) 的修复与此完全对应。"
+}
+
+stderr:
+
