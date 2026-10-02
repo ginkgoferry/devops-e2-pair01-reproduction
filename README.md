@@ -61,4 +61,5 @@ python3 validate.py
 - 分工与截止时间：[B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)。
 - 实验、环境、预期与实际日志：[e3/verification/README.md](e3/verification/README.md)。
 - 运行：`python3 e3/verification/verify.py`；无需额外Python依赖。
-- 已在Mac完成Implicit参考修复、增量重建、无效候选拒绝和恢复。固定答案为B组自行构造的人工样本，尚未接入其他成员或A组的真实数据。
+- 原独立小样本已在Mac完成Implicit参考修复、增量重建、无效候选拒绝和恢复；现已增加真实clib C0的成员2修复复核与组长扩展入口：`python3 e3/verification/verify.py --clib-source <本地clib克隆>`。
+- 人工预期标明`B_GROUP_ORACLE`，与实际日志分开；Ubuntu配置、成员1DRAFT复跑、成员2修正版最终验收和A组确认仍未完成。交接与待办见[e3/verification/HANDOFF.md](e3/verification/HANDOFF.md)。

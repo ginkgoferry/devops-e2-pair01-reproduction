@@ -1,8 +1,48 @@
 # B组组长 E3 验证基线
 
-本目录完成组长现在可以独立执行的B-10、B-11及B-08/B-09的Implicit扩展。使用B组自行构造的GNU Make小样本，人工答案来源为`B_GROUP_ORACLE`。这是参考补丁与构建行为实验；后续接入成员2的固定样本、成员1的DRAFT环境及A组复核。
+本目录保存组长的B-10、B-11及B-08/B-09 Implicit扩展。保留原GNU Make小样本，并接入成员2提供的真实`clibs/clib` C0与宏修复，再在同一项目验证头文件依赖、Implicit扩展及拒绝恢复。人工答案来源为`B_GROUP_ORACLE`；这是参考补丁与构建行为实验，不是自动MDFixer执行结果。
 
-## 一键运行
+## 真实clib复跑（组长当前主要入口）
+
+准备一个本地上游克隆，再运行：
+
+```bash
+# 已有clib克隆时无需重新下载；首次准备使用独立目录。
+clib_source_dir="$(mktemp -d)"
+git clone https://github.com/clibs/clib.git "$clib_source_dir"
+python3 e3/verification/verify.py --clib-source "$clib_source_dir"
+```
+
+需要Python 3、Git、GNU Make、C编译器、libcurl开发文件与`curl-config`。脚本只从该克隆本地复制，检出C0并核验哈希，不改原克隆或当前研究分支；初次下载之外不需要网络或Docker。每次使用新临时工作区和独立证据目录，临时二进制不提交。
+
+默认固定成员2交付SHA为`bdf5b3888e48b50516dda3ddaaf8df4fb51e5938`。本地研究仓库需要有该提交（可先`git fetch origin`）；修正版交付后使用`--repair-ref <新的完整SHA>`重跑。不需要先合并他的分支。脚本从该提交读取原始Patch、PINNED和报告，保存哈希与副本；他的待改文档不在组长分支代改。
+
+| 场景 | 独立验收判据 |
+|---|---|
+| 成员2原始MD | C0改`clib-settings.c`后增量不重建，`clib.json`仍成功；clean后返回244，而匹配的新manifest再次成功 |
+| 成员2宏修复 | `git apply --check`及应用通过；Makefile逐字节等于上游C1；同样改`.c`后增量更新功能行为 |
+| 宏修复边界 | 改`src/version.h`后仍输出旧版2.8.5；clean对照输出9.9.1 |
+| 组长Implicit扩展 | 编译项目`.o`，用`-MMD -MP`生成并包含`.d`；`src/clib-configure.d`包含`src/version.h` |
+| 连续头文件更新 | 不clean分别改为9.9.2、9.9.3，两次均重新编译并输出对应版本，退出0；扩展后`make all`生成9个默认二进制 |
+| 无效候选与恢复 | 候选可应用；`make -B clib-configure`退出2且出现专用标记；拒绝后恢复Makefile哈希，重建和功能验证再次通过 |
+
+版本测试使用`clib-configure --version`，它在解析参数时即退出，不走`clib -V`的在线发布检查；与成员2的manifest行为测试互相补充。所有构建成功都要求退出0；预期失败使用精确退出码，命令不存在、超时和其他异常不会冒充通过。
+
+范围：默认POSIX配置，功能断言集中于`clib-configure`，另外检查扩展后和恢复后`make all`成功。不声称完整上游测试、Windows EXE、STATIC、DEBUG或其他配置都已验证。Implicit参考Patch会把项目源码改成先编译对象再链接，改动比成员2的一行宏修复大，必须以本目录的行为实验独立验收。
+
+交接与最终未完成项见`HANDOFF.md`。成员1DRAFT、成员2修正版最终验收、组内评审及最终ZIP仍待完成；尚未获得A组确认。原约定Ubuntu未补跑，Mac实测与Ubuntu契约配置分开记录。
+
+### 本次实际结果（2026-10-02）
+
+- 最终真实clib运行：`evidence/20261002T134555730811Z/`，全部通过。环境为Darwin 25.6.0 arm64、Apple clang 21、GNU Make 3.81、Python 3.14.6；Docker服务未运行。本次无需云主机，也没有Ubuntu实验结论。
+- 成员宏修复、两次头文件更新、默认9个二进制构建、无效候选退出2、拒绝与恢复均通过；恢复后`make all`成功，`clib-configure --version`输出9.9.3，manifest功能回归通过。
+- 输入、原始成员交付、人工预期和实际结果分别保存在`input-hashes.json`、`member-inputs/`、`oracle.json`、`commands.json`／逐条日志／`summary.json`；候选决策另存`clib-candidate-decision.json`。开发时未提交的脚本由SHA-256标识，运行时Git基准SHA不冒充修改后的最终提交SHA。
+- 中间通过版本`evidence/20261002T134243163123Z/`保留；最终版本增加了默认`make all`和恢复后全构建检查。旧小样本本次复跑见`evidence/20261002T134556855008Z/`，30项检查、23条命令全部通过；脚本自身9项单元测试通过。
+- 开发失败记录保留：`20261002T134053806048Z`误把指定目标的“is up to date”文案当作失败，改为检查是否链接、二进制哈希及功能行为；`20261002T134142036315Z`发现新Patch的hunk行数错误，修正后重新完整运行。这两个目录明确标为FAILED，不作为通过证据。
+
+证据快照中的上游源码来自上述clib C0，保留原版权注释；其MIT许可原文位于`fixtures/clib/LICENSE.upstream`。除明确记录的源码故障注入和Makefile参考Patch外，不修改上游程序逻辑。
+
+## 原独立小样本一键运行
 
 在仓库根目录执行：
 
@@ -61,11 +101,11 @@ python3 e3/verification/verify.py --manifest path/to/manifest.json
 python3 e3/verification/test_verify.py
 ```
 
-检查正常输出通过、错误输出失败、缺失命令与超时不能冒充预期失败、缺失产物失败。
+检查正常输出通过、错误输出失败、缺失命令与超时不能冒充预期失败、缺失产物失败；另检查clib行为的精确退出码、错误成功输出和源码替换前提。
 
 ## 尚待其他成员交付
 
 - 成员1：Dockerfile、镜像信息及DRAFT日志，用于独立复跑。
-- 成员2：已固定的MD报告、源码版本及Target修复，用于接入本脚本并复核。
+- 成员2：当前真实C0与Macro修复已固定接入，修正版报告及最终PR待验收后按新SHA重跑。
 - A组：后续独立复核。目前未向A组沟通或生成其确认记录。
 - B-12：本人的记录已写；其他成员贡献、最终合并、最终SHA和提交ZIP待完整材料到齐后完成。
