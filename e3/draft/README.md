@@ -25,13 +25,13 @@
 成功镜像的构建命令：
 
 ```bash
-docker build -f e3/draft/Dockerfile.reference -t nju-e3-draft-reference:20261003 .
+docker build -f e3/draft/Dockerfile.reference -t nju-e3-draft-reference:20261004 .
 ```
 
 成功镜像的功能验证：
 
 ```bash
-docker run --rm nju-e3-draft-reference:20261003
+docker run --rm nju-e3-draft-reference:20261004
 ```
 
 预期输出为 `hello E3`，退出码为 `0`。
