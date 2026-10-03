@@ -3,8 +3,8 @@ $PSNativeCommandUseErrorActionPreference = $false
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot "../..")).Path
 $evidence = Join-Path $PSScriptRoot "evidence"
-$brokenTag = "nju-e3-draft-broken:20261004"
-$referenceTag = "nju-e3-draft-reference:20261004"
+$brokenTag = "nju-e3-draft-broken:20261003"
+$referenceTag = "nju-e3-draft-reference:20261003"
 
 New-Item -ItemType Directory -Force -Path $evidence | Out-Null
 
