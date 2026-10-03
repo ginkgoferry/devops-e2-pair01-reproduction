@@ -1,0 +1,20 @@
+{
+  "source_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "member_commit": "2790d1a7718726d3e6f1a040c3e821f80e0acd75",
+  "review_status": "INDEPENDENT_BEHAVIOR_CHECK_ONLY",
+  "member_final_acceptance": "REVIEWED_MERGED_PR_8",
+  "provenance": "B_GROUP_ORACLE",
+  "files": {
+    "fix.patch": {
+      "sha256": "e4ff982e4aaa2119e4bdfc0ca37a43a3ee1775e3b5de7a8f5fa4cf452ef340e8"
+    },
+    "sample/PINNED.json": {
+      "sha256": "6550ebb8afa60714b145b09fe602d03006a54328589246ae78058061a9185b5c"
+    },
+    "md-report.json": {
+      "sha256": "f0ea35944d6d5dc4101a2e95ccfd49b01fa6cf1c4dd0dc16c0cdcfa3cda2d3db"
+    }
+  },
+  "independent_macro_behavior": "PASSED",
+  "leader_implicit_and_recovery": "PASSED"
+}

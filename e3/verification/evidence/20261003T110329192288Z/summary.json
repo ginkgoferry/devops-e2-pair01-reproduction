@@ -1,0 +1,16 @@
+{
+  "mode": "clib-leader-baseline",
+  "status": "FAILED",
+  "error": "name 'member_ref' is not defined",
+  "checks": [
+    {
+      "name": "member-ref-is-full-sha",
+      "passed": true
+    },
+    {
+      "name": "local-upstream-clone-exists",
+      "passed": true
+    }
+  ],
+  "scope": "Reference baseline behavior; no DRAFT/MDFixer automatic execution or A-group recheck asserted"
+}

@@ -1,0 +1,9 @@
+argv: ['git', 'clone', '--local', '--no-hardlinks', '--no-checkout', '<local-upstream-clone>', '<isolated-clib-workspace>/clib']
+cwd: <isolated-clib-workspace>
+exit_code: 0
+stdout:
+
+stderr:
+Cloning into '<isolated-clib-workspace>/clib'...
+done.
+
