@@ -62,7 +62,11 @@ def clib_baseline(recorder, source, repair_ref=None):
     recorder.path_labels[str(source)] = "<local-upstream-clone>"
     delivery = {"source_commit": oracle["source_commit"], "member_commit": ref,
                 "review_status": "INDEPENDENT_BEHAVIOR_CHECK_ONLY",
-                "member_final_acceptance": "PENDING_CORRECTED_PR",
+                "member_final_acceptance": (
+                    oracle["member_delivery_status"]
+                    if ref == oracle["member_delivery_commit"]
+                    else "PENDING_REVIEW_OF_OVERRIDE_REF"
+                ),
                 "provenance": "B_GROUP_ORACLE", "files": {}}
     member_dir = recorder.output / "member-inputs"
     member_dir.mkdir()
