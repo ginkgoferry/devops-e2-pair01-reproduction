@@ -1,6 +1,7 @@
 E3-B02 统一复跑（成员2 · B-06 ~ B-09）
 固定对象：clibs/clib C0=29b81162e796c6efa45d2ad42db8b191a04f771f
-工作区：/var/folders/63/cr4sc42d2zg_9_j_2txtszn80000gp/T//e3-repair-rerun
+本次运行目录：/var/folders/63/cr4sc42d2zg_9_j_2txtszn80000gp/T//e3-repair-rerun/run-20261003-131429（每次运行独立目录）
+复用克隆缓存：/var/folders/63/cr4sc42d2zg_9_j_2txtszn80000gp/T//e3-repair-rerun/mirror
 参考文件：/Users/Zhuanz/IdeaProjects/devops-e2-pair01-reproduction/e3/repair/sample/PINNED.json
 ==================================================================
 B-07 修复前漏重建复现（C0，未打 Patch）
@@ -8,14 +9,14 @@ B-07 修复前漏重建复现（C0，未打 Patch）
 ------------------------------------------------------------------
 [1/6] 准备 C0 源码树
 ------------------------------------------------------------------
-克隆 https://github.com/clibs/clib.git（本次运行唯一一次网络操作）
+复用已克隆的源码镜像：/var/folders/63/cr4sc42d2zg_9_j_2txtszn80000gp/T//e3-repair-rerun/mirror
   PASS 固定版本: 29b81162e796c6efa45d2ad42db8b191a04f771f
   PASS Makefile sha256(C0): 413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad
   PASS clib-settings.c sha256(C0): eb339c8ed96452b8c0c928a3b4b52bca1e760b2ac989d94d6a7816f6ba435102
 ------------------------------------------------------------------
 [2/6] 干净构建：make clean && make
 ------------------------------------------------------------------
-  PASS 构建退出码: 0
+  PASS B-07 干净构建退出码: 0
   PASS 已生成 clib-configure
 ------------------------------------------------------------------
 [3/6] 基线功能验证：clib-configure 认识 clib.json
@@ -30,6 +31,7 @@ B-07 修复前漏重建复现（C0，未打 Patch）
 [5/6] 普通增量构建：make
 ------------------------------------------------------------------
 make: Nothing to be done for `default'.
+  PASS B-07 增量构建退出码: 0
   PASS B-07 增量构建: 输出包含 'Nothing to be done'
   PASS B-07 增量构建: 输出不含 'clib-settings.c'
 ------------------------------------------------------------------
@@ -40,7 +42,8 @@ make: Nothing to be done for `default'.
 ------------------------------------------------------------------
 [对照] make clean && make 后行为改变 => 源码改动本身有效
 ------------------------------------------------------------------
-  PASS B-07 对照组（干净重建） 退出码（新行为）: 244（非 0，已不再认识 clib.json）
+  PASS B-07 对照组干净构建退出码: 0
+  PASS B-07 对照组（干净重建） 退出码（新行为）: 244
   PASS B-07 对照组（干净重建） 新行为输出: 输出不含 'configured 0 packages'
   结论：源码改动是真实有效的，只有普通增量构建漏掉了它。
 ==================================================================

@@ -26,6 +26,10 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 PATCH_FILE="$REPO_ROOT/e3/repair/fix.patch"
 PINNED="$REPO_ROOT/e3/repair/sample/PINNED.json"
 BASE_DIR="${TMPDIR:-/tmp}/e3-repair-rerun"
+# 每次运行创建独立目录，保留历史证据（PPT E3/13：每次运行创建新目录，保留已有工作）。
+# mirror/ 是跨运行复用的只读克隆缓存，不属于单次运行证据。
+RUN_ID="$(date +%Y%m%d-%H%M%S)"
+RUN_DIR="$BASE_DIR/run-$RUN_ID"
 
 CLIB_URL="https://github.com/clibs/clib.git"
 C0="29b81162e796c6efa45d2ad42db8b191a04f771f"
@@ -34,6 +38,11 @@ C0="29b81162e796c6efa45d2ad42db8b191a04f771f"
 C0_MAKEFILE_SHA="413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad"
 # C0 的 src/common/clib-settings.c 应与此哈希一致。
 C0_SETTINGS_C_SHA="eb339c8ed96452b8c0c928a3b4b52bca1e760b2ac989d94d6a7816f6ba435102"
+
+# 新行为（manifest 缺失）的确定退出码：clib-configure 的 main() 在
+# configure_package_with_manifest_name() 找不到 manifest 时返回 -ENOMEM(-12)，
+# 经 shell 截断为 8 位即 244。该值由源码路径决定，与编译器/操作系统无关。
+EXPECT_NEW_RC=244
 
 SETTINGS_C="src/common/clib-settings.c"
 MANIFEST_OLD='{"clib.json", "package.json", 0}'
@@ -138,11 +147,11 @@ PY
 
 # 在一个只含 clib.json、没有任何依赖的目录里运行 clib-configure。
 #   旧行为（认识 clib.json）：退出码 0，输出 "configured 0 packages"
-#   新行为（不认识 clib.json）：非 0 退出码，且无 "configured 0 packages"
+#   新行为（不认识 clib.json）：退出码 244，且无 "configured 0 packages"
 run_verify() {
   # run_verify <源码树目录>   -> 设置 VERIFY_RC 与 VERIFY_OUT
   local tree="$1" proj
-  proj="$BASE_DIR/proj"
+  proj="$RUN_DIR/proj"
   rm -rf "$proj"; mkdir -p "$proj"
   printf '{"name":"probe","version":"1.0.0"}\n' > "$proj/clib.json"
   VERIFY_OUT="$( cd "$proj" && "$tree/clib-configure" 2>&1 )"
@@ -155,11 +164,7 @@ check_old_behavior() {
 }
 
 check_new_behavior() {
-  if [ "$VERIFY_RC" -ne 0 ]; then
-    pass "$1 退出码（新行为）: ${VERIFY_RC}（非 0，已不再认识 clib.json）"
-  else
-    fail "$1 退出码（新行为）: 期望非 0，实际 0；输出：$VERIFY_OUT"
-  fi
+  expect_eq "$1 退出码（新行为）" "$EXPECT_NEW_RC" "$VERIFY_RC"
   expect_absent "$1 新行为输出" "configured 0 packages" "$VERIFY_OUT"
 }
 
@@ -167,7 +172,7 @@ check_new_behavior() {
 # B-07：修复前漏重建
 # ------------------------------------------------------------------
 run_b07() {
-  local tree="$BASE_DIR/b07"
+  local tree="$RUN_DIR/b07"
   hr
   say "B-07 修复前漏重建复现（C0，未打 Patch）"
   hr
@@ -176,8 +181,8 @@ run_b07() {
   prepare_tree "$tree"
 
   sub; say "[2/6] 干净构建：make clean && make"; sub
-  ( cd "$tree" && make clean >/dev/null 2>&1; make >"$BASE_DIR/b07-build.log" 2>&1 )
-  expect_eq "构建退出码" "0" "$?"
+  ( cd "$tree" && make clean >/dev/null 2>&1; make >"$RUN_DIR/b07-build.log" 2>&1 )
+  expect_eq "B-07 干净构建退出码" "0" "$?"
   [ -x "$tree/clib-configure" ] && pass "已生成 clib-configure" || fail "未生成 clib-configure"
 
   sub; say "[3/6] 基线功能验证：clib-configure 认识 clib.json"; sub
@@ -189,8 +194,10 @@ run_b07() {
   say "  改动内容：$MANIFEST_OLD  =>  $MANIFEST_NEW"
 
   sub; say "[5/6] 普通增量构建：make"; sub
-  local out; out="$( cd "$tree" && make 2>&1 )"
+  local out rc
+  out="$( cd "$tree" && make 2>&1 )"; rc=$?
   say "$out"
+  expect_eq "B-07 增量构建退出码" "0" "$rc"
   expect_contains "B-07 增量构建" "Nothing to be done" "$out"
   expect_absent   "B-07 增量构建" "clib-settings.c" "$out"
 
@@ -199,7 +206,8 @@ run_b07() {
   check_old_behavior "B-07（漏重建）"
 
   sub; say "[对照] make clean && make 后行为改变 => 源码改动本身有效"; sub
-  ( cd "$tree" && make clean >/dev/null 2>&1 && make >"$BASE_DIR/b07-clean-build.log" 2>&1 )
+  ( cd "$tree" && make clean >/dev/null 2>&1 && make >"$RUN_DIR/b07-clean-build.log" 2>&1 )
+  expect_eq "B-07 对照组干净构建退出码" "0" "$?"
   run_verify "$tree"
   check_new_behavior "B-07 对照组（干净重建）"
   say "  结论：源码改动是真实有效的，只有普通增量构建漏掉了它。"
@@ -209,7 +217,7 @@ run_b07() {
 # B-09：应用参考 Patch 后的增量构建
 # ------------------------------------------------------------------
 run_b09() {
-  local tree="$BASE_DIR/b09"
+  local tree="$RUN_DIR/b09"
   hr
   say "B-09 应用参考 Patch 后验证增量构建（C0 + fix.patch）"
   hr
@@ -229,8 +237,8 @@ run_b09() {
   grep -n '^\$(BINS):' "$tree/Makefile" | sed 's/^/    /'
 
   sub; say "[3/6] 干净构建：make clean && make"; sub
-  ( cd "$tree" && make clean >/dev/null 2>&1; make >"$BASE_DIR/b09-build.log" 2>&1 )
-  expect_eq "构建退出码" "0" "$?"
+  ( cd "$tree" && make clean >/dev/null 2>&1; make >"$RUN_DIR/b09-build.log" 2>&1 )
+  expect_eq "B-09 干净构建退出码" "0" "$?"
 
   sub; say "[4/6] 基线功能验证"; sub
   run_verify "$tree"
@@ -238,8 +246,10 @@ run_b09() {
 
   sub; say "[5/6] 再次修改 ${SETTINGS_C}，然后普通增量构建：make"; sub
   edit_settings "$tree"
-  local out nrelink; out="$( cd "$tree" && make 2>&1 )"
+  local out rc nrelink
+  out="$( cd "$tree" && make 2>&1 )"; rc=$?
   say "$out"
+  expect_eq "B-09 增量构建退出码" "0" "$rc"
   nrelink="$(printf '%s\n' "$out" | grep -c -- '-o ' )"
   say "  => 本次增量构建共执行 $nrelink 条链接命令（全部 $(printf '%s' "$out" | grep -c 'clib-settings.c') 条命令都带上了 clib-settings.c）"
   expect_contains "B-09 增量构建" "clib-settings.c" "$out"
@@ -260,9 +270,12 @@ if [ ! -f "$PATCH_FILE" ]; then
   say "缺少 Patch 文件：$PATCH_FILE"; exit 1
 fi
 
+mkdir -p "$RUN_DIR"
+
 say "E3-B02 统一复跑（成员2 · B-06 ~ B-09）"
 say "固定对象：clibs/clib C0=$C0"
-say "工作区：$BASE_DIR"
+say "本次运行目录：${RUN_DIR}（每次运行独立目录）"
+say "复用克隆缓存：$MIRROR"
 say "参考文件：$PINNED"
 
 case "${1:-all}" in

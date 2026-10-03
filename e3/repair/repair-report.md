@@ -14,6 +14,10 @@
 | commit | `29b81162e796c6efa45d2ad42db8b191a04f771f`（C0） |
 | configuration_id | `ubuntu22.04-gcc-make-default` |
 
+> 本 finding 是 B 组的固定 MD 报告，标记 `provenance=B_GROUP_ORACLE`（人工预期/oracle），
+> 与 `evidence/` 中的实测结果分开记录；`md-report.json` 中 `oracle` 存人工预期、`measured`
+> 存实测结果。
+
 ## 修复理由
 
 C0 的 Makefile 第 52 行是：

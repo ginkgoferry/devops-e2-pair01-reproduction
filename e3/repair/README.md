@@ -13,13 +13,14 @@
 | `sample/PINNED.json` | 固定样本清单：仓库、C0/C1/C2、sha256、构建与验证命令（B-06） |
 | `sample/Makefile.C0` | C0 的 `Makefile` 原文（缺陷版本，第 52 行漏 `$(COMMON_SRC)`） |
 | `sample/Makefile.C1-reference` | C1 的 `Makefile` 原文（上游修复版本） |
-| `md-report.json` | 固定 MD 报告（E3 真实运行版，非 E2 契约样例） |
+| `md-report.json` | 固定 MD 报告（`provenance=B_GROUP_ORACLE`，分离人工预期 `oracle` 与实测 `measured`，非 E2 契约样例） |
 | `repair-report.md` | 修复报告：修复理由、声明风格、与上游 C1 的关系（B-08） |
 | `fix.patch` | 参考 Patch，与上游 C1 对 `Makefile` 的改动逐字节等价，`git apply` 可干净应用 |
 | `evidence/B07-before.log` | 修复前漏重建证据（B-07） |
 | `evidence/B09-after.log` | 修复后增量构建验证证据（B-09） |
 | `evidence/header-case-after-macro-fix.log` | 宏修复的已知边界：头文件仍未被覆盖（交接组长） |
-| `evidence/rerun-script.log` | `rerun.sh` 全流程输出 |
+| `evidence/rerun-script.log` | `rerun.sh` 全流程输出（最新一次运行） |
+| `evidence/rerun-<RUN_ID>.log` | 按运行日期另存的完整日志（如 `rerun-20261003.log`），保留历史证据 |
 | `rerun.sh` | 统一复跑脚本，一键重跑 B-07 与 B-09 |
 | `environment.md` | 环境与工具版本、与 `configuration_id` 的差异、复跑说明 |
 
@@ -31,7 +32,7 @@
 | 上游仓库 | `https://github.com/clibs/clib.git` |
 | commit | `29b81162e796c6efa45d2ad42db8b191a04f771f`（C0） |
 | 缺陷规则 | `Makefile:52` —— `$(BINS): $(SRC) $(MAKEFILES) $(OBJS)`，配方里用了 `$(COMMON_SRC)` 却没声明为前置依赖 |
-| configuration_id | `ubuntu22.04-gcc-make-default`（本次为等价复现，见 `environment.md`） |
+| configuration_id | `ubuntu22.04-gcc-make-default`（本次为 macOS 等价复现，Ubuntu 原配置**尚未验证**，见 `environment.md`） |
 | build_file | `Makefile` |
 | 构建命令 | `make clean && make` |
 | 验证命令 | 在只含 `clib.json` 的目录中执行 `<repo>/clib-configure`，预期退出码 `0` 且输出含 `configured 0 packages` |
@@ -50,7 +51,8 @@ bash e3/repair/rerun.sh b07      # 只跑 B-07
 bash e3/repair/rerun.sh b09      # 只跑 B-09
 ```
 
-脚本在 `${TMPDIR:-/tmp}` 的临时工作区克隆并构建，不污染仓库工作区、不提交二进制产物。
+脚本在 `${TMPDIR:-/tmp}/e3-repair-rerun/run-<RUN_ID>` 的独立目录中克隆并构建（每次运行
+新建目录、保留历史证据），不污染仓库工作区、不提交二进制产物。
 首次运行需要网络以克隆 `clibs/clib`；若已有本地克隆可离线复用：
 
 ```bash
@@ -71,9 +73,14 @@ CLIB_REPO_DIR=/path/to/clib bash e3/repair/rerun.sh
 - **B-09（修复后）**：应用 `fix.patch` 后，做同样的源码改动再执行 `make`
   → 触发全部 9 个二进制重链接；再运行 `clib-configure` → 退出码 `244`（新行为生效）。
 
-两个阶段的脚本退出码均为 `0`。实测输出见 `evidence/`。
+两个阶段的脚本退出码均为 `0`。新行为退出码 `244` 是**确定值**（`clib-configure` 在
+manifest 缺失时 `main()` 返回 `-ENOMEM`=`-12`，被 shell 截断为 8 位）；脚本对干净构建、
+增量 `make` 和对照组的退出码均有显式断言。实测输出见 `evidence/`。
 
 ## 与 E2 契约的关系
+
+以下为 **E2 契约样例**（`sample_only`，不代表真实运行结果）与 **E3 实测** 的对照，仅用于
+核对契约与真实结果的差异，不把 E2 样例当作 E3 实测报告：
 
 - E2 契约 `artifacts/full-c0/MD-CLIB-001.json` 记录的 dependency 是
   `src/common/clib-settings.c`，**与 E3 实测一致**，无需修正。

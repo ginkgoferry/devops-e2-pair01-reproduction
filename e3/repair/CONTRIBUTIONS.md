@@ -42,6 +42,12 @@
 说明：`verify_command` 的差异值得 A 组关注 —— `./clib -V` 验证的是**头文件**前置这一条
 路径，而 finding 的 dependency 记的是 `src/common/clib-settings.c`，两者不对应。
 
+## 本轮复核（2026-10-03）
+
+成员2 对照 PPT 复核后修正：`md-report.json` 标记 `B_GROUP_ORACLE` 并分离人工预期与实测；
+环境结论明确为 macOS 等价复现、Ubuntu 原配置未验证；`rerun.sh` 补齐构建退出码检查并断言
+明确退出码 244；每次复跑创建独立目录保留历史证据；补齐 AI 使用记录中的「待确认」项。
+
 ## 已知边界（交接组长）
 
 `$(COMMON_SRC)` 只覆盖 `src/common/*.c`，**不覆盖头文件**。打上本 Patch 后修改
