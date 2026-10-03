@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 e3/verification/evidence/*/work/
+# macOS / IDE
+.DS_Store
+.idea/
+
+# E3 复跑在 ${TMPDIR} 的临时工作区进行，仓库内不留构建产物。
+# 若手动在仓库内克隆上游调试，忽略该克隆：
+e3/repair/.clib-work/
+*.o
