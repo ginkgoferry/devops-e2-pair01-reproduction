@@ -1,57 +1,92 @@
+E3-B02 统一复跑（成员2 · B-06 ~ B-09）
+固定对象：clibs/clib C0=29b81162e796c6efa45d2ad42db8b191a04f771f
+本次运行目录：/var/folders/63/cr4sc42d2zg_9_j_2txtszn80000gp/T//e3-repair-rerun/run-20261003-131444（每次运行独立目录）
+复用克隆缓存：/var/folders/63/cr4sc42d2zg_9_j_2txtszn80000gp/T//e3-repair-rerun/mirror
+参考文件：/Users/Zhuanz/IdeaProjects/devops-e2-pair01-reproduction/e3/repair/sample/PINNED.json
 ==================================================================
-B-09  应用 Patch 后增量构建验证 (header 依赖已修复)
+B-09 应用参考 Patch 后验证增量构建（C0 + fix.patch）
 ==================================================================
-## 环境
-date    : 2026-10-01 19:20:55 CST
-make    : GNU Make 3.81
-cc      : Apple clang version 16.0.0 (clang-1600.0.26.6)
-
 ------------------------------------------------------------------
-## 步骤0：应用参考 Patch（fix.patch，仅改 Makefile）
+[1/6] 准备 C0 源码树
 ------------------------------------------------------------------
-已用固定后的 Makefile 覆盖（等价于 git apply fix.patch）
-修复后 Makefile 中 clib-configure 规则：
-21:clib-configure: src/clib-configure.c src/common/clib-settings.c $(CLIB_CONFIGURE_HDRS)
-22-	$(CC) $(CFLAGS) -o $@ src/clib-configure.c src/common/clib-settings.c
-
+复用已克隆的源码镜像：/var/folders/63/cr4sc42d2zg_9_j_2txtszn80000gp/T//e3-repair-rerun/mirror
+  PASS 固定版本: 29b81162e796c6efa45d2ad42db8b191a04f771f
+  PASS Makefile sha256(C0): 413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad
+  PASS clib-settings.c sha256(C0): eb339c8ed96452b8c0c928a3b4b52bca1e760b2ac989d94d6a7816f6ba435102
 ------------------------------------------------------------------
-## 步骤1：干净重建（当前 header 中 CLIB_VERSION = 0.2.0）
+[2/6] 应用参考 Patch
 ------------------------------------------------------------------
-$ make clean && make
-rm -f clib-configure clib-search
-cc -Wall -std=c99 -Isrc -o clib-configure src/clib-configure.c src/common/clib-settings.c
-cc -Wall -std=c99 -Isrc -o clib-search src/clib-search.c
-make exit code: 0
-
+Checking patch Makefile...
+Applied patch Makefile cleanly.
+  PASS git apply 成功
+  修复后前置依赖行：
+    52:$(BINS): $(SRC) $(COMMON_SRC) $(MAKEFILES) $(OBJS)
 ------------------------------------------------------------------
-## 步骤2：运行 clib-configure（预期 0.2.0）
+[3/6] 干净构建：make clean && make
 ------------------------------------------------------------------
-$ ./clib-configure
-clib-configure 0.2.0
-exit code: 0
-
+  PASS B-09 干净构建退出码: 0
 ------------------------------------------------------------------
-## 步骤3：再次修改头文件 CLIB_VERSION 0.2.0 -> 0.3.0
+[4/6] 基线功能验证
 ------------------------------------------------------------------
-修改后头文件中的宏：
-17:#define CLIB_VERSION "0.3.0"
-
+  PASS B-09 退出码（旧行为）: 0
+  PASS B-09 旧行为输出: 输出包含 'configured 0 packages'
 ------------------------------------------------------------------
-## 步骤4：普通增量构建 make（不 clean）—— 应当触发重编译
+[5/6] 再次修改 src/common/clib-settings.c，然后普通增量构建：make
 ------------------------------------------------------------------
-$ make
-cc -Wall -std=c99 -Isrc -o clib-configure src/clib-configure.c src/common/clib-settings.c
-make exit code: 0
-
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-install src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib-install.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-search src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib-search.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-init src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib-init.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-configure src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib-configure.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-build src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib-build.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-update src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib-update.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-upgrade src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib-upgrade.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-uninstall src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c src/clib-uninstall.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+  PASS B-09 增量构建退出码: 0
+  => 本次增量构建共执行 9 条链接命令（全部 9 条命令都带上了 clib-settings.c）
+  PASS B-09 增量构建: 输出包含 'clib-settings.c'
+  PASS B-09 增量构建: 输出不含 'Nothing to be done'
 ------------------------------------------------------------------
-## 步骤5：运行 clib-configure（修复生效：输出 0.3.0）
+[6/6] 再次功能验证：新行为生效 => 修复成功
 ------------------------------------------------------------------
-$ ./clib-configure
-clib-configure 0.3.0
-exit code: 0
-
-------------------------------------------------------------------
-## 结论
-应用 Patch 后，再次修改头文件，普通增量 make 正确触发 clib-configure
-重编译，二进制输出新版本 0.3.0 —— 漏重建已修复。
+  PASS B-09（修复后） 退出码（新行为）: 244
+  PASS B-09（修复后） 新行为输出: 输出不含 'configured 0 packages'
+==================================================================
+全部断言通过（FAILURES=0）
 ==================================================================

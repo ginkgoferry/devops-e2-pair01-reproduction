@@ -1,0 +1,31 @@
+# 边界验证：宏修复（$(COMMON_SRC)）不覆盖头文件 —— 交接给组长的 Implicit 扩展案例
+# 固定对象：clibs/clib C0 = 29b81162e796c6efa45d2ad42db8b191a04f771f
+# 步骤：克隆 C0 -> 应用 fix.patch -> 干净构建 -> 改 src/version.h -> 普通 make
+
+$ git clone https://github.com/clibs/clib.git && git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f
+
+$ grep -n "^$(BINS):" Makefile   # C0 原始
+Makefile:52:$(BINS): $(SRC) $(MAKEFILES) $(OBJS)
+
+$ git apply e3/repair/fix.patch
+Applied patch Makefile cleanly.
+
+$ grep -n "^$(BINS):" Makefile   # 修复后
+Makefile:52:$(BINS): $(SRC) $(COMMON_SRC) $(MAKEFILES) $(OBJS)
+
+$ make clean && make
+exit=0
+
+$ ./clib -V     # 基线
+2.8.5
+
+# 修改头文件：src/version.h  CLIB_VERSION "2.8.5" -> "9.9.9"
+
+$ make          # 普通增量构建
+make: Nothing to be done for `default'.
+
+$ ./clib -V     # 仍为旧值 2.8.5 => 头文件前置依然缺失
+2.8.5
+
+# 结论：$(COMMON_SRC) 只覆盖 src/common/*.c，头文件未被覆盖。
+#       隐式自动依赖（-MMD -MP + -include *.d）是组长 Implicit 扩展案例的入口。
