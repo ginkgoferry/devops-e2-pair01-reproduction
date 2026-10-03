@@ -1,0 +1,13 @@
+FROM ubuntu:22.04
+
+WORKDIR /work
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc make libc6-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY e3/draft/src/main.c ./src/main.c
+COPY e3/draft/Makefile ./
+RUN make
+
+CMD ["./hello"]

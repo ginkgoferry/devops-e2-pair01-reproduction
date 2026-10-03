@@ -1,0 +1,51 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.reference
+#1 transferring dockerfile: 301B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7
+#5 resolve docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 159B done
+#4 DONE 0.0s
+
+#6 [4/6] COPY e3/draft/src/main.c ./src/main.c
+#6 CACHED
+
+#7 [5/6] COPY e3/draft/Makefile ./
+#7 CACHED
+
+#8 [2/6] WORKDIR /work
+#8 CACHED
+
+#9 [3/6] RUN apt-get update &&     apt-get install -y --no-install-recommends gcc make libc6-dev &&     rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [6/6] RUN make
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:5ca29d5d0fb5523ff8160bbc92a10b3660b21a78c1372dab1aac40f84a4c33ae done
+#11 exporting config sha256:7a2668cbfa217280e4dc7fab3d2787706a9ea3e2da71dc235f8f52a16c7e7025 done
+#11 exporting attestation manifest sha256:380dee3565efe163325107c182da5427c62f0396512c54b7f941acfc2a0e91b7 0.0s done
+#11 exporting manifest list sha256:04c8173052e476295dd1ad2d94635a92fa7dabf6f1b9290b1d23a7e0f664d192 0.0s done
+#11 naming to docker.io/library/nju-e3-draft-reference:20261003 done
+#11 unpacking to docker.io/library/nju-e3-draft-reference:20261003 0.0s done
+#11 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/2y1ok8ipu1loqiky1d3g4ocrl
+EXIT_CODE=0

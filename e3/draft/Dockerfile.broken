@@ -1,0 +1,9 @@
+FROM ubuntu:22.04
+
+WORKDIR /work
+COPY e3/draft/src/main.c ./src/main.c
+COPY e3/draft/Makefile ./
+
+RUN make
+
+CMD ["./hello"]
