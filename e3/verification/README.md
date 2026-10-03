@@ -15,7 +15,7 @@ python3 e3/verification/verify.py --clib-source "$clib_source_dir"
 
 需要Python 3、Git、GNU Make、C编译器、libcurl开发文件与`curl-config`。脚本只从该克隆本地复制，检出C0并核验哈希，不改原克隆或当前研究分支；初次下载之外不需要网络或Docker。每次使用新临时工作区和独立证据目录，临时二进制不提交。
 
-默认固定成员2交付SHA为`bdf5b3888e48b50516dda3ddaaf8df4fb51e5938`。本地研究仓库需要有该提交（可先`git fetch origin`）；修正版交付后使用`--repair-ref <新的完整SHA>`重跑。不需要先合并他的分支。脚本从该提交读取原始Patch、PINNED和报告，保存哈希与副本；他的待改文档不在组长分支代改。
+默认固定成员2最终交付SHA为`2790d1a7718726d3e6f1a040c3e821f80e0acd75`，PR #8已验收并合入main。本地研究仓库需要有该提交（可先`git fetch origin`）；后续版本变化可使用`--repair-ref <新的完整SHA>`独立重跑。脚本从固定提交读取原始Patch、PINNED和报告，保存哈希与副本；不代改成员材料或代填本人确认。
 
 | 场景 | 独立验收判据 |
 |---|---|
@@ -30,9 +30,16 @@ python3 e3/verification/verify.py --clib-source "$clib_source_dir"
 
 范围：默认POSIX配置，功能断言集中于`clib-configure`，另外检查扩展后和恢复后`make all`成功。不声称完整上游测试、Windows EXE、STATIC、DEBUG或其他配置都已验证。Implicit参考Patch会把项目源码改成先编译对象再链接，改动比成员2的一行宏修复大，必须以本目录的行为实验独立验收。
 
-交接与最终未完成项见`HANDOFF.md`。成员1DRAFT、成员2修正版最终验收、组内评审及最终ZIP仍待完成；尚未获得A组确认。原约定Ubuntu未补跑，Mac实测与Ubuntu契约配置分开记录。
+交接与最终未完成项见`HANDOFF.md`。成员2最终交付已验收并合并；成员1DRAFT、组长分支组内评审及最终ZIP仍待完成；尚未获得A组确认。原约定Ubuntu未补跑，Mac实测与Ubuntu契约配置分开记录。
 
-### 本次实际结果（2026-10-02）
+### 最终交付复核（2026-10-03）
+
+- PR #8已合并，main合并提交为`f12d0bf4fcf6c7faad729d14bb340ec29634ab7f`；组长分支通过merge同步，不重写成员提交。
+- 默认输入已更新为成员2最终SHA `2790d1a7718726d3e6f1a040c3e821f80e0acd75`。最终证据：`evidence/20261003T110339603885Z/`，91项检查、54条命令全部通过；脚本9项单元测试通过。
+- `20261003T110048029105Z`行为检查通过，但成员验收状态仍为脚本写死的旧待办；修正为读取固定ORACLE状态后重新运行。修正过程`20261003T110329192288Z`因变量名错误失败，修正后生成以上最终证据；两个目录均保留，不替代最终证据。
+- 环境仍为Darwin 25.6.0 arm64、Apple clang 21、GNU Make 3.81、Python 3.14.6；不作为Ubuntu或DRAFT验证结果。成员1和组长分支评审仍待完成。
+
+### 历史实际结果（2026-10-02）
 
 - 最终真实clib运行：`evidence/20261002T134555730811Z/`，全部通过。环境为Darwin 25.6.0 arm64、Apple clang 21、GNU Make 3.81、Python 3.14.6；Docker服务未运行。本次无需云主机，也没有Ubuntu实验结论。
 - 成员宏修复、两次头文件更新、默认9个二进制构建、无效候选退出2、拒绝与恢复均通过；恢复后`make all`成功，`clib-configure --version`输出9.9.3，manifest功能回归通过。
@@ -106,6 +113,6 @@ python3 e3/verification/test_verify.py
 ## 尚待其他成员交付
 
 - 成员1：Dockerfile、镜像信息及DRAFT日志，用于独立复跑。
-- 成员2：当前真实C0与Macro修复已固定接入，修正版报告及最终PR待验收后按新SHA重跑。
+- 成员2：真实C0与Macro修复、修正版报告已验收；PR #8合并，默认固定最终SHA并保存新一轮独立证据。
 - A组：后续独立复核。目前未向A组沟通或生成其确认记录。
 - B-12：本人的记录已写；其他成员贡献、最终合并、最终SHA和提交ZIP待完整材料到齐后完成。
