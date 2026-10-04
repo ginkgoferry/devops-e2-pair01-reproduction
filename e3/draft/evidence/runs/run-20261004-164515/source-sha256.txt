@@ -1,0 +1,2 @@
+C:\Users\shrif\Desktop\devops\project\devops-e2-pair01-reproduction\e3\draft\PINNED.json  cd6a063e012e025a9297ca425922f8df794bdd54e76b2b7869bfbd2bd68de247
+C:\Users\shrif\Desktop\devops\project\devops-e2-pair01-reproduction\e3\draft\ORACLE.json  3296746dadeaecd6a53ddb935d009011bc166ad8adfb0dc86d7e522c3d36be62
