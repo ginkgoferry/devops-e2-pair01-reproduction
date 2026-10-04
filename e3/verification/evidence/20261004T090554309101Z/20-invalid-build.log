@@ -1,0 +1,10 @@
+argv: ['make']
+cwd: <isolated-workspace>
+exit_code: 2
+stdout:
+cc -O0 -MMD -MP -c main.c -o main.o
+intentional invalid candidate
+
+stderr:
+make: *** [app] Error 1
+

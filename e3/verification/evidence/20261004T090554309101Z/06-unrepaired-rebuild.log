@@ -1,0 +1,9 @@
+argv: ['make']
+cwd: <isolated-workspace>
+exit_code: 0
+stdout:
+cc -O0 -c main.c -o main.o
+cc main.o -o app
+
+stderr:
+

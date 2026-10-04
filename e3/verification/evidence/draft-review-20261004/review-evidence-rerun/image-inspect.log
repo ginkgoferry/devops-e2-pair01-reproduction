@@ -1,0 +1,58 @@
+[
+    {
+        "Id": "sha256:ea06b1e0dec617aaa08d4c15933f76c216a595b968702614d8acf6b9f4ffcd28",
+        "RepoTags": [
+            "e3-draft-review-reference:9fqqhq"
+        ],
+        "RepoDigests": [
+            "e3-draft-review-reference@sha256:ea06b1e0dec617aaa08d4c15933f76c216a595b968702614d8acf6b9f4ffcd28"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-04T08:24:50.380098336Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "./clib",
+                "-V"
+            ],
+            "WorkingDir": "/work/clib",
+            "Labels": {
+                "org.opencontainers.image.version": "22.04"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 117797386,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:cbaf391e670933f026c05c7dedec3faf8f194b6c2d83b0d5694ad68323c8077c",
+                "sha256:dcb4f9e494dd923f8e9ca09cbba693b0a006d538ae7e25389cbff638056fe972",
+                "sha256:c00b166d2b90f0746cce64af40266a80af342fb36f3594be38f6a2919939256d",
+                "sha256:e02b402fbee65d8561118684366208d33410b1d7e52f1452c4c127e0f49964a4",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-04T08:27:00.641259799Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:ea06b1e0dec617aaa08d4c15933f76c216a595b968702614d8acf6b9f4ffcd28",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "fnnzsn5js3zl4wlbz5m0a1nm7",
+                    "CreatedAt": "2026-10-04T08:27:00.646274591Z"
+                }
+            ]
+        }
+    }
+]
+
+EXIT_CODE=0

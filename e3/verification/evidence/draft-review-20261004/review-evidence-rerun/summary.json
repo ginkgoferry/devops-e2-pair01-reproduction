@@ -1,0 +1,90 @@
+{
+  "member_commit": "b37b292896abea728f2f4a096e6bd4683f20e77f",
+  "platform": "linux/amd64",
+  "commands": [
+    {
+      "label": "docker-info",
+      "argv": [
+        "docker",
+        "info"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "broken-build",
+      "argv": [
+        "docker",
+        "build",
+        "--platform",
+        "linux/amd64",
+        "--progress=plain",
+        "-f",
+        "e3/draft/Dockerfile.broken",
+        "-t",
+        "e3-draft-review-broken:9fqqhq",
+        "."
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "reference-build",
+      "argv": [
+        "docker",
+        "build",
+        "--platform",
+        "linux/amd64",
+        "--progress=plain",
+        "-f",
+        "e3/draft/Dockerfile.reference",
+        "-t",
+        "e3-draft-review-reference:9fqqhq",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "image-inspect",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "e3-draft-review-reference:9fqqhq"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "container-run",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--platform",
+        "linux/amd64",
+        "e3-draft-review-reference:9fqqhq"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "container-tools",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--platform",
+        "linux/amd64",
+        "e3-draft-review-reference:9fqqhq",
+        "sh",
+        "-c",
+        "uname -m; cat /etc/os-release; gcc --version; make --version; git rev-parse HEAD; test -x ./clib"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "checks": {
+    "broken_missing_make": true,
+    "reference_build": true,
+    "version_output": true,
+    "tools_and_executable": true
+  },
+  "passed": true
+}

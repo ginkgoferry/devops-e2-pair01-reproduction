@@ -1,0 +1,51 @@
+{
+  "member_commit": "b37b292896abea728f2f4a096e6bd4683f20e77f",
+  "platform": "linux/amd64",
+  "commands": [
+    {
+      "label": "docker-info",
+      "argv": [
+        "docker",
+        "info"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "broken-build",
+      "argv": [
+        "docker",
+        "build",
+        "--platform",
+        "linux/amd64",
+        "--progress=plain",
+        "-f",
+        "e3/draft/Dockerfile.broken",
+        "-t",
+        "e3-draft-review-broken:9fqqhq",
+        "."
+      ],
+      "exit_code": 1
+    },
+    {
+      "label": "reference-build",
+      "argv": [
+        "docker",
+        "build",
+        "--platform",
+        "linux/amd64",
+        "--progress=plain",
+        "-f",
+        "e3/draft/Dockerfile.reference",
+        "-t",
+        "e3-draft-review-reference:9fqqhq",
+        "."
+      ],
+      "exit_code": 130
+    }
+  ],
+  "checks": {
+    "broken_missing_make": false,
+    "reference_build": false
+  },
+  "passed": false
+}

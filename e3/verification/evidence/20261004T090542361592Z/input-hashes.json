@@ -1,0 +1,13 @@
+{
+  "e3/verification/verify.py": "76d60bb3b30c8b80ba874c9dc8528866c0fbca918f68742feeb889bf1c7e51e6",
+  "e3/verification/fixtures/implicit/Makefile": "c234d4cd25080ec7a5c31e4905ca008378f7f823c3ada8d20866b8071a0a0419",
+  "e3/verification/fixtures/implicit/config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+  "e3/verification/fixtures/implicit/main.c": "a1bbac023098d5bdd6302977e565b57c4959ee2c34d0787c1c5b2ea5c208ee9f",
+  "e3/verification/fixtures/implicit/oracle.json": "a5efbe78dc0ec270f0731f21f1de64e238a1a8a69d9f4d09a1f7ae7307100abf",
+  "e3/verification/patches/clib-implicit.patch": "d0b0e6daf0900f270dda917db0239fcae36abd4c235a663fc604d8ccede78fb0",
+  "e3/verification/patches/clib-invalid.patch": "1e769c0c8cfcdb03e11a8b80b943ad68bd9851bd68f905c8a4d55d6010f7e9aa",
+  "e3/verification/patches/implicit.patch": "0cec965b0e00723981897aa769b5688b957a6b1b92f6be29895066dbfe5ab7d6",
+  "e3/verification/patches/invalid.patch": "df049b0ddb5caf114a6f8d0773b893bd87299cc34b76fdb6496d8ef3b969f82f",
+  "e3/verification/clib_baseline.py": "f5f0c7146b1cdabc7b92c4a5e4d6e3950e509f3e1d0e19fb4a599f3081dcde71",
+  "e3/verification/fixtures/clib/oracle.json": "28de2d646ba6de8f8003bbe22f33f5f2e82ea3da478650ae16c0bf38540b5978"
+}
