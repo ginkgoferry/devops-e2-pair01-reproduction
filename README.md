@@ -1,4 +1,4 @@
-# A01 / B01 E2 需求与接口契约
+# A01 / B01 E2契约与E3测试基线
 
 本仓库保存E2接口设计和逐步加入的E3测试基线。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义任务模型、接口、样例和设计记录，不要求部署API，也不把样例当作真实工具结果。
 
@@ -12,7 +12,7 @@ A/B双方选定以下项目和提交用于E2契约及E3复现。三个commit已�
 - C2：`99a5d33a1b597267b22374edd5b0eef9ce3d1275`
 - 配置：`ubuntu22.04-gcc-make-default`
 - 构建：`make clean && make -j2`
-- 验证：`./clib -V`，E3真实执行时补充`make test`
+- E2约定验证入口：`./clib -V`；E3实际执行范围见下方提交索引，不声称已运行完整上游测试套件。
 
 ## 文件
 
@@ -46,7 +46,8 @@ python3 validate.py
 - B组已提交E2契约初稿，A组已通过PR #1完成检测侧契约复核。
 - FULL_CHECK输入输出已连接到可读取的实际图、声明图、MD/RD报告和证据样例；INCREMENTAL_CHECK及REPAIR边界已有可校验样例。
 - E2-09三轮接口交换已经完成，结论记录在`PAIRING_EXERCISE.md`。
-- DRAFT、BuildChecker、EChecker、MDFixer真实运行属于E3后续任务。
+- B组E3参考测试基线已完成：DRAFT失败／成功环境样本、固定MD及参考修复、Implicit扩展、拒绝与恢复；自动工具实现属于后续实验。
+- A组E3交付在本仓库尚未收到；E2图与报告仍为契约样例，不作为E3实测。
 
 ## 可追溯记录
 
@@ -62,4 +63,5 @@ python3 validate.py
 - 实验、环境、预期与实际日志：[e3/verification/README.md](e3/verification/README.md)。
 - 运行：`python3 e3/verification/verify.py`；无需额外Python依赖。
 - 原独立小样本已在Mac完成Implicit参考修复、增量重建、无效候选拒绝和恢复；现已增加真实clib C0的成员2修复复核与组长扩展入口：`python3 e3/verification/verify.py --clib-source <本地clib克隆>`。
-- 人工预期标明`B_GROUP_ORACLE`，与实际日志分开；成员2最终交付已验收并通过PR #8合并。Ubuntu配置未补跑；成员1DRAFT复跑、组长分支组内评审及最终ZIP仍待完成，尚未获得A组确认。交接与待办见[e3/verification/HANDOFF.md](e3/verification/HANDOFF.md)。
+- 人工预期标明`B_GROUP_ORACLE`，与实际日志分开；成员1、成员2交付已验收并合并。DRAFT已在Ubuntu容器独立验证，修复基线为Mac实测，不等于修复已在Ubuntu验证。尚未获得A组确认。
+- B组提交入口：[E3_SUBMISSION.md](E3_SUBMISSION.md)，包含PPT对照、三人贡献、最终证据、运行命令和范围限制。
