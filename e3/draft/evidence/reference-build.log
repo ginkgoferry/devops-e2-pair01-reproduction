@@ -15,13 +15,13 @@
 #4 resolve docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7 0.0s done
 #4 DONE 0.0s
 
-#5 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2 &&     ./clib -V
+#5 [2/5] WORKDIR /work
 #5 CACHED
 
-#6 [2/5] WORKDIR /work
+#6 [3/5] RUN apt-get update &&     apt-get install -y --no-install-recommends       ca-certificates       curl       gcc       git       libc6-dev       libcurl4-openssl-dev       make &&     rm -rf /var/lib/apt/lists/*
 #6 CACHED
 
-#7 [3/5] RUN apt-get update &&     apt-get install -y --no-install-recommends       ca-certificates       curl       gcc       git       libc6-dev       libcurl4-openssl-dev       make &&     rm -rf /var/lib/apt/lists/*
+#7 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2 &&     ./clib -V
 #7 CACHED
 
 #8 [5/5] WORKDIR /work/clib
@@ -31,11 +31,11 @@
 #9 exporting layers done
 #9 exporting manifest sha256:9a52f4e03c7625c053017bacb0ccc94b5edd13940727c363c93cc85d9d7957af done
 #9 exporting config sha256:f0d4df1ed766811ca0498d1e50c95b27d67db9d1f9304a652d0428d517ce0f4a done
-#9 exporting attestation manifest sha256:dff63bfc7a011d84c22dc27510a173c740a928df699e3a182dc8e1bc086a4d44 0.0s done
-#9 exporting manifest list sha256:47f9d8c1b2d34679722e21e730d572ae7976027149a0b70b416b70061b53a882 0.0s done
+#9 exporting attestation manifest sha256:fdbdec27aee22cc65922fa75e9098adadf698e908b81a702a535b4fdf3c2090a 0.0s done
+#9 exporting manifest list sha256:685f0b28e5da910224621e2386c57836a5a359e6a37e5055b7222ef6cdf7ec79 0.0s done
 #9 naming to docker.io/library/nju-e3-draft-reference:20261003 done
 #9 unpacking to docker.io/library/nju-e3-draft-reference:20261003 0.0s done
 #9 DONE 0.1s
 
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/w3qgupdcas89ujui83yy3pkm7
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/w9sbd7xvksn0vazmkgitnd94k
 EXIT_CODE=0
