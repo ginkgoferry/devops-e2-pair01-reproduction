@@ -12,7 +12,8 @@
 | 构建文件 | 上游 `Makefile` |
 | 构建命令 | `make clean && make -j2` |
 | 功能验证 | `./clib -V` |
-| 预期输出 | 包含 `clib` 版本信息 |
+| 人工 ORACLE | `B_GROUP_ORACLE` |
+| 预期标准输出 | `2.8.5` |
 | 预期退出码 | `0` |
 
 该项目和 commit 与仓库 `ADR.md` 中约定的 E3 复现对象一致。源码不 vendored 进本仓库，Dockerfile 在构建时克隆上游仓库并 checkout 固定 commit。
@@ -34,7 +35,7 @@ docker build -f e3/draft/Dockerfile.reference -t nju-e3-draft-reference:20261003
 docker run --rm nju-e3-draft-reference:20261003
 ```
 
-预期输出包含 `clib`，退出码为 `0`。
+预期标准输出为 `2.8.5`，退出码为 `0`。该预期来自固定 C0 源码的版本定义，记录在 `ORACLE.json`。
 
 ## 证据
 
@@ -46,9 +47,13 @@ docker run --rm nju-e3-draft-reference:20261003
 | `evidence/image-id.txt` | 成功镜像的镜像 ID |
 | `evidence/pinned-version.txt` | Git commit 和固定版本 |
 | `evidence/source-sha256.txt` | 固定清单文件的 SHA256 |
+| `evidence/environment.md` | Windows宿主、Docker Desktop/WSL2、Ubuntu容器和工具版本 |
+| `evidence/container-environment.txt` | 容器内 OS、架构、gcc 和 make 版本 |
 | `evidence/latest-run.txt` | 最新一次独立复跑目录名 |
 | `evidence/runs/run-*/` | 每次复跑保留的独立证据目录 |
 | `PINNED.json` | 固定项目、commit、构建命令和验证命令 |
+| `ORACLE.json` | B组人工预期 |
+| `dockerfile-diff.md` | 失败与成功 Dockerfile 的修改说明 |
 
 ## 复跑
 
