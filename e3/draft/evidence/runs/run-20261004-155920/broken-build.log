@@ -1,0 +1,71 @@
+﻿#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.broken
+#1 transferring dockerfile: 427B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7
+#4 resolve docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7 0.0s done
+#4 DONE 0.0s
+
+#5 [2/5] WORKDIR /work
+#5 CACHED
+
+#6 [3/5] RUN apt-get update &&     apt-get install -y --no-install-recommends git ca-certificates &&     rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2
+#7 0.357 Cloning into '/work/clib'...
+#7 1.975 Note: switching to '29b81162e796c6efa45d2ad42db8b191a04f771f'.
+#7 1.975
+#7 1.975 You are in 'detached HEAD' state. You can look around, make experimental
+#7 1.975 changes and commit them, and you can discard any commits you make in this
+#7 1.975 state without impacting any branches by switching back to a branch.
+#7 1.975
+#7 1.975 If you want to create a new branch to retain commits you create, you may
+#7 1.975 do so (now or later) by using -c with the switch command. Example:
+#7 1.975
+#7 1.975   git switch -c <new-branch-name>
+#7 1.975
+#7 1.975 Or undo this operation with:
+#7 1.975
+#7 1.975   git switch -
+#7 1.975
+#7 1.975 Turn off this advice by setting config variable advice.detachedHead to false
+#7 1.975
+#7 1.975 HEAD is now at 29b8116 ci: Upgrade actions
+#7 1.975 /bin/sh: 1: make: not found
+#7 ERROR: process "/bin/sh -c git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2" did not complete successfully: exit code: 127
+------
+ > [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2:
+1.975   git switch -c <new-branch-name>
+1.975
+1.975 Or undo this operation with:
+1.975
+1.975   git switch -
+1.975
+1.975 Turn off this advice by setting config variable advice.detachedHead to false
+1.975
+1.975 HEAD is now at 29b8116 ci: Upgrade actions
+1.975 /bin/sh: 1: make: not found
+------
+Dockerfile.broken:9
+--------------------
+   8 |
+   9 | >>> RUN git clone https://github.com/clibs/clib.git /work/clib && \
+  10 | >>>     cd /work/clib && \
+  11 | >>>     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f && \
+  12 | >>>     make clean && make -j2
+  13 |
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2" did not complete successfully: exit code: 127
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/jipy7a0jnnssb44agcfun9z6v
+EXIT_CODE=1

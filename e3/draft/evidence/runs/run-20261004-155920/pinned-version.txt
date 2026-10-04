@@ -1,0 +1,2 @@
+﻿version=clibs-clib-c0
+commit=ff7f0d8420bded8977cd6b8c2df291a23cc054bd
