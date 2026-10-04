@@ -1,7 +1,7 @@
-#0 building with "desktop-linux" instance using docker driver
+﻿#0 building with "desktop-linux" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile.reference
-#1 transferring dockerfile: 301B done
+#1 transferring dockerfile: 550B 0.0s done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/ubuntu:22.04
@@ -11,42 +11,31 @@
 #3 transferring context: 2B done
 #3 DONE 0.0s
 
-#4 [internal] load build context
+#4 [1/5] FROM docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7
+#4 resolve docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7 0.0s done
 #4 DONE 0.0s
 
-#5 [1/6] FROM docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7
-#5 resolve docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7 0.0s done
-#5 DONE 0.0s
+#5 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2 &&     ./clib -V
+#5 CACHED
 
-#4 [internal] load build context
-#4 transferring context: 159B done
-#4 DONE 0.0s
-
-#6 [4/6] COPY e3/draft/src/main.c ./src/main.c
+#6 [2/5] WORKDIR /work
 #6 CACHED
 
-#7 [5/6] COPY e3/draft/Makefile ./
+#7 [3/5] RUN apt-get update &&     apt-get install -y --no-install-recommends       ca-certificates       curl       gcc       git       libc6-dev       libcurl4-openssl-dev       make &&     rm -rf /var/lib/apt/lists/*
 #7 CACHED
 
-#8 [2/6] WORKDIR /work
+#8 [5/5] WORKDIR /work/clib
 #8 CACHED
 
-#9 [3/6] RUN apt-get update &&     apt-get install -y --no-install-recommends gcc make libc6-dev &&     rm -rf /var/lib/apt/lists/*
-#9 CACHED
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:9a52f4e03c7625c053017bacb0ccc94b5edd13940727c363c93cc85d9d7957af done
+#9 exporting config sha256:f0d4df1ed766811ca0498d1e50c95b27d67db9d1f9304a652d0428d517ce0f4a done
+#9 exporting attestation manifest sha256:dff63bfc7a011d84c22dc27510a173c740a928df699e3a182dc8e1bc086a4d44 0.0s done
+#9 exporting manifest list sha256:47f9d8c1b2d34679722e21e730d572ae7976027149a0b70b416b70061b53a882 0.0s done
+#9 naming to docker.io/library/nju-e3-draft-reference:20261003 done
+#9 unpacking to docker.io/library/nju-e3-draft-reference:20261003 0.0s done
+#9 DONE 0.1s
 
-#10 [6/6] RUN make
-#10 CACHED
-
-#11 exporting to image
-#11 exporting layers done
-#11 exporting manifest sha256:5ca29d5d0fb5523ff8160bbc92a10b3660b21a78c1372dab1aac40f84a4c33ae done
-#11 exporting config sha256:7a2668cbfa217280e4dc7fab3d2787706a9ea3e2da71dc235f8f52a16c7e7025 done
-#11 exporting attestation manifest sha256:67c54e23028ca3337f60c6b6a67fa0f9c201b980b5b6b071d90aeae6b05a1bdd 0.0s done
-#11 exporting manifest list sha256:e5ae9b92b82f5b619d90c7b449f2fc6e02e94587cc8058d17360a42e229532e4 0.0s done
-#11 naming to docker.io/library/nju-e3-draft-reference:20261003
-#11 naming to docker.io/library/nju-e3-draft-reference:20261003 done
-#11 unpacking to docker.io/library/nju-e3-draft-reference:20261003 0.0s done
-#11 DONE 0.2s
-
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/y5vnwwbto2kgf248p3yf1vjrh
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/w3qgupdcas89ujui83yy3pkm7
 EXIT_CODE=0
