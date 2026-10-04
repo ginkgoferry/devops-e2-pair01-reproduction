@@ -1,0 +1,51 @@
+{
+  "sample_id": "MD-CLIB-001-sample",
+  "note": "E3 固定样本：真实上游仓库 clibs/clib，不手工构造源码树。rerun.sh 按此清单克隆并校验哈希。",
+  "repository": {
+    "url": "https://github.com/clibs/clib.git",
+    "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f"
+  },
+  "commits": {
+    "C0": {
+      "hash": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "subject": "ci: Upgrade actions",
+      "date": "2023-11-22",
+      "role": "缺陷版本：$(BINS) 规则未声明 $(COMMON_SRC) 为前置依赖"
+    },
+    "C1": {
+      "hash": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+      "subject": "fix(makefile): Add missing dependencies from `src/common/*` (#303)",
+      "date": "2023-12-15",
+      "role": "上游修复：$(BINS) 前置依赖加上 $(COMMON_SRC)，与 fix.patch 等价"
+    },
+    "C2": {
+      "hash": "99a5d33a1b597267b22374edd5b0eef9ce3d1275",
+      "subject": "fix(scripts): Also check for pthread_cancel",
+      "date": "2024-04-01",
+      "role": "C1 的后继 commit，用于 E3-A02 增量检测"
+    }
+  },
+  "ancestry_verified": {
+    "C0_is_ancestor_of_C1": true,
+    "C1_is_ancestor_of_C2": true,
+    "verified_by": "git merge-base --is-ancestor"
+  },
+  "configuration_id": "ubuntu22.04-gcc-make-default",
+  "fixed_artifacts": {
+    "Makefile": {
+      "sha256": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+      "local_copy": "sample/Makefile.C0"
+    },
+    "src/common/clib-settings.c": {
+      "sha256": "eb339c8ed96452b8c0c928a3b4b52bca1e760b2ac989d94d6a7816f6ba435102"
+    }
+  },
+  "reference_fix": {
+    "local_copy": "sample/Makefile.C1-reference",
+    "upstream_commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+    "equivalent_patch": "fix.patch"
+  },
+  "build_command": "make clean && make",
+  "verify_command": "./clib-configure  （在只含 clib.json 的目录中执行）",
+  "verify_expected": "退出码 0，输出包含 configured 0 packages"
+}

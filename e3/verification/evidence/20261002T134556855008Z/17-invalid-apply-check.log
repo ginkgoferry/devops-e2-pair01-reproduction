@@ -1,0 +1,7 @@
+argv: ['git', 'apply', '--check', 'e3/verification/patches/invalid.patch']
+cwd: <isolated-workspace>
+exit_code: 0
+stdout:
+
+stderr:
+

@@ -1,0 +1,8 @@
+{
+  "e3/draft/Dockerfile.broken": "6bd8f4ee7abbdad97bf18aa3e6d7c0012ee9a8f50d0b6358ed44fd1386891fce",
+  "e3/draft/Dockerfile.reference": "165641429154816c072aedba588298a8a46d706abdd8e1a8284fa32394ea9953",
+  "e3/draft/PINNED.json": "cd6a063e012e025a9297ca425922f8df794bdd54e76b2b7869bfbd2bd68de247",
+  "e3/draft/ORACLE.json": "3296746dadeaecd6a53ddb935d009011bc166ad8adfb0dc86d7e522c3d36be62",
+  "e3/verification/verify_draft.py": "2f455eee709759e9f536667dcea7394b3923aa10ef226934be6ff8b6fc6a4cff",
+  "e3/verification/verify.py": "76d60bb3b30c8b80ba874c9dc8528866c0fbca918f68742feeb889bf1c7e51e6"
+}

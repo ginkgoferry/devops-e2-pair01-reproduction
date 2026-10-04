@@ -1,0 +1,148 @@
+[
+  {
+    "name": "docker-engine",
+    "argv": [
+      "docker",
+      "info"
+    ],
+    "cwd": ".",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "Client:\n Version:    29.6.2\n Context:    desktop-linux\n Debug Mode: false\n Plugins:\n  agent: Docker AI Agent Runner (Docker Inc.)\n    Version:  v1.115.0\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-agent\n  ai: Docker AI Agent - Ask Gordon (Docker Inc.)\n    Version:  v1.27.0\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-ai\n  buildx: Docker Buildx (Docker Inc.)\n    Version:  v0.35.0-desktop.2\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-buildx\n  compose: Docker Compose (Docker Inc.)\n    Version:  v5.3.1\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-compose\n  debug: Get a shell into any image or container (Docker Inc.)\n    Version:  0.0.47\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-debug\n  desktop: Docker Desktop commands (Docker Inc.)\n    Version:  v0.4.3\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-desktop\n  dhi: CLI for managing Docker Hardened Images (Docker Inc.)\n    Version:  v0.0.7\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-dhi\n  extension: Manages Docker extensions (Docker Inc.)\n    Version:  v0.2.31\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-extension\n  init: Creates Docker-related starter files for your project (Docker Inc.)\n    Version:  v1.4.0\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-init\n  mcp: Docker MCP Plugin (Docker Inc.)\n    Version:  v0.43.3\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-mcp\n  model: Docker Model Runner (Docker Inc.)\n    Version:  v1.2.6\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-model\n  offload: Docker Offload (Docker Inc.)\n    Version:  v0.6.9\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-offload\n  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)\n    Version:  v0.2.0\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-pass\n  sandbox: \"docker sandbox\" is deprecated, use Docker Sandboxes instead (Docker Inc.)\n    Version:  v0.13.0\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-sandbox\n  scout: Docker Scout (Docker Inc.)\n    Version:  v1.23.1\n    Path:     /Users/ginkgoferry/.docker/cli-plugins/docker-scout\n\nServer:\n Containers: 23\n  Running: 3\n  Paused: 0\n  Stopped: 20\n Images: 45\n Server Version: 29.6.2\n Storage Driver: overlayfs\n  driver-type: io.containerd.snapshotter.v1\n Logging Driver: json-file\n Cgroup Driver: cgroupfs\n Cgroup Version: 2\n Plugins:\n  Volume: local\n  Network: bridge host ipvlan macvlan null overlay\n  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog\n CDI spec directories:\n  /etc/cdi\n  /var/run/cdi\n Discovered Devices:\n  cdi: docker.com/gpu=webgpu\n Swarm: inactive\n Runtimes: io.containerd.runc.v2 runc\n Default Runtime: runc\n Init Binary: docker-init\n containerd version: e53c7c1516c3b2bff98eb76f1f4117477e6f4e66\n runc version: v1.3.6-0-g491b69ba\n init version: de40ad0\n Security Options:\n  seccomp\n   Profile: builtin\n  cgroupns\n Kernel Version: 6.12.76-linuxkit\n Operating System: Docker Desktop\n OSType: linux\n Architecture: aarch64\n CPUs: 10\n Total Memory: 7.75GiB\n Name: docker-desktop\n ID: d6091ee2-0998-4f5a-a6a8-9f284b168843\n Docker Root Dir: /var/lib/docker\n Debug Mode: false\n HTTP Proxy: http.docker.internal:3128\n HTTPS Proxy: http.docker.internal:3128\n No Proxy: hubproxy.docker.internal\n Labels:\n  com.docker.desktop.address=unix:///Users/ginkgoferry/Library/Containers/com.docker.docker/Data/docker-cli.sock\n Experimental: false\n Insecure Registries:\n  hubproxy.docker.internal:5555\n  ::1/128\n  127.0.0.0/8\n Live Restore Enabled: false\n Firewall Backend: iptables\n\n",
+    "stderr": "",
+    "duration_seconds": 0.3914,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "broken-build",
+    "argv": [
+      "docker",
+      "build",
+      "--platform",
+      "linux/amd64",
+      "--progress=plain",
+      "-f",
+      "e3/draft/Dockerfile.broken",
+      "."
+    ],
+    "cwd": "<isolated-build-context>",
+    "exit_code": 1,
+    "expected_exit": "nonzero",
+    "expected_stdout": null,
+    "stdout": "",
+    "stderr": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile.broken\n#1 transferring dockerfile: 427B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/ubuntu:22.04\n#2 DONE 1.9s\n\n#3 [internal] load .dockerignore\n#3 transferring context:\n#3 transferring context: 2B done\n#3 DONE 0.1s\n\n#4 [1/5] FROM docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401\n#4 resolve docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401 0.0s done\n#4 DONE 0.0s\n\n#5 [2/5] WORKDIR /work\n#5 CACHED\n\n#6 [3/5] RUN apt-get update &&     apt-get install -y --no-install-recommends git ca-certificates &&     rm -rf /var/lib/apt/lists/*\n#6 CACHED\n\n#7 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2\n#7 0.362 Cloning into '/work/clib'...\n#7 3.539 Note: switching to '29b81162e796c6efa45d2ad42db8b191a04f771f'.\n#7 3.539 \n#7 3.539 You are in 'detached HEAD' state. You can look around, make experimental\n#7 3.539 changes and commit them, and you can discard any commits you make in this\n#7 3.539 state without impacting any branches by switching back to a branch.\n#7 3.539 \n#7 3.539 If you want to create a new branch to retain commits you create, you may\n#7 3.539 do so (now or later) by using -c with the switch command. Example:\n#7 3.539 \n#7 3.539   git switch -c <new-branch-name>\n#7 3.539 \n#7 3.539 Or undo this operation with:\n#7 3.539 \n#7 3.539   git switch -\n#7 3.539 \n#7 3.539 Turn off this advice by setting config variable advice.detachedHead to false\n#7 3.539 \n#7 3.541 HEAD is now at 29b8116 ci: Upgrade actions\n#7 3.546 /bin/sh: 1: make: not found\n#7 ERROR: process \"/bin/sh -c git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2\" did not complete successfully: exit code: 127\n------\n > [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2:\n3.539   git switch -c <new-branch-name>\n3.539 \n3.539 Or undo this operation with:\n3.539 \n3.539   git switch -\n3.539 \n3.539 Turn off this advice by setting config variable advice.detachedHead to false\n3.539 \n3.541 HEAD is now at 29b8116 ci: Upgrade actions\n3.546 /bin/sh: 1: make: not found\n------\nDockerfile.broken:9\n--------------------\n   8 |     \n   9 | >>> RUN git clone https://github.com/clibs/clib.git /work/clib && \\\n  10 | >>>     cd /work/clib && \\\n  11 | >>>     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f && \\\n  12 | >>>     make clean && make -j2\n  13 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2\" did not complete successfully: exit code: 127\n",
+    "duration_seconds": 6.2745,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "reference-build",
+    "argv": [
+      "docker",
+      "build",
+      "--platform",
+      "linux/amd64",
+      "--progress=plain",
+      "-f",
+      "e3/draft/Dockerfile.reference",
+      "-t",
+      "e3-b-group-reference:20261004t090541152360z",
+      "."
+    ],
+    "cwd": "<isolated-build-context>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "",
+    "stderr": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile.reference\n#1 transferring dockerfile: 550B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/ubuntu:22.04\n#2 DONE 0.5s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/5] FROM docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401\n#4 resolve docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401 0.0s done\n#4 DONE 0.0s\n\n#5 [2/5] WORKDIR /work\n#5 CACHED\n\n#6 [3/5] RUN apt-get update &&     apt-get install -y --no-install-recommends       ca-certificates       curl       gcc       git       libc6-dev       libcurl4-openssl-dev       make &&     rm -rf /var/lib/apt/lists/*\n#6 CACHED\n\n#7 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2 &&     ./clib -V\n#7 CACHED\n\n#8 [5/5] WORKDIR /work/clib\n#8 CACHED\n\n#9 exporting to image\n#9 exporting layers done\n#9 exporting manifest sha256:15e53348f1dacdd62fb9405b6257464a6628fafa588b446d3295a1b333b6f945 done\n#9 exporting config sha256:725e6a7dba245df77927eeee520aa484a76d769b8df6e837bc3a3c06681e5f43 done\n#9 exporting attestation manifest sha256:e7b6373efc8732ebd72642ad1617fd6bec5dac973d28986d1c0ea9a3d1a45cf5 0.0s done\n#9 exporting manifest list sha256:398850e2139ca06aaef02d59a8061ce9102a7a1113bd62546f7f329aed8b09ef 0.0s done\n#9 naming to docker.io/library/e3-b-group-reference:20261004t090541152360z 0.0s done\n#9 DONE 0.1s\n",
+    "duration_seconds": 1.1067,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "image-inspect",
+    "argv": [
+      "docker",
+      "image",
+      "inspect",
+      "e3-b-group-reference:20261004t090541152360z"
+    ],
+    "cwd": "<isolated-build-context>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "[\n    {\n        \"Id\": \"sha256:398850e2139ca06aaef02d59a8061ce9102a7a1113bd62546f7f329aed8b09ef\",\n        \"RepoTags\": [\n            \"e3-b-group-reference:20261004t090541152360z\"\n        ],\n        \"RepoDigests\": [\n            \"e3-b-group-reference@sha256:398850e2139ca06aaef02d59a8061ce9102a7a1113bd62546f7f329aed8b09ef\"\n        ],\n        \"Comment\": \"buildkit.dockerfile.v0\",\n        \"Created\": \"2026-10-04T08:24:50.380098336Z\",\n        \"Config\": {\n            \"Env\": [\n                \"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\"\n            ],\n            \"Cmd\": [\n                \"./clib\",\n                \"-V\"\n            ],\n            \"WorkingDir\": \"/work/clib\",\n            \"Labels\": {\n                \"org.opencontainers.image.version\": \"22.04\"\n            },\n            \"ArgsEscaped\": true\n        },\n        \"Architecture\": \"amd64\",\n        \"Os\": \"linux\",\n        \"Size\": 117797386,\n        \"RootFS\": {\n            \"Type\": \"layers\",\n            \"Layers\": [\n                \"sha256:cbaf391e670933f026c05c7dedec3faf8f194b6c2d83b0d5694ad68323c8077c\",\n                \"sha256:dcb4f9e494dd923f8e9ca09cbba693b0a006d538ae7e25389cbff638056fe972\",\n                \"sha256:c00b166d2b90f0746cce64af40266a80af342fb36f3594be38f6a2919939256d\",\n                \"sha256:e02b402fbee65d8561118684366208d33410b1d7e52f1452c4c127e0f49964a4\",\n                \"sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef\"\n            ]\n        },\n        \"Metadata\": {\n            \"LastTagTime\": \"2026-10-04T09:05:50.182528752Z\"\n        },\n        \"Descriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.index.v1+json\",\n            \"digest\": \"sha256:398850e2139ca06aaef02d59a8061ce9102a7a1113bd62546f7f329aed8b09ef\",\n            \"size\": 856\n        },\n        \"Identity\": {\n            \"Build\": [\n                {\n                    \"Ref\": \"u9hvizu1i3mftam4p94s9uf6x\",\n                    \"CreatedAt\": \"2026-10-04T09:05:50.186202085Z\"\n                }\n            ]\n        }\n    }\n]\n",
+    "stderr": "",
+    "duration_seconds": 0.2337,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "container-tools",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--platform",
+      "linux/amd64",
+      "e3-b-group-reference:20261004t090541152360z",
+      "sh",
+      "-c",
+      "uname -m; cat /etc/os-release; gcc --version; make --version"
+    ],
+    "cwd": "<isolated-build-context>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "x86_64\nPRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\ngcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nGNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+    "stderr": "",
+    "duration_seconds": 1.7243,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "container-source-and-executable",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--platform",
+      "linux/amd64",
+      "e3-b-group-reference:20261004t090541152360z",
+      "sh",
+      "-c",
+      "test -x ./clib && git rev-parse HEAD"
+    ],
+    "cwd": "<isolated-build-context>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "29b81162e796c6efa45d2ad42db8b191a04f771f\n",
+    "stdout": "29b81162e796c6efa45d2ad42db8b191a04f771f\n",
+    "stderr": "",
+    "duration_seconds": 1.3486,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "container-functional",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--platform",
+      "linux/amd64",
+      "e3-b-group-reference:20261004t090541152360z"
+    ],
+    "cwd": "<isolated-build-context>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "2.8.5\n",
+    "stdout": "2.8.5\n",
+    "stderr": "",
+    "duration_seconds": 1.6794,
+    "timed_out": false,
+    "passed": true
+  }
+]

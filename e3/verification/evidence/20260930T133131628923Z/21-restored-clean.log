@@ -1,0 +1,8 @@
+argv: ['make', 'clean']
+cwd: <isolated-workspace>
+exit_code: 0
+stdout:
+rm -f app main.o main.d
+
+stderr:
+

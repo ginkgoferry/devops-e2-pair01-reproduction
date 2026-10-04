@@ -1,0 +1,247 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.broken
+#1 transferring dockerfile: 427B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#4 resolve docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401 0.0s done
+#4 DONE 0.0s
+
+#5 [2/5] WORKDIR /work
+#5 CACHED
+
+#6 [3/5] RUN apt-get update &&     apt-get install -y --no-install-recommends git ca-certificates &&     rm -rf /var/lib/apt/lists/*
+#6 1.076 Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+#6 1.913 Get:2 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+#6 2.538 Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+#6 3.127 Get:4 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+#6 3.924 Get:5 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [7843 kB]
+#6 4.910 Get:6 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+#6 5.071 Get:7 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1321 kB]
+#6 5.552 Get:8 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+#6 6.143 Get:9 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4376 kB]
+#6 6.429 Get:10 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+#6 6.781 Get:11 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [84.6 kB]
+#6 7.651 Get:12 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+#6 8.876 Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4747 kB]
+#6 9.796 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1623 kB]
+#6 10.81 Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8198 kB]
+#6 11.47 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [93.2 kB]
+#6 12.01 Get:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+#6 12.46 Get:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+#6 12.54 Fetched 48.8 MB in 12s (4015 kB/s)
+#6 12.54 Reading package lists...
+#6 15.51 Reading package lists...
+#6 18.24 Building dependency tree...
+#6 18.92 Reading state information...
+#6 19.79 The following additional packages will be installed:
+#6 19.79   git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1 libgdbm-compat4
+#6 19.79   libgdbm6 libldap-2.5-0 libnghttp2-14 libperl5.34 libpsl5 librtmp1 libsasl2-2
+#6 19.79   libsasl2-modules-db libssh-4 openssl perl perl-modules-5.34
+#6 19.79 Suggested packages:
+#6 19.79   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+#6 19.79   gitk gitweb git-cvs git-mediawiki git-svn gdbm-l10n perl-doc
+#6 19.79   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+#6 19.79   libtap-harness-archive-perl
+#6 19.79 Recommended packages:
+#6 19.79   patch less ssh-client libldap-common publicsuffix libsasl2-modules netbase
+#6 20.01 The following NEW packages will be installed:
+#6 20.01   ca-certificates git git-man libbrotli1 libcurl3-gnutls liberror-perl
+#6 20.01   libexpat1 libgdbm-compat4 libgdbm6 libldap-2.5-0 libnghttp2-14 libperl5.34
+#6 20.01   libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh-4 openssl perl
+#6 20.02   perl-modules-5.34
+#6 21.21 0 upgraded, 20 newly installed, 0 to remove and 1 not upgraded.
+#6 21.21 Need to get 14.9 MB of archives.
+#6 21.21 After this operation, 75.4 MB of additional disk space will be used.
+#6 21.21 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 perl-modules-5.34 all 5.34.0-3ubuntu1.9 [2977 kB]
+#6 21.71 Get:2 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgdbm6 amd64 1.23-1 [33.9 kB]
+#6 22.06 Get:3 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgdbm-compat4 amd64 1.23-1 [6606 B]
+#6 23.02 Get:4 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libperl5.34 amd64 5.34.0-3ubuntu1.9 [4796 kB]
+#6 23.75 Get:5 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 perl amd64 5.34.0-3ubuntu1.9 [232 kB]
+#6 24.57 Get:6 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 openssl amd64 3.0.2-0ubuntu1.30 [1186 kB]
+#6 25.19 Get:7 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 ca-certificates all 20260601~22.04.1 [141 kB]
+#6 25.78 Get:8 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1 amd64 2.4.7-1ubuntu0.9 [96.9 kB]
+#6 26.31 Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libnghttp2-14 amd64 1.43.0-1ubuntu0.4 [76.9 kB]
+#6 26.81 Get:10 http://archive.ubuntu.com/ubuntu jammy/main amd64 libpsl5 amd64 0.21.0-1.2build2 [58.4 kB]
+#6 27.49 Get:11 http://archive.ubuntu.com/ubuntu jammy/main amd64 libbrotli1 amd64 1.0.9-2build6 [315 kB]
+#6 27.92 Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsasl2-modules-db amd64 2.1.27+dfsg2-3ubuntu1.2 [20.5 kB]
+#6 28.41 Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsasl2-2 amd64 2.1.27+dfsg2-3ubuntu1.2 [53.8 kB]
+#6 29.04 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libldap-2.5-0 amd64 2.5.20+dfsg-0ubuntu0.22.04.1 [184 kB]
+#6 29.55 Get:15 http://archive.ubuntu.com/ubuntu jammy/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2build4 [58.2 kB]
+#6 30.17 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libssh-4 amd64 0.9.6-2ubuntu0.22.04.8 [189 kB]
+#6 30.84 Get:17 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcurl3-gnutls amd64 7.81.0-1ubuntu1.29 [286 kB]
+#6 31.71 Get:18 http://archive.ubuntu.com/ubuntu jammy/main amd64 liberror-perl all 0.17029-1 [26.5 kB]
+#6 33.37 Get:19 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 git-man all 1:2.34.1-1ubuntu1.17 [954 kB]
+#6 35.23 Get:20 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 git amd64 1:2.34.1-1ubuntu1.17 [3174 kB]
+#6 35.88 debconf: delaying package configuration, since apt-utils is not installed
+#6 36.06 Fetched 14.9 MB in 15s (975 kB/s)
+#6 36.28 Selecting previously unselected package perl-modules-5.34.
+#6 36.28 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 4393 files and directories currently installed.)
+#6 36.29 Preparing to unpack .../00-perl-modules-5.34_5.34.0-3ubuntu1.9_all.deb ...
+#6 36.30 Unpacking perl-modules-5.34 (5.34.0-3ubuntu1.9) ...
+#6 36.87 Selecting previously unselected package libgdbm6:amd64.
+#6 36.87 Preparing to unpack .../01-libgdbm6_1.23-1_amd64.deb ...
+#6 36.88 Unpacking libgdbm6:amd64 (1.23-1) ...
+#6 37.08 Selecting previously unselected package libgdbm-compat4:amd64.
+#6 37.08 Preparing to unpack .../02-libgdbm-compat4_1.23-1_amd64.deb ...
+#6 37.08 Unpacking libgdbm-compat4:amd64 (1.23-1) ...
+#6 37.28 Selecting previously unselected package libperl5.34:amd64.
+#6 37.28 Preparing to unpack .../03-libperl5.34_5.34.0-3ubuntu1.9_amd64.deb ...
+#6 37.29 Unpacking libperl5.34:amd64 (5.34.0-3ubuntu1.9) ...
+#6 37.83 Selecting previously unselected package perl.
+#6 37.83 Preparing to unpack .../04-perl_5.34.0-3ubuntu1.9_amd64.deb ...
+#6 37.98 Unpacking perl (5.34.0-3ubuntu1.9) ...
+#6 38.19 Selecting previously unselected package openssl.
+#6 38.19 Preparing to unpack .../05-openssl_3.0.2-0ubuntu1.30_amd64.deb ...
+#6 38.19 Unpacking openssl (3.0.2-0ubuntu1.30) ...
+#6 38.39 Selecting previously unselected package ca-certificates.
+#6 38.39 Preparing to unpack .../06-ca-certificates_20260601~22.04.1_all.deb ...
+#6 38.40 Unpacking ca-certificates (20260601~22.04.1) ...
+#6 38.60 Selecting previously unselected package libexpat1:amd64.
+#6 38.60 Preparing to unpack .../07-libexpat1_2.4.7-1ubuntu0.9_amd64.deb ...
+#6 38.60 Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.9) ...
+#6 38.79 Selecting previously unselected package libnghttp2-14:amd64.
+#6 38.79 Preparing to unpack .../08-libnghttp2-14_1.43.0-1ubuntu0.4_amd64.deb ...
+#6 38.79 Unpacking libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+#6 38.98 Selecting previously unselected package libpsl5:amd64.
+#6 38.98 Preparing to unpack .../09-libpsl5_0.21.0-1.2build2_amd64.deb ...
+#6 38.98 Unpacking libpsl5:amd64 (0.21.0-1.2build2) ...
+#6 39.17 Selecting previously unselected package libbrotli1:amd64.
+#6 39.17 Preparing to unpack .../10-libbrotli1_1.0.9-2build6_amd64.deb ...
+#6 39.17 Unpacking libbrotli1:amd64 (1.0.9-2build6) ...
+#6 39.36 Selecting previously unselected package libsasl2-modules-db:amd64.
+#6 39.36 Preparing to unpack .../11-libsasl2-modules-db_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+#6 39.36 Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+#6 39.55 Selecting previously unselected package libsasl2-2:amd64.
+#6 39.55 Preparing to unpack .../12-libsasl2-2_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+#6 39.55 Unpacking libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+#6 39.73 Selecting previously unselected package libldap-2.5-0:amd64.
+#6 39.73 Preparing to unpack .../13-libldap-2.5-0_2.5.20+dfsg-0ubuntu0.22.04.1_amd64.deb ...
+#6 39.73 Unpacking libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+#6 39.93 Selecting previously unselected package librtmp1:amd64.
+#6 39.93 Preparing to unpack .../14-librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb ...
+#6 39.94 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+#6 40.13 Selecting previously unselected package libssh-4:amd64.
+#6 40.13 Preparing to unpack .../15-libssh-4_0.9.6-2ubuntu0.22.04.8_amd64.deb ...
+#6 40.14 Unpacking libssh-4:amd64 (0.9.6-2ubuntu0.22.04.8) ...
+#6 40.34 Selecting previously unselected package libcurl3-gnutls:amd64.
+#6 40.34 Preparing to unpack .../16-libcurl3-gnutls_7.81.0-1ubuntu1.29_amd64.deb ...
+#6 40.34 Unpacking libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.29) ...
+#6 40.53 Selecting previously unselected package liberror-perl.
+#6 40.53 Preparing to unpack .../17-liberror-perl_0.17029-1_all.deb ...
+#6 40.53 Unpacking liberror-perl (0.17029-1) ...
+#6 40.70 Selecting previously unselected package git-man.
+#6 40.70 Preparing to unpack .../18-git-man_1%3a2.34.1-1ubuntu1.17_all.deb ...
+#6 40.70 Unpacking git-man (1:2.34.1-1ubuntu1.17) ...
+#6 40.89 Selecting previously unselected package git.
+#6 40.89 Preparing to unpack .../19-git_1%3a2.34.1-1ubuntu1.17_amd64.deb ...
+#6 41.01 Unpacking git (1:2.34.1-1ubuntu1.17) ...
+#6 41.25 Setting up libexpat1:amd64 (2.4.7-1ubuntu0.9) ...
+#6 41.27 Setting up libpsl5:amd64 (0.21.0-1.2build2) ...
+#6 41.27 Setting up libbrotli1:amd64 (1.0.9-2build6) ...
+#6 41.28 Setting up libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+#6 41.29 Setting up perl-modules-5.34 (5.34.0-3ubuntu1.9) ...
+#6 41.29 Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+#6 41.30 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+#6 41.31 Setting up libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+#6 41.31 Setting up libssh-4:amd64 (0.9.6-2ubuntu0.22.04.8) ...
+#6 41.32 Setting up git-man (1:2.34.1-1ubuntu1.17) ...
+#6 41.33 Setting up openssl (3.0.2-0ubuntu1.30) ...
+#6 41.37 Setting up libgdbm6:amd64 (1.23-1) ...
+#6 41.38 Setting up libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+#6 41.39 Setting up ca-certificates (20260601~22.04.1) ...
+#6 41.94 debconf: unable to initialize frontend: Dialog
+#6 41.94 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 41.94 debconf: falling back to frontend: Readline
+#6 51.07 Updating certificates in /etc/ssl/certs...
+#6 66.18 121 added, 0 removed; done.
+#6 66.31 Setting up libgdbm-compat4:amd64 (1.23-1) ...
+#6 66.32 Setting up libperl5.34:amd64 (5.34.0-3ubuntu1.9) ...
+#6 66.32 Setting up libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.29) ...
+#6 66.33 Setting up perl (5.34.0-3ubuntu1.9) ...
+#6 66.53 Setting up liberror-perl (0.17029-1) ...
+#6 66.54 Setting up git (1:2.34.1-1ubuntu1.17) ...
+#6 66.67 Processing triggers for libc-bin (2.35-0ubuntu3.15) ...
+#6 66.78 Processing triggers for ca-certificates (20260601~22.04.1) ...
+#6 66.89 Updating certificates in /etc/ssl/certs...
+#6 78.66 0 added, 0 removed; done.
+#6 78.66 Running hooks in /etc/ca-certificates/update.d...
+#6 78.69 done.
+#6 DONE 78.9s
+
+#7 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2
+#7 0.237 Cloning into '/work/clib'...
+#7 3.312 Note: switching to '29b81162e796c6efa45d2ad42db8b191a04f771f'.
+#7 3.312 
+#7 3.312 You are in 'detached HEAD' state. You can look around, make experimental
+#7 3.312 changes and commit them, and you can discard any commits you make in this
+#7 3.312 state without impacting any branches by switching back to a branch.
+#7 3.312 
+#7 3.312 If you want to create a new branch to retain commits you create, you may
+#7 3.312 do so (now or later) by using -c with the switch command. Example:
+#7 3.312 
+#7 3.312   git switch -c <new-branch-name>
+#7 3.312 
+#7 3.312 Or undo this operation with:
+#7 3.312 
+#7 3.312   git switch -
+#7 3.312 
+#7 3.312 Turn off this advice by setting config variable advice.detachedHead to false
+#7 3.312 
+#7 3.315 HEAD is now at 29b8116 ci: Upgrade actions
+#7 3.318 /bin/sh: 1: make: not found
+#7 ERROR: process "/bin/sh -c git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2" did not complete successfully: exit code: 127
+------
+ > [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2:
+3.312   git switch -c <new-branch-name>
+3.312 
+3.312 Or undo this operation with:
+3.312 
+3.312   git switch -
+3.312 
+3.312 Turn off this advice by setting config variable advice.detachedHead to false
+3.312 
+3.315 HEAD is now at 29b8116 ci: Upgrade actions
+3.318 /bin/sh: 1: make: not found
+------
+Dockerfile.broken:9
+--------------------
+   8 |     
+   9 | >>> RUN git clone https://github.com/clibs/clib.git /work/clib && \
+  10 | >>>     cd /work/clib && \
+  11 | >>>     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f && \
+  12 | >>>     make clean && make -j2
+  13 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2" did not complete successfully: exit code: 127
+
+EXIT_CODE=1

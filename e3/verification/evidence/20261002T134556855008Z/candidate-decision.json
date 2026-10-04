@@ -1,0 +1,8 @@
+{
+  "candidate": "patches/invalid.patch",
+  "decision": "REJECT",
+  "known_good_makefile_sha256": "634ea6b4e6094ffad89b8aad1cf939fe625ac26889848430a060fca729084bf6",
+  "reason": "Candidate build exits nonzero",
+  "observed_exit_code": 2,
+  "restored_makefile_sha256": "634ea6b4e6094ffad89b8aad1cf939fe625ac26889848430a060fca729084bf6"
+}

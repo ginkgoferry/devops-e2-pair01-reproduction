@@ -1,0 +1,10 @@
+{
+  "candidate": "patches/clib-invalid.patch",
+  "decision": "REJECT",
+  "known_good_makefile_sha256": "9e48a0ccdb2687916a3427d34072ecb51e82f3b33bf698eed832a4767bc600ab",
+  "provenance": "B_GROUP_ORACLE",
+  "observed_exit_code": 2,
+  "reason": "Candidate deliberately aborts the link recipe; build exits 2",
+  "restored_makefile_sha256": "9e48a0ccdb2687916a3427d34072ecb51e82f3b33bf698eed832a4767bc600ab",
+  "restored_build_and_test": "PASSED"
+}

@@ -1,0 +1,9 @@
+argv: ['<isolated-clib-workspace>/clib/clib-configure']
+cwd: <isolated-clib-workspace>/manifest-probe
+exit_code: 0
+stdout:
+[39;49;33;49m     warning[39;49m : [39;49;90;49mmissing repo in clib.json or package.json file for probe[39;49m
+[39;49;96;49m        info[39;49m : [39;49;90;49mconfigured 0 packages[39;49m
+
+stderr:
+

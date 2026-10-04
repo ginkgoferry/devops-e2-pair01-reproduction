@@ -1,0 +1,8 @@
+argv: ['docker', 'run', '--rm', '--platform', 'linux/amd64', 'e3-b-group-reference:20261004t090541152360z', 'sh', '-c', 'test -x ./clib && git rev-parse HEAD']
+cwd: <isolated-build-context>
+exit_code: 0
+stdout:
+29b81162e796c6efa45d2ad42db8b191a04f771f
+
+stderr:
+

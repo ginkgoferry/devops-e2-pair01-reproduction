@@ -1,0 +1,11 @@
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -53,5 +53,7 @@
+ 
+ $(BINS): %: src/%.o $(COMMON_OBJS) $(MAKEFILES) $(OBJS)
++	@echo E3_LEADER_INVALID_CANDIDATE >&2
++	@false
+ 	$(CC) $(CFLAGS) -o $@ src/$(@:.exe=).o $(COMMON_OBJS) $(OBJS) $(LDFLAGS)
+ 
+ $(MAKEFILES):

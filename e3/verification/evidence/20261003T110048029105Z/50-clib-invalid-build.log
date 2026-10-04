@@ -1,0 +1,102 @@
+argv: ['make', '-B', 'clib-configure']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 2
+stdout:
+cc src/clib-configure.c -c -o src/clib-configure.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc src/common/clib-cache.c -c -o src/common/clib-cache.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc src/common/clib-package.c -c -o src/common/clib-package.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc src/common/clib-release-info.c -c -o src/common/clib-release-info.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc src/common/clib-settings.c -c -o src/common/clib-settings.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc src/common/clib-validate.c -c -o src/common/clib-validate.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/asprintf/asprintf.c -c -o deps/asprintf/asprintf.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/case/case.c -c -o deps/case/case.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/commander/commander.c -c -o deps/commander/commander.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/console-colors/console-colors.c -c -o deps/console-colors/console-colors.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/copy/copy.c -c -o deps/copy/copy.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/debug/debug.c -c -o deps/debug/debug.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/fs/fs.c -c -o deps/fs/fs.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-get-element-by-id/get-element-by-id.c -c -o deps/gumbo-get-element-by-id/get-element-by-id.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.c -c -o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/attribute.c -c -o deps/gumbo-parser/attribute.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/char_ref.c -c -o deps/gumbo-parser/char_ref.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/error.c -c -o deps/gumbo-parser/error.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/parser.c -c -o deps/gumbo-parser/parser.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/string_buffer.c -c -o deps/gumbo-parser/string_buffer.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/string_piece.c -c -o deps/gumbo-parser/string_piece.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/tag.c -c -o deps/gumbo-parser/tag.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/tokenizer.c -c -o deps/gumbo-parser/tokenizer.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/utf8.c -c -o deps/gumbo-parser/utf8.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/util.c -c -o deps/gumbo-parser/util.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-parser/vector.c -c -o deps/gumbo-parser/vector.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/gumbo-text-content/gumbo-text-content.c -c -o deps/gumbo-text-content/gumbo-text-content.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/hash/hash.c -c -o deps/hash/hash.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/http-get/http-get.c -c -o deps/http-get/http-get.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/list/list.c -c -o deps/list/list.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/list/list_iterator.c -c -o deps/list/list_iterator.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/list/list_node.c -c -o deps/list/list_node.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/mkdirp/mkdirp.c -c -o deps/mkdirp/mkdirp.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/occurrences/occurrences.c -c -o deps/occurrences/occurrences.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/parse-repo/parse-repo.c -c -o deps/parse-repo/parse-repo.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/parson/parson.c -c -o deps/parson/parson.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/path-join/path-join.c -c -o deps/path-join/path-join.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/path-normalize/path-normalize.c -c -o deps/path-normalize/path-normalize.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/rimraf/rimraf.c -c -o deps/rimraf/rimraf.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/semver/semver.c -c -o deps/semver/semver.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/str-ends-with/str-ends-with.c -c -o deps/str-ends-with/str-ends-with.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/str-flatten/str-flatten.c -c -o deps/str-flatten/str-flatten.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/str-replace/str-replace.c -c -o deps/str-replace/str-replace.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/str-starts-with/str-starts-with.c -c -o deps/str-starts-with/str-starts-with.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/strdup/strdup.c -c -o deps/strdup/strdup.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/substr/substr.c -c -o deps/substr/substr.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/tempdir/tempdir.c -c -o deps/tempdir/tempdir.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/trim/trim.c -c -o deps/trim/trim.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/which/which.c -c -o deps/which/which.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/wiki-registry/wiki-registry.c -c -o deps/wiki-registry/wiki-registry.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc deps/wildcardcmp/wildcardcmp.c -c -o deps/wildcardcmp/wildcardcmp.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+
+stderr:
+src/common/clib-package.c:1272:7: warning: variable 'pending' set but not used [-Wunused-but-set-variable]
+ 1272 |   int pending = 0;
+      |       ^
+1 warning generated.
+deps/gumbo-parser/error.c:62:20: warning: cast to smaller integer type 'GumboTag' from 'void *' [-Wvoid-pointer-to-enum-cast]
+   62 |     GumboTag tag = (GumboTag) error->tag_stack.data[i];
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+deps/gumbo-parser/error.c:30:21: warning: unused variable 'kMessageBufferSize' [-Wunused-const-variable]
+   30 | static const size_t kMessageBufferSize = 256;
+      |                     ^~~~~~~~~~~~~~~~~~
+2 warnings generated.
+deps/gumbo-parser/parser.c:555:10: warning: cast to smaller integer type 'GumboInsertionMode' from 'void *' [-Wvoid-pointer-to-enum-cast]
+  555 |   return (GumboInsertionMode) template_insertion_modes->data[
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  556 |       template_insertion_modes->length - 1];
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+deps/gumbo-parser/parser.c:670:18: warning: passing an object that undergoes default argument promotion to 'va_start' has undefined behavior [-Wvarargs]
+  670 |   va_start(tags, is_start);
+      |                  ^
+deps/gumbo-parser/parser.c:659:50: note: parameter of type 'bool' is declared here
+  659 | static bool tag_in(const GumboToken* token, bool is_start, ...) {
+      |                                                  ^
+deps/gumbo-parser/parser.c:1301:18: warning: passing an object that undergoes default argument promotion to 'va_start' has undefined behavior [-Wvarargs]
+ 1301 |   va_start(args, negate);
+      |                  ^
+deps/gumbo-parser/parser.c:1298:69: note: parameter of type 'bool' is declared here
+ 1298 |     GumboParser* parser, GumboVector* /* GumboTag */ expected, bool negate, ...) {
+      |                                                                     ^
+deps/gumbo-parser/parser.c:1324:31: warning: cast to smaller integer type 'GumboTag' from 'void *' [-Wvoid-pointer-to-enum-cast]
+ 1324 |       GumboTag expected_tag = (GumboTag) expected->data[j];
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+deps/gumbo-parser/parser.c:1333:22: warning: cast to smaller integer type 'GumboTag' from 'void *' [-Wvoid-pointer-to-enum-cast]
+ 1333 |       GumboTag tag = (GumboTag) tags.data[j];
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+deps/parson/parson.c:282:12: warning: misleading indentation; statement is not part of the previous 'for' [-Wmisleading-indentation]
+  282 |                 string = ptr + end_token_len - 1;
+      |                 ^
+deps/parson/parson.c:280:13: note: previous statement is here
+  280 |             for (i = 0; i < (ptr - string) + end_token_len; i++)
+      |             ^
+1 warning generated.
+E3_LEADER_INVALID_CANDIDATE
+make: *** [clib-configure] Error 1
+

@@ -1,0 +1,41 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.reference
+#1 transferring dockerfile: 550B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04
+#2 DONE 1.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#4 resolve docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401 0.0s done
+#4 DONE 0.0s
+
+#5 [3/5] RUN apt-get update &&     apt-get install -y --no-install-recommends       ca-certificates       curl       gcc       git       libc6-dev       libcurl4-openssl-dev       make &&     rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2 &&     ./clib -V
+#6 CACHED
+
+#7 [2/5] WORKDIR /work
+#7 CACHED
+
+#8 [5/5] WORKDIR /work/clib
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 12.1s done
+#9 exporting manifest sha256:15e53348f1dacdd62fb9405b6257464a6628fafa588b446d3295a1b333b6f945 0.0s done
+#9 exporting config sha256:725e6a7dba245df77927eeee520aa484a76d769b8df6e837bc3a3c06681e5f43
+#9 exporting config sha256:725e6a7dba245df77927eeee520aa484a76d769b8df6e837bc3a3c06681e5f43 0.0s done
+#9 exporting attestation manifest sha256:edd60cd4db6d0161d6f009e028af4eb0ddb7b516c95e96bfe5f601f894c7473f 0.0s done
+#9 exporting manifest list sha256:ea06b1e0dec617aaa08d4c15933f76c216a595b968702614d8acf6b9f4ffcd28 0.0s done
+#9 naming to docker.io/library/e3-draft-review-reference:9fqqhq done
+#9 DONE 12.3s
+
+EXIT_CODE=0

@@ -1,0 +1,7 @@
+argv: ['git', 'apply', 'e3/verification/evidence/20261003T110048029105Z/member-inputs/fix.patch']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 0
+stdout:
+
+stderr:
+

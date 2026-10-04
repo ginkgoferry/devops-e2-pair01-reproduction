@@ -1,0 +1,21 @@
+{
+  "provenance": "B_GROUP_ORACLE",
+  "sample_id": "b-leader-implicit-v1",
+  "scope": "main.o and project-local headers",
+  "finding": {
+    "type": "MISSING",
+    "target": "main.o",
+    "dependency": "config.h",
+    "build_file": "Makefile",
+    "basis": "main.c includes config.h, but the implicit rule lists only %.c and does not include compiler-generated dependencies."
+  },
+  "expected": {
+    "original_output": "1\n",
+    "unrepaired_after_header_change": "1\n",
+    "clean_after_header_change": "2\n",
+    "repaired_after_first_header_change": "2\n",
+    "repaired_after_second_header_change": "3\n",
+    "invalid_candidate": "nonzero build exit; candidate rejected; known-good Makefile restored; output 3"
+  },
+  "note": "Self-authored course baseline inspired by the E3 example; not an A-group report or an automated detector finding. Exact input file hashes are captured in each run."
+}

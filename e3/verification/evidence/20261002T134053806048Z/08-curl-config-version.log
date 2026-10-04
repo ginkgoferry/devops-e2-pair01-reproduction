@@ -1,0 +1,8 @@
+argv: ['curl-config', '--version']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 0
+stdout:
+libcurl 8.7.1
+
+stderr:
+

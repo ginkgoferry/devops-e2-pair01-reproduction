@@ -1,0 +1,8 @@
+argv: ['./clib-configure', '--version']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 0
+stdout:
+9.9.1
+
+stderr:
+

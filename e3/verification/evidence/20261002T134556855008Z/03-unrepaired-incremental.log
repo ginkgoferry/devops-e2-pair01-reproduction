@@ -1,0 +1,8 @@
+argv: ['make']
+cwd: <isolated-workspace>
+exit_code: 0
+stdout:
+make: `app' is up to date.
+
+stderr:
+

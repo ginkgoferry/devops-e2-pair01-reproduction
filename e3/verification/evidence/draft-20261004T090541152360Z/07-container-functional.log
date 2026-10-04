@@ -1,0 +1,8 @@
+argv: ['docker', 'run', '--rm', '--platform', 'linux/amd64', 'e3-b-group-reference:20261004t090541152360z']
+cwd: <isolated-build-context>
+exit_code: 0
+stdout:
+2.8.5
+
+stderr:
+

@@ -1,0 +1,7 @@
+argv: ['<isolated-clib-workspace>/clib/clib-configure']
+cwd: <isolated-clib-workspace>/manifest-probe
+exit_code: 244
+stdout:
+
+stderr:
+

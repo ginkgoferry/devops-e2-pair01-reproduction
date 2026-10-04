@@ -1,0 +1,361 @@
+[
+  {
+    "name": "original-build",
+    "argv": [
+      "make"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "cc -O0 -c main.c -o main.o\ncc main.o -o app\n",
+    "stderr": "",
+    "duration_seconds": 0.1159,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "original-output",
+    "argv": [
+      "./app"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "1\n",
+    "stdout": "1\n",
+    "stderr": "",
+    "duration_seconds": 0.221,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "unrepaired-incremental",
+    "argv": [
+      "make"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "make: `app' is up to date.\n",
+    "stderr": "",
+    "duration_seconds": 0.0196,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "stale-output",
+    "argv": [
+      "./app"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "1\n",
+    "stdout": "1\n",
+    "stderr": "",
+    "duration_seconds": 0.0051,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "unrepaired-clean",
+    "argv": [
+      "make",
+      "clean"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "rm -f app main.o main.d\n",
+    "stderr": "",
+    "duration_seconds": 0.0176,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "unrepaired-rebuild",
+    "argv": [
+      "make"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "cc -O0 -c main.c -o main.o\ncc main.o -o app\n",
+    "stderr": "",
+    "duration_seconds": 0.1067,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "clean-output",
+    "argv": [
+      "./app"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "2\n",
+    "stdout": "2\n",
+    "stderr": "",
+    "duration_seconds": 0.209,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-apply-check",
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "e3/verification/patches/implicit.patch"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "",
+    "stderr": "",
+    "duration_seconds": 0.0122,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-apply",
+    "argv": [
+      "git",
+      "apply",
+      "e3/verification/patches/implicit.patch"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "",
+    "stderr": "",
+    "duration_seconds": 0.0103,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-clean",
+    "argv": [
+      "make",
+      "clean"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "rm -f app main.o main.d\n",
+    "stderr": "",
+    "duration_seconds": 0.0157,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-build",
+    "argv": [
+      "make"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "cc -O0 -MMD -MP -c main.c -o main.o\ncc main.o -o app\n",
+    "stderr": "",
+    "duration_seconds": 0.1058,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-output-1",
+    "argv": [
+      "./app"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "1\n",
+    "stdout": "1\n",
+    "stderr": "",
+    "duration_seconds": 0.4744,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-incremental-2",
+    "argv": [
+      "make"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "cc -O0 -MMD -MP -c main.c -o main.o\ncc main.o -o app\n",
+    "stderr": "",
+    "duration_seconds": 0.1085,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-output-2",
+    "argv": [
+      "./app"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "2\n",
+    "stdout": "2\n",
+    "stderr": "",
+    "duration_seconds": 0.4885,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-incremental-3",
+    "argv": [
+      "make"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "cc -O0 -MMD -MP -c main.c -o main.o\ncc main.o -o app\n",
+    "stderr": "",
+    "duration_seconds": 0.1119,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "implicit-output-3",
+    "argv": [
+      "./app"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "3\n",
+    "stdout": "3\n",
+    "stderr": "",
+    "duration_seconds": 0.2084,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "invalid-apply-check",
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "e3/verification/patches/invalid.patch"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "",
+    "stderr": "",
+    "duration_seconds": 0.0101,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "invalid-apply",
+    "argv": [
+      "git",
+      "apply",
+      "e3/verification/patches/invalid.patch"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "",
+    "stderr": "",
+    "duration_seconds": 0.0083,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "invalid-clean",
+    "argv": [
+      "make",
+      "clean"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "rm -f app main.o main.d\n",
+    "stderr": "",
+    "duration_seconds": 0.0155,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "invalid-build",
+    "argv": [
+      "make"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 2,
+    "expected_exit": "nonzero",
+    "expected_stdout": null,
+    "stdout": "cc -O0 -MMD -MP -c main.c -o main.o\nintentional invalid candidate\n",
+    "stderr": "make: *** [app] Error 1\n",
+    "duration_seconds": 0.0555,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "restored-clean",
+    "argv": [
+      "make",
+      "clean"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "rm -f app main.o main.d\n",
+    "stderr": "",
+    "duration_seconds": 0.0151,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "restored-build",
+    "argv": [
+      "make"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": null,
+    "stdout": "cc -O0 -MMD -MP -c main.c -o main.o\ncc main.o -o app\n",
+    "stderr": "",
+    "duration_seconds": 0.0968,
+    "timed_out": false,
+    "passed": true
+  },
+  {
+    "name": "restored-output",
+    "argv": [
+      "./app"
+    ],
+    "cwd": "<isolated-workspace>",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "expected_stdout": "3\n",
+    "stdout": "3\n",
+    "stderr": "",
+    "duration_seconds": 0.2161,
+    "timed_out": false,
+    "passed": true
+  }
+]

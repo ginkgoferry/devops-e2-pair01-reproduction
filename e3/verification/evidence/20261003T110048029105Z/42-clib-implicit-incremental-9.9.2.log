@@ -1,0 +1,9 @@
+argv: ['make', 'clib-configure']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 0
+stdout:
+cc src/clib-configure.c -c -o src/clib-configure.o -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -MMD -MP
+cc -std=c99 -Ideps -Wall -Wno-unused-function -U__STRICT_ANSI__  -DHAVE_PTHREADS=1 -pthread -o clib-configure src/clib-configure.o src/common/clib-cache.o src/common/clib-package.o src/common/clib-release-info.o src/common/clib-settings.o src/common/clib-validate.o deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o -lcurl
+
+stderr:
+

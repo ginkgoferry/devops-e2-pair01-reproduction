@@ -1,0 +1,41 @@
+{
+  "mode": "draft-independent-baseline",
+  "status": "PASSED",
+  "error": null,
+  "platform": "linux/amd64",
+  "checks": [
+    {
+      "name": "docker-engine",
+      "passed": true
+    },
+    {
+      "name": "broken-build",
+      "passed": true
+    },
+    {
+      "name": "broken-is-missing-make",
+      "passed": true
+    },
+    {
+      "name": "reference-build",
+      "passed": true
+    },
+    {
+      "name": "image-inspect",
+      "passed": true
+    },
+    {
+      "name": "container-tools",
+      "passed": true
+    },
+    {
+      "name": "container-source-and-executable",
+      "passed": true
+    },
+    {
+      "name": "container-functional",
+      "passed": true
+    }
+  ],
+  "scope": "Fixed Dockerfiles and clib C0; Windows run.ps1 and automatic DRAFT not executed."
+}

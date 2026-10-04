@@ -1,0 +1,8 @@
+argv: ['git', 'rev-parse', 'HEAD']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 0
+stdout:
+29b81162e796c6efa45d2ad42db8b191a04f771f
+
+stderr:
+

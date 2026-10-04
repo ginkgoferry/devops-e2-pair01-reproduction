@@ -1,0 +1,8 @@
+argv: ['git', 'apply', '--check', 'e3/verification/patches/clib-implicit.patch']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 128
+stdout:
+
+stderr:
+error: corrupt patch at e3/verification/patches/clib-implicit.patch:37
+

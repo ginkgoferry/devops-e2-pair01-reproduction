@@ -1,0 +1,8 @@
+argv: ['curl-config', '--libs']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 0
+stdout:
+-lcurl
+
+stderr:
+

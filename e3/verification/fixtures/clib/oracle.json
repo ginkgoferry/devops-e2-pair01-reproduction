@@ -1,0 +1,30 @@
+{
+  "sample_id": "clib-c0-leader-verification",
+  "provenance": "B_GROUP_ORACLE",
+  "repository": "https://github.com/clibs/clib.git",
+  "source_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "upstream_reference_commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+  "member_delivery_commit": "2790d1a7718726d3e6f1a040c3e821f80e0acd75",
+  "member_delivery_status": "REVIEWED_MERGED_PR_8",
+  "configuration_scope": "Actual local OS, compiler and GNU Make versions are recorded in environment.json; Ubuntu contract configuration is not claimed as executed.",
+  "target": "clib-configure",
+  "build_command": ["make", "clib-configure"],
+  "version_command": ["./clib-configure", "--version"],
+  "input_hashes": {
+    "Makefile": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+    "src/common/clib-settings.c": "eb339c8ed96452b8c0c928a3b4b52bca1e760b2ac989d94d6a7816f6ba435102"
+  },
+  "expectations": {
+    "member_missing_dependency": "src/common/clib-settings.c is compiled into the target but C0 omits COMMON_SRC prerequisites; incremental behavior stays old, clean behavior changes.",
+    "member_patch": "Patched Makefile must equal the upstream C1 Makefile byte for byte; editing clib-settings.c must trigger incremental rebuilding.",
+    "manifest_behavior": "Original clib.json: exit 0 and configured 0 packages; after changing manifest_names to custom-manifest.json, old clib.json: exit 244 with no configured output; matching custom-manifest.json: exit 0 and configured 0 packages.",
+    "header_boundary": "With the member macro patch alone, changing src/version.h from 2.8.5 to 9.9.1 leaves --version at 2.8.5; a clean build yields 9.9.1.",
+    "implicit_extension": "Compile project sources to objects with -MMD -MP, include their .d files; src/clib-configure.d must declare src/version.h. Two later header changes must yield versions 9.9.2 and 9.9.3 without clean.",
+    "invalid_candidate": "A patch adding a false link recipe must apply cleanly, fail make with exit 2 and a specific marker, then be rejected. Restore the verified Makefile hash and rebuild with version 9.9.3."
+  },
+  "limits": [
+    "Default all binaries must build; functional assertions focus on clib-configure. No full clib test-suite or automatic MDFixer evaluation.",
+    "The implicit extension changes object compilation and link rules; it is a leader reference patch, not the member's minimal upstream macro repair.",
+    "No A-group confirmation, Ubuntu verification, DRAFT image, Linux tracing or performance claim."
+  ]
+}

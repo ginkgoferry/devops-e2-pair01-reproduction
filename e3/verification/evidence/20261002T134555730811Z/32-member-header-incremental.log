@@ -1,0 +1,8 @@
+argv: ['make', 'clib-configure']
+cwd: <isolated-clib-workspace>/clib
+exit_code: 0
+stdout:
+make: `clib-configure' is up to date.
+
+stderr:
+
