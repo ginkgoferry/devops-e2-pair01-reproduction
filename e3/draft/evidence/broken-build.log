@@ -1,13 +1,14 @@
 ﻿#0 building with "desktop-linux" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile.broken
-#1 transferring dockerfile: 427B done
+#1 transferring dockerfile: 427B 0.0s done
 #1 DONE 0.0s
 
 #2 [internal] load metadata for docker.io/library/ubuntu:22.04
-#2 DONE 0.0s
+#2 DONE 0.1s
 
 #3 [internal] load .dockerignore
+#3 transferring context:
 #3 transferring context: 2B done
 #3 DONE 0.0s
 
@@ -22,39 +23,39 @@
 #6 CACHED
 
 #7 [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2
-#7 0.197 Cloning into '/work/clib'...
-#7 1.771 Note: switching to '29b81162e796c6efa45d2ad42db8b191a04f771f'.
-#7 1.771
-#7 1.771 You are in 'detached HEAD' state. You can look around, make experimental
-#7 1.771 changes and commit them, and you can discard any commits you make in this
-#7 1.771 state without impacting any branches by switching back to a branch.
-#7 1.771
-#7 1.771 If you want to create a new branch to retain commits you create, you may
-#7 1.771 do so (now or later) by using -c with the switch command. Example:
-#7 1.771
-#7 1.771   git switch -c <new-branch-name>
-#7 1.771
-#7 1.771 Or undo this operation with:
-#7 1.771
-#7 1.771   git switch -
-#7 1.771
-#7 1.771 Turn off this advice by setting config variable advice.detachedHead to false
-#7 1.771
-#7 1.771 HEAD is now at 29b8116 ci: Upgrade actions
-#7 1.771 /bin/sh: 1: make: not found
+#7 0.382 Cloning into '/work/clib'...
+#7 1.968 Note: switching to '29b81162e796c6efa45d2ad42db8b191a04f771f'.
+#7 1.968
+#7 1.968 You are in 'detached HEAD' state. You can look around, make experimental
+#7 1.968 changes and commit them, and you can discard any commits you make in this
+#7 1.968 state without impacting any branches by switching back to a branch.
+#7 1.968
+#7 1.968 If you want to create a new branch to retain commits you create, you may
+#7 1.968 do so (now or later) by using -c with the switch command. Example:
+#7 1.968
+#7 1.968   git switch -c <new-branch-name>
+#7 1.968
+#7 1.968 Or undo this operation with:
+#7 1.968
+#7 1.968   git switch -
+#7 1.968
+#7 1.968 Turn off this advice by setting config variable advice.detachedHead to false
+#7 1.968
+#7 1.968 HEAD is now at 29b8116 ci: Upgrade actions
+#7 1.968 /bin/sh: 1: make: not found
 #7 ERROR: process "/bin/sh -c git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2" did not complete successfully: exit code: 127
 ------
  > [4/5] RUN git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2:
-1.771   git switch -c <new-branch-name>
-1.771
-1.771 Or undo this operation with:
-1.771
-1.771   git switch -
-1.771
-1.771 Turn off this advice by setting config variable advice.detachedHead to false
-1.771
-1.771 HEAD is now at 29b8116 ci: Upgrade actions
-1.771 /bin/sh: 1: make: not found
+1.968   git switch -c <new-branch-name>
+1.968
+1.968 Or undo this operation with:
+1.968
+1.968   git switch -
+1.968
+1.968 Turn off this advice by setting config variable advice.detachedHead to false
+1.968
+1.968 HEAD is now at 29b8116 ci: Upgrade actions
+1.968 /bin/sh: 1: make: not found
 ------
 Dockerfile.broken:9
 --------------------
@@ -67,5 +68,5 @@ Dockerfile.broken:9
 --------------------
 ERROR: failed to build: failed to solve: process "/bin/sh -c git clone https://github.com/clibs/clib.git /work/clib &&     cd /work/clib &&     git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f &&     make clean && make -j2" did not complete successfully: exit code: 127
 
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/zo251wmx4wlp3l3npm3wrlqf4
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/rg51pq629iygi6u92w6agflah
 EXIT_CODE=1

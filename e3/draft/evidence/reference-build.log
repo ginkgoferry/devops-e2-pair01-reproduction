@@ -12,6 +12,7 @@
 #3 DONE 0.0s
 
 #4 [1/5] FROM docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7
+#4 resolve docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7
 #4 resolve docker.io/library/ubuntu:22.04@sha256:b1066385161d28ddf6bc7e7b28a9170eec11484c821d1a5150d176cbde41d7f7 0.0s done
 #4 DONE 0.0s
 
@@ -31,11 +32,12 @@
 #9 exporting layers done
 #9 exporting manifest sha256:9a52f4e03c7625c053017bacb0ccc94b5edd13940727c363c93cc85d9d7957af done
 #9 exporting config sha256:f0d4df1ed766811ca0498d1e50c95b27d67db9d1f9304a652d0428d517ce0f4a done
-#9 exporting attestation manifest sha256:c04eccf057ec1e6d1e62dce1b770c1d83666e89d3158b035aefc1d0c2baf883e 0.0s done
-#9 exporting manifest list sha256:e67745da2fe77eda454e654c511148f788435ae39105576c3de296df43569f17 0.0s done
+#9 exporting attestation manifest sha256:617999453c88267da84739e0dc63a2dd347880e0edecddb96d25349df61e6cb8 0.0s done
+#9 exporting manifest list sha256:7e881fe7a6c1c0e693c3eb5909e23773ae0bfac9a00d46bc0e896e9bb5222a01
+#9 exporting manifest list sha256:7e881fe7a6c1c0e693c3eb5909e23773ae0bfac9a00d46bc0e896e9bb5222a01 0.0s done
 #9 naming to docker.io/library/nju-e3-draft-reference:20261003 done
 #9 unpacking to docker.io/library/nju-e3-draft-reference:20261003 0.0s done
 #9 DONE 0.1s
 
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/pzfmmria91fcv3amel3yzqxrb
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/spktl3a69blvnh8bos4mhr3ij
 EXIT_CODE=0
