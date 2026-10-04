@@ -46,6 +46,8 @@ docker run --rm nju-e3-draft-reference:20261003
 | `evidence/image-id.txt` | 成功镜像的镜像 ID |
 | `evidence/pinned-version.txt` | Git commit 和固定版本 |
 | `evidence/source-sha256.txt` | 固定清单文件的 SHA256 |
+| `evidence/latest-run.txt` | 最新一次独立复跑目录名 |
+| `evidence/runs/run-*/` | 每次复跑保留的独立证据目录 |
 | `PINNED.json` | 固定项目、commit、构建命令和验证命令 |
 
 ## 复跑
