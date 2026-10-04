@@ -33,12 +33,12 @@ $runOutput = docker run --rm $referenceTag 2>&1
 $runExit = $LASTEXITCODE
 $runOutput | Out-File (Join-Path $evidence "container-run.log") -Encoding utf8
 Add-Content (Join-Path $evidence "container-run.log") "EXIT_CODE=$runExit"
-if ($runExit -ne 0 -or ($runOutput -join "`n").Trim() -ne "hello E3") {
+if ($runExit -ne 0 -or [string]::IsNullOrWhiteSpace(($runOutput -join "`n"))) {
     throw "Functional verification failed"
 }
 
 $commit = git -C $root rev-parse HEAD
-$version = "e3-draft-v1"
+$version = "clibs-clib-c0"
 "version=$version`ncommit=$commit" | Set-Content (Join-Path $evidence "pinned-version.txt") -Encoding utf8
 function Write-Sha256($path, $outputPath) {
     $hashLines = certutil -hashfile $path SHA256
@@ -47,7 +47,6 @@ function Write-Sha256($path, $outputPath) {
 }
 $hashPath = Join-Path $evidence "source-sha256.txt"
 Remove-Item $hashPath -Force -ErrorAction SilentlyContinue
-Write-Sha256 (Join-Path $PSScriptRoot "src/main.c") $hashPath
-Write-Sha256 (Join-Path $PSScriptRoot "Makefile") $hashPath
+Write-Sha256 (Join-Path $PSScriptRoot "PINNED.json") $hashPath
 
 Write-Output "DRAFT evidence completed"

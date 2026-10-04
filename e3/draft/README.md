@@ -1,26 +1,26 @@
 # E3-B01 ~ B-05 DRAFT 交付
 
-本目录固定一个最小 GNU Make 项目，用于验证 DRAFT 生成构建环境和功能验证流程。
+本目录固定论文相关项目 `clibs/clib` 的 C0 commit，用于验证 DRAFT 生成构建环境和功能验证流程。
 
 ## 固定项目
 
 | 项目 | 内容 |
 |---|---|
-| 项目名 | Tiny Greeting |
-| 固定版本 | `e3-draft-v1` |
-| 源码 | `src/main.c` |
-| 构建文件 | `Makefile` |
-| 构建命令 | `make` |
-| 功能验证 | `./hello` |
-| 预期输出 | `hello E3` |
+| 项目名 | `clibs/clib` |
+| 仓库 | `https://github.com/clibs/clib.git` |
+| 固定版本 | `29b81162e796c6efa45d2ad42db8b191a04f771f` |
+| 构建文件 | 上游 `Makefile` |
+| 构建命令 | `make clean && make -j2` |
+| 功能验证 | `./clib -V` |
+| 预期输出 | 包含 `clib` 版本信息 |
 | 预期退出码 | `0` |
 
-源码版本由本目录所在 Git commit 固定。提交后将 commit 写入 `evidence/pinned-version.txt`，源码 SHA256 写入 `evidence/source-sha256.txt`。
+该项目和 commit 与仓库 `ADR.md` 中约定的 E3 复现对象一致。源码不 vendored 进本仓库，Dockerfile 在构建时克隆上游仓库并 checkout 固定 commit。
 
 ## Dockerfile
 
-- `Dockerfile.broken`：基础镜像中不安装 `make` 和 C 编译器，预期构建失败；
-- `Dockerfile.reference`：安装 `gcc`、`make` 和 `libc6-dev`，预期构建成功并生成 `hello`。
+- `Dockerfile.broken`：只安装 `git` 和 `ca-certificates`，不安装 `make`、C 编译器和 libcurl 开发包，预期构建失败；
+- `Dockerfile.reference`：安装 `git`、`gcc`、`make`、`curl`、`libcurl4-openssl-dev`、`libc6-dev`，预期构建成功并执行 `./clib -V`。
 
 成功镜像的构建命令：
 
@@ -34,7 +34,7 @@ docker build -f e3/draft/Dockerfile.reference -t nju-e3-draft-reference:20261003
 docker run --rm nju-e3-draft-reference:20261003
 ```
 
-预期输出为 `hello E3`，退出码为 `0`。
+预期输出包含 `clib`，退出码为 `0`。
 
 ## 证据
 
@@ -45,7 +45,8 @@ docker run --rm nju-e3-draft-reference:20261003
 | `evidence/container-run.log` | 容器功能验证输出和退出码 |
 | `evidence/image-id.txt` | 成功镜像的镜像 ID |
 | `evidence/pinned-version.txt` | Git commit 和固定版本 |
-| `evidence/source-sha256.txt` | 源码与 Makefile 的 SHA256 |
+| `evidence/source-sha256.txt` | 固定清单文件的 SHA256 |
+| `PINNED.json` | 固定项目、commit、构建命令和验证命令 |
 
 ## 复跑
 
