@@ -1,0 +1,18 @@
+{
+  "task_range": "B-01~B-05",
+  "project": "clibs/clib",
+  "repository": {
+    "url": "https://github.com/clibs/clib.git",
+    "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "label": "C0"
+  },
+  "configuration_id": "ubuntu22.04-gcc-make-default",
+  "build_command": "make clean && make -j2",
+  "verify_command": "./clib -V",
+  "expected_exit_code": 0,
+  "expected_stdout": "2.8.5",
+  "oracle": "B_GROUP_ORACLE",
+  "oracle_basis": "The fixed C0 source defines clib version 2.8.5, so ./clib -V must print 2.8.5 and exit 0.",
+  "broken_dockerfile_expected_failure": "missing build tools such as make/gcc/libcurl development files",
+  "reference_image": "nju-e3-draft-reference:20261003"
+}

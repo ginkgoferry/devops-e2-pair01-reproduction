@@ -1,0 +1,15 @@
+FROM ubuntu:22.04
+
+WORKDIR /work
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends git ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN git clone https://github.com/clibs/clib.git /work/clib && \
+    cd /work/clib && \
+    git checkout 29b81162e796c6efa45d2ad42db8b191a04f771f && \
+    make clean && make -j2
+
+WORKDIR /work/clib
+CMD ["./clib", "-V"]
