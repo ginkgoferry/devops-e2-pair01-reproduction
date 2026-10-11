@@ -1,6 +1,6 @@
 # A01 / B01 E2契约与E3测试基线
 
-本仓库保存E2接口设计和逐步加入的E3测试基线。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义任务模型、接口、样例和设计记录，不要求部署API，也不把样例当作真实工具结果。
+本仓库保存E2接口设计及A、B两组的E3测试基线。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义任务模型、接口、样例和设计记录，不要求部署API，也不把样例当作真实工具结果。
 
 ## 研究对象
 
@@ -57,15 +57,23 @@ python3 validate.py
 - A组PR合并提交：`e1f8a08`
 - 契约验证：`python3 validate.py`
 
-## E3：B组组长已完成的独立基线
+## E3：B组环境与修复测试基线
 
 - 分工与截止时间：[B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)。
 - 实验、环境、预期与实际日志：[e3/verification/README.md](e3/verification/README.md)。
 - 运行：`python3 e3/verification/verify.py`；无需额外Python依赖。
-- 原独立小样本已在Mac完成Implicit参考修复、增量重建、无效候选拒绝和恢复；现已增加真实clib C0的成员2修复复核与组长扩展入口：`python3 e3/verification/verify.py --clib-source <本地clib克隆>`。
+- 原独立小样本已在Mac完成Implicit参考修复、增量重建、无效候选拒绝和恢复；现已增加真实clib C0的成员2修复复核与组长扩展入口：`python3 e3/verification/verify.py --clib-source <clib-source-directory>`。
 - 人工预期标明`B_GROUP_ORACLE`，与实际日志分开；成员1、成员2交付已验收并合并。DRAFT已在Ubuntu容器独立验证，修复基线为Mac实测，不等于修复已在Ubuntu验证。尚未获得A组确认。
 - B组提交入口：[E3_SUBMISSION.md](E3_SUBMISSION.md)，包含PPT对照、三人贡献、最终证据、运行命令和范围限制。
 
 ## E3：A组测试基线
 
-入口：[e3/a-baselines/README.md](e3/a-baselines/README.md)。Linux运行：`python3 e3/a-baselines/run.py`。人工预期图与实测分开保存，C0/C1/C2真实历史可由bundle恢复，正式检测工具留待后续实验。
+提交索引：[A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)。环境、运行方式与证据说明：[e3/a-baselines/README.md](e3/a-baselines/README.md)。
+
+从仓库根目录执行：
+
+```bash
+python3 e3/a-baselines/run.py
+```
+
+人工预期图与实测记录分别保存，C0/C1/C2真实提交历史可通过Git bundle恢复。该小项目历史独立于上文clib上游历史；真实检测器与跨组联调按后续实验安排开展。
