@@ -1,0 +1,110 @@
+[
+  {
+    "name": "MD initial output",
+    "actual": "1",
+    "expected": "1",
+    "passed": true
+  },
+  {
+    "name": "compiler project dependencies",
+    "actual": "main.o: main.c config.h",
+    "expected": "main.o: main.c config.h",
+    "passed": true
+  },
+  {
+    "name": "MD incremental compiler absent",
+    "actual": false,
+    "expected": false,
+    "passed": true
+  },
+  {
+    "name": "MD stale incremental output",
+    "actual": "1",
+    "expected": "1",
+    "passed": true
+  },
+  {
+    "name": "MD clean output",
+    "actual": "2",
+    "expected": "2",
+    "passed": true
+  },
+  {
+    "name": "RD unnecessary compilation",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "name": "RD output unchanged",
+    "actual": "2",
+    "expected": "2",
+    "passed": true
+  },
+  {
+    "name": "strace successful config.h open",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "name": "C0 clean output",
+    "actual": "10",
+    "expected": "10",
+    "passed": true
+  },
+  {
+    "name": "C1 incremental output",
+    "actual": "12",
+    "expected": "12",
+    "passed": true
+  },
+  {
+    "name": "C1 compiler dependency contains feature.h",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "name": "C1 header stale output",
+    "actual": "12",
+    "expected": "12",
+    "passed": true
+  },
+  {
+    "name": "C1 header clean control",
+    "actual": "13",
+    "expected": "13",
+    "passed": true
+  },
+  {
+    "name": "C1 restored baseline output",
+    "actual": "12",
+    "expected": "12",
+    "passed": true
+  },
+  {
+    "name": "C1 C2 only Makefile changed",
+    "actual": "Makefile",
+    "expected": "Makefile",
+    "passed": true
+  },
+  {
+    "name": "C2 command changed",
+    "actual": false,
+    "expected": false,
+    "passed": true
+  },
+  {
+    "name": "C2 stale incremental output",
+    "actual": "12",
+    "expected": "12",
+    "passed": true
+  },
+  {
+    "name": "C2 clean output",
+    "actual": "19",
+    "expected": "19",
+    "passed": true
+  }
+]

@@ -1,0 +1,4 @@
+# Preserve raw evidence bytes and generated SHA256 manifests.
+evidence/** -text -whitespace
+fixtures/** -text
+*.py text eol=lf

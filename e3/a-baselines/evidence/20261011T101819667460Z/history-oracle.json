@@ -1,0 +1,43 @@
+{
+  "provenance": "INSTRUCTOR_ORACLE",
+  "project": "E3 instructor-derived tiny C project; separate from E2 upstream clib SHAs",
+  "commits": {
+    "C0": "89fea69af9213f9604d130fc0c2e98d5a899f8d0",
+    "C1": "e2eb6a08560e03dc919b54a4937932bc22adbdca",
+    "C2": "02e306fd8f60bc4bbf898fdf3551d697cedf4d38"
+  },
+  "scope": "main.o; project files only",
+  "C0": {
+    "findings": [],
+    "clean_output": "10",
+    "compile": "gcc -O0 -c main.c -o main.o"
+  },
+  "C1": {
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "feature.h"
+      }
+    ],
+    "clean_output": "12",
+    "compile": "gcc -O0 -c main.c -o main.o"
+  },
+  "C2": {
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "feature.h"
+      }
+    ],
+    "incremental_output": "12",
+    "clean_output": "19",
+    "compile": "gcc -O0 -DMODE=7 -c main.c -o main.o"
+  },
+  "expected_history": {
+    "C0_to_C1": "new actual edge main.o -> feature.h; declared graph unchanged; new MD",
+    "C1_to_C2": "source/dependency graphs and MD unchanged; compile command changes by -DMODE=7"
+  },
+  "normalization": "relative POSIX paths; exclude system headers; compare same target/configuration; no real full/incremental detector result yet"
+}

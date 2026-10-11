@@ -1,0 +1,21 @@
+PASS valid_requests[1] DRAFT
+PASS valid_requests[2] FULL_CHECK
+PASS valid_requests[3] INCREMENTAL_CHECK
+PASS valid_requests[4] REPAIR
+PASS valid_responses[1] DRAFT
+PASS valid_responses[2] FULL_CHECK
+PASS valid_responses[3] INCREMENTAL_CHECK
+PASS valid_responses[4] REPAIR
+PASS invalid_requests[1] rejected by schema: unknown job type (VALIDATION_1001)
+PASS invalid_requests[2] rejected by schema: incremental check without baseline (BASELINE_2001)
+PASS invalid_requests[3] rejected by schema: repair receives redundant dependency (REPAIR_6001)
+PASS invalid_requests[4] rejected semantically: baseline commit does not match base_commit (BASELINE_2002)
+PASS invalid_requests[5] rejected semantically: repair finding commit does not match repository commit (VALIDATION_1001)
+PASS invalid_requests[6] rejected semantically: incremental configuration does not match baseline (CONFIG_2003)
+PASS MD finding is represented as a successful analysis result
+PASS FULL_CHECK findings distinguish MD and RD
+PASS malformed FULL_CHECK output is rejected
+PASS FULL_CHECK Artifact bundle is readable and internally consistent
+PASS artifact URI is readable: artifact://pair01/artifacts/full-c0/actual.json
+
+All PPT-required contract checks passed.

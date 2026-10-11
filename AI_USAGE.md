@@ -98,3 +98,7 @@
 | AI建议 | 将实际图、声明图、ERROR_REPORT和finding证据落为可读取JSON，并单独定义Artifact Schema |
 | 人工采纳 | 采用上述文件边界；所有样例标记`sample_only=true`，避免把E2契约样例写成真实检测结果 |
 | 验证 | `validate.py`同时校验任务Schema、Artifact Schema、URI可读性、版本一致性和报告finding一致性 |
+
+## E3 A组基线（2026-10-11）
+
+用户提供作业PPT并授权先拉取仓库再完成A组任务。Codex读取要求，快进拉取至618f95e，建立codex/e3-a-baselines分支，生成课件小项目基线并在Ubuntu WSL实测。初次strace准备因共享库缺失失败，下载解包libunwind8后完成跟踪。保留首轮无跟踪和最终含跟踪证据。人工ORACLE与实际输出分别保存，未声称实现检测器、完成组员评审或真实跨组联调。

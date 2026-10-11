@@ -1,0 +1,27 @@
+{
+  "provenance": "INSTRUCTOR_ORACLE",
+  "scope": "project files, target main.o, gcc -O0; C2 adds -DMODE=7",
+  "direction": "target -> dependency",
+  "md-rd": {
+    "declared": [["main.o", "main.c"], ["main.o", "unused.h"]],
+    "actual": [["main.o", "main.c"], ["main.o", "config.h"]],
+    "missing": [["main.o", "config.h"]],
+    "redundant": [["main.o", "unused.h"]]
+  },
+  "C0": {
+    "declared": [["main.o", "main.c"], ["main.o", "config.h"]],
+    "actual": [["main.o", "main.c"], ["main.o", "config.h"]],
+    "missing": [], "redundant": []
+  },
+  "C1": {
+    "declared": [["main.o", "main.c"], ["main.o", "config.h"]],
+    "actual": [["main.o", "main.c"], ["main.o", "config.h"], ["main.o", "feature.h"]],
+    "missing": [["main.o", "feature.h"]], "redundant": []
+  },
+  "C2": {
+    "same_graph_as": "C1",
+    "command_before": "gcc -O0 -c main.c -o main.o",
+    "command_after": "gcc -O0 -DMODE=7 -c main.c -o main.o",
+    "basis": "git diff C1 C2 changes only CFLAGS in Makefile; sources and prerequisites identical"
+  }
+}

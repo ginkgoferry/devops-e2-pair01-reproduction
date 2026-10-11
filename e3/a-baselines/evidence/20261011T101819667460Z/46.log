@@ -1,0 +1,5 @@
+$ make
+gcc -O0 -c main.c -o main.o
+gcc main.o -o app
+
+EXIT=0

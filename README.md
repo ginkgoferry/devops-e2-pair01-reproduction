@@ -47,7 +47,7 @@ python3 validate.py
 - FULL_CHECK输入输出已连接到可读取的实际图、声明图、MD/RD报告和证据样例；INCREMENTAL_CHECK及REPAIR边界已有可校验样例。
 - E2-09三轮接口交换已经完成，结论记录在`PAIRING_EXERCISE.md`。
 - B组E3参考测试基线已完成：DRAFT失败／成功环境样本、固定MD及参考修复、Implicit扩展、拒绝与恢复；自动工具实现属于后续实验。
-- A组E3交付在本仓库尚未收到；E2图与报告仍为契约样例，不作为E3实测。
+- A组E3测试基线已新增到 `e3/a-baselines/`：MD/RD、真实C0/C1/C2、Linux运行与跟踪；E2图与报告仍为契约样例，不作为E3实测。
 
 ## 可追溯记录
 
@@ -65,3 +65,7 @@ python3 validate.py
 - 原独立小样本已在Mac完成Implicit参考修复、增量重建、无效候选拒绝和恢复；现已增加真实clib C0的成员2修复复核与组长扩展入口：`python3 e3/verification/verify.py --clib-source <本地clib克隆>`。
 - 人工预期标明`B_GROUP_ORACLE`，与实际日志分开；成员1、成员2交付已验收并合并。DRAFT已在Ubuntu容器独立验证，修复基线为Mac实测，不等于修复已在Ubuntu验证。尚未获得A组确认。
 - B组提交入口：[E3_SUBMISSION.md](E3_SUBMISSION.md)，包含PPT对照、三人贡献、最终证据、运行命令和范围限制。
+
+## E3：A组测试基线
+
+入口：[e3/a-baselines/README.md](e3/a-baselines/README.md)。Linux运行：`python3 e3/a-baselines/run.py`。人工预期图与实测分开保存，C0/C1/C2真实历史可由bundle恢复，正式检测工具留待后续实验。

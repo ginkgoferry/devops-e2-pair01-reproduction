@@ -1,0 +1,7 @@
+Preparation observations, 2026-10-11:
+1. apt-get download strace succeeded.
+2. Initial shell archive expansion failed; Python glob + dpkg-deb extraction succeeded.
+3. strace --version failed with exit 127: libunwind-ptrace.so.0 unavailable (also libunwind-x86_64.so.8 per ldd).
+4. apt-get download libunwind8 and local extraction resolved the missing libraries.
+5. Final run used LD_LIBRARY_PATH=/tmp/e3-a-strace-20261011/extracted/usr/lib/x86_64-linux-gnu.
+This note summarizes observed setup failures; it is not a raw command transcript. Actual apt logs are adjacent. No system package installation occurred.

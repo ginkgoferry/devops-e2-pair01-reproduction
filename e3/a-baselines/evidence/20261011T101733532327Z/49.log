@@ -1,0 +1,4 @@
+$ git diff --name-only C1 C2
+Makefile
+
+EXIT=0

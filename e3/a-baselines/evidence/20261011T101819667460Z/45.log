@@ -1,0 +1,4 @@
+$ make clean
+rm -f main.o app
+
+EXIT=0

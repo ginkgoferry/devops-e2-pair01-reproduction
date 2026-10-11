@@ -1,0 +1,4 @@
+$ gcc -MM main.c
+main.o: main.c config.h
+
+EXIT=0

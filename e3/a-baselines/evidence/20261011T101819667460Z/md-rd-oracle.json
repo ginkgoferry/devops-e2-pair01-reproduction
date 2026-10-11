@@ -1,0 +1,23 @@
+{
+  "provenance": "INSTRUCTOR_ORACLE",
+  "source": "E3 PPT: A-group MD/RD example",
+  "scope": {
+    "target": "main.o",
+    "configuration": "gcc -O0",
+    "excluded": "system headers"
+  },
+  "findings": [
+    {
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "config.h",
+      "basis": "main.c includes config.h; absent from prerequisites"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "main.o",
+      "dependency": "unused.h",
+      "basis": "prerequisite declared but compiler does not read it"
+    }
+  ]
+}
