@@ -99,6 +99,40 @@
 | 人工采纳 | 采用上述文件边界；所有样例标记`sample_only=true`，避免把E2契约样例写成真实检测结果 |
 | 验证 | `validate.py`同时校验任务Schema、Artifact Schema、URI可读性、版本一致性和报告finding一致性 |
 
-## E3 A组基线（2026-10-11）
+## E3：A组测试基线与交付整理（2026-10-11）
 
-用户提供作业PPT并授权先拉取仓库再完成A组任务。Codex读取要求，快进拉取至618f95e，建立codex/e3-a-baselines分支，生成课件小项目基线并在Ubuntu WSL实测。初次strace准备因共享库缺失失败，下载解包libunwind8后完成跟踪。保留首轮无跟踪和最终含跟踪证据。人工ORACLE与实际输出分别保存，未声称实现检测器、完成组员评审或真实跨组联调。
+| 项目 | 记录 |
+|---|---|
+| 使用角色／工具 | A组；OpenAI Codex desktop agent |
+| 任务 | 准备BuildChecker、EChecker测试基线，生成MD/RD输入及人工答案、真实C0/C1/C2历史、构建与Linux跟踪证据，并整理提交材料 |
+| 提示摘要 | 依据E3课件要求，先拉取既有协作仓库，再完成A组任务；后续将分支改名为 `e3-A-baselines`，使用通用README，并按照B组格式补充贡献与AI使用记录 |
+| 人工输入与选择 | 提供作业课件、协作仓库位置及A组身份，说明B组已完成；指定分支名称和文档表达要求；个人任务归属按 `CONTRIBUTIONS.md` 中的记录整理 |
+| AI建议与实施 | 采用课件允许的小型GNU Make项目，限定目标 `main.o` 和项目文件依赖范围；生成独立实验副本、人工预期图、统一运行脚本、真实Git历史及离线bundle；在Ubuntu WSL中执行实验，整理环境、命令、输出、退出码和证据哈希 |
+| 全量检测基线辅助 | 构造缺少 `config.h` 声明及冗余 `unused.h` 声明的样例，保存源码与Makefile快照，编写MD/RD人工依据及预期图；使用 `gcc -MM` 核对项目头文件依赖 |
+| 增量检测基线辅助 | 生成声明正确的C0、增加include但遗漏 `feature.h` 声明的C1、只增加 `-DMODE=7` 编译选项的C2；保存真实SHA、提交差异、命令快照、人工预期和离线Git历史 |
+| Linux验证辅助 | 执行完整与增量构建、运行程序并检查输出；保存 `make -pn` 声明数据库、strace文件与进程系统调用及头文件访问摘录 |
+| 交付整理辅助 | 编写 `A_GROUP_E3_SUBMISSION.md`、运行说明、贡献与AI记录，补充Backlog；核验原有契约和证据哈希，导出提交ZIP；README改用仓库相对路径和通用命令 |
+| 实际验证 | 最终证据 `e3/a-baselines/evidence/20261011T101819667460Z/` 中18项行为断言、62条命令通过；原有 `validate.py` 契约检查通过，Windows、Linux及提交ZIP中的证据哈希核验通过 |
+| 失败与修正 | 首轮构建基线17项通过，但strace不可用；准备strace时出现解包命令问题及缺少libunwind运行库，修正后完成跟踪。原契约校验缺少jsonschema，使用隔离依赖完成验证。打包检查发现证据清单使用Windows路径分隔符，改为POSIX相对路径后重新核验通过 |
+| 人工调整 | 分支名称改为 `e3-A-baselines`；移除README中的个人电脑路径及面向当前使用者的会话表述；按贡献记录列出个人任务范围 |
+| 来源与限制 | 人工答案标记 `INSTRUCTOR_ORACLE`，依据课件示例，与实际运行日志分别保存。原始系统调用不是完整检测器结果；未运行真实BuildChecker/EChecker，未计算准确率、性能或完成E12跨组联调。A组小项目SHA与E2、B组clib上游SHA分别管理 |
+| 贡献边界 | 脚本、样例、文档编写和命令执行采用AI辅助。成员任务归属依据贡献表；不将AI实施改写为成员手工编码，也不据此推定成员已各自独立复跑或完成评审 |
+
+### 与A组贡献记录的对应
+
+| 贡献记录负责人 | 任务范围 | AI辅助内容 | 核验材料 |
+|---|---|---|---|
+| 韩瑞 | 全量检测输入基线 | 生成MD/RD源码及Makefile、人工标签、预期依赖图和构建行为对照 | `e3/a-baselines/fixtures/md-rd-initial/`、`expected-graphs.json`、最终证据中的 `md-rd-oracle.json` |
+| 付志伟 | 增量检测历史基线 | 生成C0/C1/C2真实提交、版本差异、命令快照和离线Git历史 | `e3/a-baselines/fixtures/C0/`、`fixtures/C1/`、`fixtures/C2/`；最终证据中的 `commits.json`、`history.bundle`、`history-oracle.json` |
+| 徐鑫杰 | 构建行为与Linux验证 | 编写行为断言并执行Ubuntu WSL实验，采集Make数据库和文件、进程跟踪 | 最终证据中的 `commands.json`、`observations.json`、编号日志、`trace.log.*`、`trace-header-access.json` |
+| 韩瑞 | 复跑与交付整理 | 编写运行、跟踪准备及哈希校验入口，整理提交索引和文档，完成契约回归与打包核验 | `e3/a-baselines/run.py`、`prepare_trace.py`、`verify_manifest.py`、`contract-validation.txt`、`A_GROUP_E3_SUBMISSION.md` |
+
+### 实测结果摘要
+
+- MD：初始输出1，修改 `config.h` 后普通增量构建仍输出1，完整重建输出2。
+- RD：修改未使用的 `unused.h` 触发额外编译，功能输出仍为2。
+- C0：项目依赖声明正确，输出10。
+- C1：新增 `feature.h` 后基准输出12；将FEATURE改为3后，增量输出12，完整重建输出13。
+- C2：仅改变编译命令，保留C1产物时增量输出12，完整重建输出19。
+
+详细贡献见 [CONTRIBUTIONS.md](CONTRIBUTIONS.md)，课件要求与产物对应见 [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)。
