@@ -1,0 +1,10 @@
+[
+  {
+    "file": "trace.log.730",
+    "line": "newfstatat(AT_FDCWD, \"unused.h\", {st_mode=S_IFREG|0644, st_size=36, ...}, 0) = 0"
+  },
+  {
+    "file": "trace.log.732",
+    "line": "openat(AT_FDCWD, \"config.h\", O_RDONLY|O_NOCTTY) = 4"
+  }
+]

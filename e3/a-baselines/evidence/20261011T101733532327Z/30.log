@@ -1,0 +1,6 @@
+$ git commit -m C1 instructor-derived baseline
+[main feed88a] C1 instructor-derived baseline
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+ create mode 100644 feature.h
+
+EXIT=0

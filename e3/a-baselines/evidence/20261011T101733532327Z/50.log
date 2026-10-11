@@ -1,0 +1,4 @@
+$ make -n -B main.o
+gcc -O0 -DMODE=7 -c main.c -o main.o
+
+EXIT=0

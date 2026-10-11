@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": 18,
+  "commands": 62,
+  "trace": {
+    "status": "CAPTURED",
+    "scope": "raw process/file syscalls only, not a BuildChecker report"
+  },
+  "work": "/tmp/e3-a-wlkoho08"
+}

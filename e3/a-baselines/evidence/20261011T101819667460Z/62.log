@@ -1,0 +1,12 @@
+$ git bundle verify /mnt/c/Users/31740/Desktop/devops/cowork1/devops-e2-pair01-reproduction/e3/a-baselines/evidence/20261011T101819667460Z/history.bundle
+The bundle contains these 5 refs:
+02e306fd8f60bc4bbf898fdf3551d697cedf4d38 refs/heads/main
+89fea69af9213f9604d130fc0c2e98d5a899f8d0 refs/tags/C0
+e2eb6a08560e03dc919b54a4937932bc22adbdca refs/tags/C1
+02e306fd8f60bc4bbf898fdf3551d697cedf4d38 refs/tags/C2
+02e306fd8f60bc4bbf898fdf3551d697cedf4d38 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+/mnt/c/Users/31740/Desktop/devops/cowork1/devops-e2-pair01-reproduction/e3/a-baselines/evidence/20261011T101819667460Z/history.bundle is okay
+
+EXIT=0

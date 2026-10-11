@@ -1,0 +1,4 @@
+{
+  "status": "CAPTURED",
+  "scope": "raw process/file syscalls only, not a BuildChecker report"
+}

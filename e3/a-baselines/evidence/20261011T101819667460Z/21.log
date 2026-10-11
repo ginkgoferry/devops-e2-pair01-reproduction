@@ -1,0 +1,5 @@
+$ /tmp/e3-a-strace-20261011/extracted/usr/bin/strace -ff -o /mnt/c/Users/31740/Desktop/devops/cowork1/devops-e2-pair01-reproduction/e3/a-baselines/evidence/20261011T101819667460Z/trace.log -e trace=%file,%process make
+gcc -O0 -c main.c -o main.o
+gcc main.o -o app
+
+EXIT=0

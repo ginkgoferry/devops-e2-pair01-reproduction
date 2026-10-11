@@ -1,0 +1,9 @@
+$ git commit -m C0 instructor-derived baseline
+[main (root-commit) 5ccecec] C0 instructor-derived baseline
+ 4 files changed, 19 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 Makefile
+ create mode 100644 config.h
+ create mode 100644 main.c
+
+EXIT=0

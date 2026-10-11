@@ -47,3 +47,34 @@
 - 更新B-11统一运行入口、环境与证据记录、脚本判据测试、交接说明；新增开发失败日志和最终通过证据`e3/verification/evidence/20261002T134555730811Z/`。
 - 本次AI辅助实现与实际运行不写成组长本人手工编码；人工授权与AI执行边界见`AI_USAGE.md`。其他成员贡献由其本人确认。
 - B-12只完成当前本人的记录与待办整理。成员1DRAFT、成员2修正版最终验收、组内评审、最终合并版本和ZIP尚未完成；未替A组生成复核结论。本次按代码、运行证据和文档分步提交到`feature/e3-verification`，仅推送该分支，暂不开PR。
+
+## E3：A组测试基线（2026-10-11）
+
+- 分支：`e3-A-baselines`。
+- 实现：依据课件建立 MD/RD 小项目及 C0/C1/C2 历史样例，编写统一运行入口、人工预期图、环境记录和证据哈希校验脚本。
+- 实验：在 Ubuntu WSL 中重现缺失依赖导致的漏重建、冗余依赖导致的额外编译，以及只修改编译命令后的过期产物；保存构建输出、退出码、源码快照和 Linux 原始系统调用跟踪。
+- 证据：`e3/a-baselines/evidence/20261011T101819667460Z/`；18项行为断言、62条命令通过。首轮未跟踪记录及 strace 准备过程的失败说明保留在相应证据目录。
+- 整理：提交索引、复跑说明、AI使用记录与Backlog补充；完成原有E2契约回归及提交包证据哈希核验。
+
+## E3：A组交付汇总（2026-10-11）
+
+| 负责人 | 完成工作 | 证据与版本 |
+|---|---|---|
+| 韩瑞 | 全量检测输入基线：准备 main.o 缺少 config.h、多声明 unused.h 的样例，记录人工判断依据及声明图、实际依赖图预期 | `e3/a-baselines/fixtures/md-rd-initial/`、`expected-graphs.json`、最终证据中的 `md-rd-oracle.json`；|
+| 付志伟 | 增量检测历史基线：生成声明正确的C0、增加include但遗漏声明的C1、仅修改编译命令的C2，保存真实提交和离线历史 | `fixtures/C0/`、`fixtures/C1/`、`fixtures/C2/`；最终证据中的 `commits.json`、`history.bundle`、`history-oracle.json` |
+| 徐鑫杰 | 构建行为与Linux验证：核对编译器头文件依赖，复现MD、RD及命令变化的构建后果，保存Make声明数据库和文件、进程跟踪 | 最终证据中的 `commands.json`、`observations.json`、编号日志、`trace.log.*`、`trace-header-access.json`；18项断言通过 |
+| 韩瑞 | 复跑与交付整理：提供运行和跟踪准备入口、环境及哈希清单、课件对照、贡献和AI记录，核验契约与压缩包 | `run.py`、`prepare_trace.py`、`verify_manifest.py`、`contract-validation.txt`、`A_GROUP_E3_SUBMISSION.md`；|
+
+
+
+### 固定历史版本
+
+以下SHA属于A组课件小项目，保存在最终证据目录的 `history.bundle` 中，与E2及B组clib上游版本分别管理。
+
+| 版本 | 提交SHA | 验证结果 |
+|---|---|---|
+| C0 | `89fea69af9213f9604d130fc0c2e98d5a899f8d0` | 声明与项目依赖对应，输出10 |
+| C1 | `e2eb6a08560e03dc919b54a4937932bc22adbdca` | 新增 feature.h 缺失依赖；基准输出12，修改头文件后增量12、完整重建13 |
+| C2 | `02e306fd8f60bc4bbf898fdf3551d697cedf4d38` | 仅增加编译选项 -DMODE=7；保留C1产物时增量12、完整重建19 |
+
+本次交付范围为测试基线、人工预期与实际构建观察。原始系统调用与人工图分别保存；真实BuildChecker/EChecker报告、检测结果一致性和性能比较按后续实验安排开展。提交入口见 [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)，运行说明见 [e3/a-baselines/README.md](e3/a-baselines/README.md)。

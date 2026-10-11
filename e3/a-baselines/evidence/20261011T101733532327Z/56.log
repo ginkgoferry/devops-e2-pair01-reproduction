@@ -1,0 +1,23 @@
+$ git diff C0 C1
+diff --git a/feature.h b/feature.h
+new file mode 100644
+index 0000000..f1480bd
+--- /dev/null
++++ b/feature.h
+@@ -0,0 +1 @@
++#define FEATURE 2
+diff --git a/main.c b/main.c
+index dd0079b..0fdf47a 100644
+--- a/main.c
++++ b/main.c
+@@ -1,6 +1,7 @@
+ #include <stdio.h>
+ #include "config.h"
++#include "feature.h"
+ #ifndef MODE
+ #define MODE 0
+ #endif
+-int main(void) { printf("%d\n", BASE + MODE); return 0; }
++int main(void) { printf("%d\n", BASE + FEATURE + MODE); return 0; }
+
+EXIT=0

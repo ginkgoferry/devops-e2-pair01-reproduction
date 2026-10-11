@@ -1,0 +1,4 @@
+$ git rev-parse C0
+89fea69af9213f9604d130fc0c2e98d5a899f8d0
+
+EXIT=0

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": 17,
+  "commands": 59,
+  "trace": {
+    "status": "UNAVAILABLE",
+    "reason": "strace executable not available; no inferred detector graph claimed"
+  },
+  "work": "/tmp/e3-a-axkp3961"
+}
