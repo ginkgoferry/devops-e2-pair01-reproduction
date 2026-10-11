@@ -119,5 +119,5 @@ python3 e3/verification/test_verify.py
 ## 完成与范围
 
 - 成员1、成员2交付已验收，独立复跑及最终记录见根目录`E3_SUBMISSION.md`。
-- A组未收到E3交付，未获得独立确认；不影响本次B组测试基线完成。
+- A组E3测试基线已交付并合并，见根目录`A_GROUP_E3_SUBMISSION.md`；对B组补丁的独立复检和E12联调仍按后续任务推进。
 - 自动工具、Linux跟踪及完整上游测试不在本次实测结论内。
