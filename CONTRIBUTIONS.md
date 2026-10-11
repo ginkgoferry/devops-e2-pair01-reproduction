@@ -60,12 +60,12 @@
 
 | 负责人 | 完成工作 | 证据与版本 |
 |---|---|---|
-| A组 | 全量检测输入基线：准备 main.o 缺少 config.h、多声明 unused.h 的样例，记录人工判断依据及声明图、实际依赖图预期 | `e3/a-baselines/fixtures/md-rd-initial/`、`expected-graphs.json`、最终证据中的 `md-rd-oracle.json`；实现提交 `d78aa05` |
-| A组 | 增量检测历史基线：生成声明正确的C0、增加include但遗漏声明的C1、仅修改编译命令的C2，保存真实提交和离线历史 | `fixtures/C0/`、`fixtures/C1/`、`fixtures/C2/`；最终证据中的 `commits.json`、`history.bundle`、`history-oracle.json` |
-| A组 | 构建行为与Linux验证：核对编译器头文件依赖，复现MD、RD及命令变化的构建后果，保存Make声明数据库和文件、进程跟踪 | 最终证据中的 `commands.json`、`observations.json`、编号日志、`trace.log.*`、`trace-header-access.json`；18项断言通过 |
-| A组 | 复跑与交付整理：提供运行和跟踪准备入口、环境及哈希清单、课件对照、贡献和AI记录，核验契约与压缩包 | `run.py`、`prepare_trace.py`、`verify_manifest.py`、`contract-validation.txt`、`A_GROUP_E3_SUBMISSION.md`；证据路径规范化提交 `700b212`、README整理提交 `11bb5ce` |
+| 韩瑞 | 全量检测输入基线：准备 main.o 缺少 config.h、多声明 unused.h 的样例，记录人工判断依据及声明图、实际依赖图预期 | `e3/a-baselines/fixtures/md-rd-initial/`、`expected-graphs.json`、最终证据中的 `md-rd-oracle.json`；|
+| 付志伟 | 增量检测历史基线：生成声明正确的C0、增加include但遗漏声明的C1、仅修改编译命令的C2，保存真实提交和离线历史 | `fixtures/C0/`、`fixtures/C1/`、`fixtures/C2/`；最终证据中的 `commits.json`、`history.bundle`、`history-oracle.json` |
+| 徐鑫杰 | 构建行为与Linux验证：核对编译器头文件依赖，复现MD、RD及命令变化的构建后果，保存Make声明数据库和文件、进程跟踪 | 最终证据中的 `commands.json`、`observations.json`、编号日志、`trace.log.*`、`trace-header-access.json`；18项断言通过 |
+| 韩瑞 | 复跑与交付整理：提供运行和跟踪准备入口、环境及哈希清单、课件对照、贡献和AI记录，核验契约与压缩包 | `run.py`、`prepare_trace.py`、`verify_manifest.py`、`contract-validation.txt`、`A_GROUP_E3_SUBMISSION.md`；|
 
-本次工作按A组整体记录，个人贡献归属以Git作者及提交历史为依据。脚本、样例、文档编写与实验执行采用AI辅助，使用记录见 [AI_USAGE.md](AI_USAGE.md)。
+
 
 ### 固定历史版本
 
