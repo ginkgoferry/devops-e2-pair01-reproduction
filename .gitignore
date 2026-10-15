@@ -9,3 +9,12 @@ e3/verification/evidence/*/work/
 # 若手动在仓库内克隆上游调试，忽略该克隆：
 e3/repair/.clib-work/
 *.o
+
+# E4运行证据和密钥
+e4/**/work/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+server-access/
