@@ -12,7 +12,7 @@
 
 每人单独收到自己的服务器地址、私钥和登录指引。服务器账号有Docker权限，无额外sudo；Docker组仍具有近似root的控制能力，不清理他人资源。root密钥由组长保留。
 
-服务器仓库origin使用 `git@github.com:ginkgoferry/devops-e2-pair01-reproduction.git`，每个账号使用自己的只读部署密钥。它只能拉取，不能推送。个人分支、提交和PR在自己的电脑上通过本人GitHub账号完成；已参与E3的成员沿用已有仓库写权限。不要向服务器复制个人Token。
+服务器仓库origin使用 `git@github.com:ginkgoferry/devops-e2-pair01-reproduction.git`。组员沿用自己的GitHub仓库权限，不再配置仓库部署密钥。现有克隆保留；后续拉取或推送前，每人须在自己的服务器账号下配置本人GitHub SSH认证（将公钥加入自己的GitHub账号），也可在本人电脑完成开发及PR。服务器登录私钥与GitHub认证是不同用途，登录成功不代表GitHub已认证。不要使用组长的个人Token或共享GitHub私钥。
 
 ## 每人首次操作
 
