@@ -77,3 +77,7 @@ python3 e3/a-baselines/run.py
 ```
 
 人工预期图与实测记录分别保存，C0/C1/C2真实提交历史可通过Git bundle恢复。该小项目历史独立于上文clib上游历史；真实检测器与跨组联调按后续实验安排开展。
+
+## E4：B组可重复工程环境
+
+B组课程模板位于 `e4/B-draft/`；从仓库根目录执行 `cd e4/B-draft` 后按该目录README操作。分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md) 的E4章节，交接见 [e4/B-draft/HANDOFF.md](e4/B-draft/HANDOFF.md)。本次只建立共同起点，A/B的E2/E3成果保留，E4正式验收尚未完成。
