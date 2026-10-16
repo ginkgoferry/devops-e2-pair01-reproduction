@@ -41,18 +41,20 @@ def scan_text(text, where):
 
 
 def git(root, *args):
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=60)
 
 
-def files(root):
-    p = git(root, "ls-files")
-    if p.returncode == 0:
-        return [root / f for f in p.stdout.splitlines()], True
+def files(root, in_git):
+    if in_git:
+        p = git(root, "ls-files", "-z")
+        if p.returncode != 0:
+            raise RuntimeError("无法列出 Git 已跟踪文件")
+        return [root / f for f in p.stdout.split("\0") if f]
     out = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         out += [Path(dirpath) / f for f in filenames]
-    return out, False
+    return out
 
 
 def main():
@@ -62,10 +64,17 @@ def main():
     ap.add_argument("--env-file", help="运行时.env路径；模板位于仓库子目录时使用")
     ap.add_argument("--image")
     args = ap.parse_args()
-    root = Path(args.root).resolve()
+    requested_root = Path(args.root).resolve()
+    if not requested_root.is_dir():
+        raise RuntimeError("扫描目录不存在或不是目录")
+    location = git(requested_root, "rev-parse", "--show-toplevel")
+    in_git = location.returncode == 0
+    root = Path(location.stdout.strip()) if in_git else requested_root
+    if args.history and not in_git:
+        raise RuntimeError("要求扫描 Git 历史，但扫描目录不是 Git 工作区")
     hits = []
 
-    paths, in_git = files(root)
+    paths = files(root, in_git)
     for p in paths:
         rel = p.relative_to(root).as_posix()
         if p.name == ".env" or (p.name.startswith(".env.") and p.name != ".env.example"):
@@ -76,23 +85,26 @@ def main():
             if p.stat().st_size > 2_000_000:
                 continue
             hits += scan_text(p.read_text(encoding="utf-8", errors="ignore"), rel)
-        except OSError:
-            pass
+        except FileNotFoundError:
+            continue  # 已跟踪但在工作区删除的文件，其旧内容仍由历史扫描覆盖。
+        except OSError as e:
+            raise RuntimeError(f"无法读取已跟踪文件：{rel}") from e
 
-    env = Path(args.env_file).resolve() if args.env_file else root / ".env"
+    env = Path(args.env_file).resolve() if args.env_file else requested_root / ".env"
     if env.exists() and os.name == "posix" and env.stat().st_mode & 0o077:
         hits.append(".env 权限过宽：执行 chmod 600 .env")
 
     if args.history and in_git:
-        log = git(root, "log", "--all", "-p", "--no-color").stdout
-        hits += scan_text(log, "git-history")
+        history = git(root, "log", "--all", "-p", "--no-color")
+        if history.returncode != 0:
+            raise RuntimeError("无法读取 Git 历史，检查未完成")
+        hits += scan_text(history.stdout, "git-history")
     if args.image:
         for cmd, where in ((["docker", "history", "--no-trunc", "--format", "{{.CreatedBy}}", args.image], "image-history"),
                            (["docker", "image", "inspect", "--format", "{{range .Config.Env}}{{println .}}{{end}}", args.image], "image-env")):
-            p = subprocess.run(cmd, capture_output=True, text=True)
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
             if p.returncode != 0:
-                print(f"无法检查镜像 {args.image}：{p.stderr.strip()}", file=sys.stderr)
-                sys.exit(2)
+                raise RuntimeError(f"无法检查镜像 {args.image} 的 {where}，检查未完成")
             hits += scan_text(p.stdout, where)
 
     for h in hits:
@@ -103,4 +115,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+        # 不回显外部命令的 stdout/stderr，避免失败诊断意外输出密钥。
+        message = str(error) if isinstance(error, RuntimeError) else type(error).__name__
+        print(f"密钥检查未完成：{message}", file=sys.stderr)
+        sys.exit(2)

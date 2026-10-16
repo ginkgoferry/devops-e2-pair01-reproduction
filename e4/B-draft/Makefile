@@ -11,10 +11,12 @@
 # 镜像名带学号（取自本仓库的 git config user.name），同一台服务器上组员互不覆盖。
 
 SHELL      := /bin/bash
+.SHELLFLAGS := -eu -o pipefail -c
+.NOTPARALLEL:
 SERVICE    := draft
 STUDENT_ID := $(or $(shell git config user.name 2>/dev/null),local)
 IMAGE      := e4-$(SERVICE):$(STUDENT_ID)
-STAMP      := $(shell date +%Y%m%d-%H%M%S)
+STAMP      := $(shell date -u +%Y%m%dT%H%M%SZ)-$(shell python3 -c 'import uuid; print(uuid.uuid4().hex[:8])')
 RUN        := work/$(STAMP)
 TIMEOUT    := 600
 BASE_IMAGE := $(shell sed -n 's/^ARG BASE_IMAGE=//p' services/$(SERVICE)/Dockerfile)
@@ -30,28 +32,29 @@ all: doctor build test smoke scan
 	@echo "证据目录：$(RUN)"
 
 $(RUN):
-	@mkdir -p $(RUN)
+	@mkdir -p "$(RUN)"
+	python3 scripts/record_run.py --out "$(RUN)/source.json"
 
 .env:
-	cp .env.example .env && chmod 600 .env
+	umask 077; cp .env.example .env && chmod 600 .env
 	@echo "已从 .env.example 生成 .env（权限 600），需要时再填写。"
 
 doctor: | $(RUN)
 	python3 scripts/doctor.py --out $(RUN)/env.json
 
 build: .env | $(RUN)
-	$(COMPOSE) build --progress=plain 2>&1 | tee $(RUN)/build.log; test $${PIPESTATUS[0]} -eq 0
-	docker image inspect $(IMAGE) --format '{"image":"$(IMAGE)","id":"{{.Id}}","arch":"{{.Architecture}}","created":"{{.Created}}"}' | tee $(RUN)/image.json
-	$(COMPOSE) run --rm --no-deps $(SERVICE) cat /opt/toolchain.lock | tee $(RUN)/toolchain.lock
+	set -o pipefail; $(COMPOSE) --progress=plain build 2>&1 | tee "$(RUN)/build.log"
+	set -o pipefail; docker image inspect "$(IMAGE)" --format '{"image":"$(IMAGE)","id":"{{.Id}}","arch":"{{.Architecture}}","created":"{{.Created}}"}' | tee "$(RUN)/image.json"
+	set -o pipefail; $(COMPOSE) run --rm --no-deps -T --interactive=false $(SERVICE) cat /opt/toolchain.lock | tee "$(RUN)/toolchain.lock"
 
 test: .env | $(RUN)
-	timeout $(TIMEOUT) $(COMPOSE) run --rm -T --interactive=false $(SERVICE) pytest 2>&1 | tee $(RUN)/test.log; test $${PIPESTATUS[0]} -eq 0
+	set -o pipefail; timeout $(TIMEOUT) $(COMPOSE) run --rm -T --interactive=false $(SERVICE) pytest 2>&1 | tee "$(RUN)/test.log"
 
 smoke: .env | $(RUN)
-	timeout $(TIMEOUT) $(COMPOSE) run --rm -T --interactive=false $(SERVICE) python3 -m $(SERVICE) smoke | tee $(RUN)/smoke.json; test $${PIPESTATUS[0]} -eq 0
+	set -o pipefail; timeout $(TIMEOUT) $(COMPOSE) run --rm -T --interactive=false $(SERVICE) python3 -m $(SERVICE) smoke | tee "$(RUN)/smoke.json"
 
 scan: | $(RUN)
-	python3 scripts/secret_scan.py "$(shell git rev-parse --show-toplevel)" --env-file "$(CURDIR)/.env" --history --image $(IMAGE) | tee $(RUN)/secret-scan.txt; test $${PIPESTATUS[0]} -eq 0
+	set -o pipefail; python3 scripts/secret_scan.py "$(shell git rev-parse --show-toplevel)" --env-file "$(CURDIR)/.env" --history --image "$(IMAGE)" | tee "$(RUN)/secret-scan.txt"
 
 # 以本机账号身份进入容器，并把仓库的 work/ 挂到容器的 /app/work：
 # E5 在容器里做的跟踪、构建记录保存在 /app/work 下，退出容器后仍在 work/ 中
@@ -66,4 +69,4 @@ lock:
 	  /tmp/v/bin/uv pip compile requirements-dev.in --generate-hashes --python-version 3.13 --python-platform linux -o requirements-dev.lock'
 
 clean:
-	-docker image rm $(IMAGE) e4-smoke-broken:latest
+	-docker image rm "$(IMAGE)"
