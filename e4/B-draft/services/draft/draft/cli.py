@@ -12,6 +12,13 @@ from . import __version__
 from .smoke import run_smoke
 
 
+def positive_int(value):
+    parsed = int(value)
+    if parsed <= 0:
+        raise argparse.ArgumentTypeError("必须是正整数")
+    return parsed
+
+
 def build_parser():
     ap = argparse.ArgumentParser(prog="draft")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -19,6 +26,7 @@ def build_parser():
     sp = sub.add_parser("smoke", help="E4 冒烟测试：在容器里通过宿主机 Docker 构建 E3 的 Dockerfile.broken")
     sp.add_argument("--fixture", default="fixtures/draft")
     sp.add_argument("--tag", default="e4-smoke-broken:latest")
+    sp.add_argument("--timeout", type=positive_int, default=540, help="docker build 超时秒数（默认：540）")
     return ap
 
 
@@ -27,6 +35,6 @@ def main(argv=None):
     if args.cmd == "version":
         print(f"draft {__version__}")
         return 0
-    result = run_smoke(args.fixture, args.tag)
+    result = run_smoke(args.fixture, args.tag, timeout=args.timeout)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["passed"] else 1

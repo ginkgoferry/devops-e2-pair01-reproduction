@@ -78,3 +78,13 @@
 | C2 | `02e306fd8f60bc4bbf898fdf3551d697cedf4d38` | 仅增加编译选项 -DMODE=7；保留C1产物时增量12、完整重建19 |
 
 本次交付范围为测试基线、人工预期与实际构建观察。原始系统调用与人工图分别保存；真实BuildChecker/EChecker报告、检测结果一致性和性能比较按后续实验安排开展。提交入口见 [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)，运行说明见 [e3/a-baselines/README.md](e3/a-baselines/README.md)。
+
+## E4：B组成员2服务与测试（2026-10-16）
+
+- 身份：成员2，学号241250096；分支：`feature/e4-b-tests`。
+- B-06：核对并完善DRAFT服务CLI，增加可配置的构建超时；容器内单元测试为`11 passed`。
+- B-07：在服务器容器中使用`Dockerfile.broken`真实冒烟，记录Docker Server 29.1.3、构建退出码1、`/bin/sh: 1: make: not found`，结果`passed=true`。
+- B-08：区分Docker不可用、Docker版本查询超时、构建超时、构建意外成功和其他构建失败；单元测试覆盖上述边界。服务器上用不存在的fixture验证其他失败返回`unexpected_build_failure`且CLI退出码为1。
+- 个人B-10：扫描研究仓库已跟踪文件、Git历史和服务镜像，未发现密钥；放入假Key后扫描退出1，清理后复扫通过。
+- 验证边界：服务器约1.7 GiB内存不满足`make doctor`最低要求，未声称`make all`通过。额外镜像重建因Debian软件源下载过慢而中止；本次服务验证使用组长已构建的固定镜像并挂载当前服务代码。
+- 待整合后完成：B组工程PR全部合入并固定统一SHA后，按B-11要求重新克隆、运行完整流程并与另一名组员对照证据。
