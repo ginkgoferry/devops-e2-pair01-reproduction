@@ -190,6 +190,13 @@ raise SystemExit(9 if os.environ.get('FAIL_STAGE')==stage else 0)
         self.assertEqual(self.run_make("doctor").returncode, 0)
         self.assertEqual(len(list((self.root / "work").iterdir())), 2)
 
+    def test_precreated_run_directory_still_gets_source_record(self):
+        folder = self.root / "work/manual"
+        folder.mkdir(parents=True)
+        result = self.run_make("RUN=work/manual", "doctor")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((folder / "source.json").is_file())
+
     def test_dirty_source_has_commit_and_content_hash(self):
         path = self.root / ".env.example"
         path.write_text("\n".join(["LLM_API_KEY=", "LLM_MODEL=", ""]))

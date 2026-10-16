@@ -31,7 +31,7 @@ COMPOSE    := docker compose -p e4-$(SERVICE)-$(shell echo $(STUDENT_ID) | tr A-
 all: doctor build test smoke scan
 	@echo "证据目录：$(RUN)"
 
-$(RUN):
+$(RUN)/source.json:
 	@mkdir -p "$(RUN)"
 	python3 scripts/record_run.py --out "$(RUN)/source.json"
 
@@ -39,21 +39,21 @@ $(RUN):
 	umask 077; cp .env.example .env && chmod 600 .env
 	@echo "已从 .env.example 生成 .env（权限 600），需要时再填写。"
 
-doctor: | $(RUN)
+doctor: | $(RUN)/source.json
 	python3 scripts/doctor.py --out $(RUN)/env.json
 
-build: .env | $(RUN)
+build: .env | $(RUN)/source.json
 	set -o pipefail; $(COMPOSE) --progress=plain build 2>&1 | tee "$(RUN)/build.log"
 	set -o pipefail; docker image inspect "$(IMAGE)" --format '{"image":"$(IMAGE)","id":"{{.Id}}","arch":"{{.Architecture}}","created":"{{.Created}}"}' | tee "$(RUN)/image.json"
 	set -o pipefail; $(COMPOSE) run --rm --no-deps -T --interactive=false $(SERVICE) cat /opt/toolchain.lock | tee "$(RUN)/toolchain.lock"
 
-test: .env | $(RUN)
+test: .env | $(RUN)/source.json
 	set -o pipefail; timeout $(TIMEOUT) $(COMPOSE) run --rm -T --interactive=false $(SERVICE) pytest 2>&1 | tee "$(RUN)/test.log"
 
-smoke: .env | $(RUN)
+smoke: .env | $(RUN)/source.json
 	set -o pipefail; timeout $(TIMEOUT) $(COMPOSE) run --rm -T --interactive=false $(SERVICE) python3 -m $(SERVICE) smoke | tee "$(RUN)/smoke.json"
 
-scan: | $(RUN)
+scan: | $(RUN)/source.json
 	set -o pipefail; python3 scripts/secret_scan.py "$(shell git rev-parse --show-toplevel)" --env-file "$(CURDIR)/.env" --history --image "$(IMAGE)" | tee "$(RUN)/secret-scan.txt"
 
 # 以本机账号身份进入容器，并把仓库的 work/ 挂到容器的 /app/work：
