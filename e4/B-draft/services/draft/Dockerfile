@@ -10,6 +10,10 @@ ARG DOCKER_CLI_IMAGE=m.daocloud.io/docker.io/library/docker@sha256:9190b0613792e
 FROM ${DOCKER_CLI_IMAGE} AS docker-cli
 
 FROM ${BASE_IMAGE}
+ARG DEBIAN_MIRROR=repo.huaweicloud.com
+
+# 服务器位于中国大陆时使用可达的 Debian 镜像；构建时可显式传入其他镜像源。
+RUN sed -i "s|deb.debian.org|${DEBIAN_MIRROR}|g" /etc/apt/sources.list.d/debian.sources
 
 ENV LC_ALL=C.UTF-8 \
     TZ=UTC \
