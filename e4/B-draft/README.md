@@ -7,8 +7,8 @@
 ```sh
 mkdir -p ~/<学号> && cd ~/<学号>
 git clone <本组仓库地址> && cd <仓库>
-git config user.name  "<学号>"        # 统一用学号；服务器账号是共用的，不要加 --global
-git config user.email "<学号>@localhost"  # 服务器只读克隆，用于运行
+git config --local user.name "<学号>"  # 各用独立账号，在自己的克隆里设置学号
+git config --local user.email "<学号>@localhost"  # 运行克隆的本地身份；开发提交沿用本人GitHub邮箱
 cd e4/B-draft
 make all
 ```
@@ -40,7 +40,7 @@ make all
 
 ## 本组准备状态与分工
 
-本目录从课程B模板整合，作为三人共同起点；已有功能先核对和验证，发现问题再修改。分工及截止时间见仓库根目录 `B_GROUP_ASSIGNMENT.md` 的E4章节，操作交接见 `e4/B-draft/HANDOFF.md`。
+本目录从课程B模板整合，作为三人共同起点；已有功能先核对和验证，发现问题再修改。分工及截止时间见仓库根目录 [B_GROUP_ASSIGNMENT.md](../../B_GROUP_ASSIGNMENT.md) 的E4章节，操作交接见 [HANDOFF.md](HANDOFF.md)。
 
 服务器为华为云Ubuntu 22.04 x86_64，三人各用独立账号和学号目录。原有仓库部署密钥已按组长要求撤销。成员使用本人已有GitHub仓库权限；在服务器执行Git远程操作前，需在自己的服务器账号中完成本人GitHub SSH认证。现有克隆仍可用于本地检查，工程开发及PR也可在本人电脑进行。
 

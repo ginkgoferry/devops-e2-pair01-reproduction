@@ -80,4 +80,4 @@ python3 e3/a-baselines/run.py
 
 ## E4：B组可重复工程环境
 
-B组课程模板位于 `e4/B-draft/`；从仓库根目录执行 `cd e4/B-draft` 后按该目录README操作。分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md) 的E4章节，交接见 [e4/B-draft/HANDOFF.md](e4/B-draft/HANDOFF.md)。本次只建立共同起点，A/B的E2/E3成果保留，E4正式验收尚未完成。
+B组课程模板位于 `e4/B-draft/`；从仓库根目录执行 `cd e4/B-draft` 后按该目录README操作。分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md) 的E4章节，交接见 [e4/B-draft/HANDOFF.md](e4/B-draft/HANDOFF.md)。本分支已补齐组长执行链路、自检和扫描，并完成分项验证，记录见 [LEADER_RECORD.md](e4/B-draft/LEADER_RECORD.md)。A/B的E2/E3成果保留；成员成果整合及E4正式验收尚未完成。
