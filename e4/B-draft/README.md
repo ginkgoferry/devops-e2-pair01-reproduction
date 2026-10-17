@@ -28,7 +28,7 @@ make all
 | `make shell` | 进入服务容器；仓库的 `work/` 挂到容器的 `/app/work`，在那里保存的文件退出后仍保留 | — |
 | `make lock` | 修改 requirements-dev.in 后重新生成锁文件 | requirements-dev.lock |
 
-预期：`make test` 的 4 个测试全部通过；`make smoke` 输出 `"passed": true`，`Dockerfile.broken` 故意构建失败，`build_exit_code` 非零，`make_error_line` 保留含 `make: not found` 的关键行；`make scan` 显示"未发现问题"。`log_tail` 只保留末尾几行，不保证包含这条关键行。E5 仍须重新保存完整原始构建日志和退出码。
+预期：`make test` 的 15 个测试全部通过；`make smoke` 输出 `"passed": true`，`Dockerfile.broken` 故意构建失败，`build_exit_code` 非零，`make_error_line` 保留shell报告的`make: not found`关键行；仅打印同名字符串后主动失败不能通过。`make scan` 显示"未发现问题"。`log_tail` 只保留末尾几行，不保证包含这条关键行。E5 仍须重新保存完整原始构建日志和退出码。
 
 ## 约定
 
@@ -67,3 +67,7 @@ python3 -m unittest discover -s scripts/tests -v
 假Key验证按课程手册进行：只在自己的克隆中暂存假文件，扫描应返回失败；随后取消暂存并删除假文件，复扫应通过。不要提交假Key。测试用日志和完整运行证据分开保存。
 
 组长本轮的实测版本、结果、原始日志目录和AI使用记录见 [LEADER_RECORD.md](LEADER_RECORD.md)。目前可独立验证的B-09/B-10已完成，三人整合与完整验收仍待后续进行。
+
+成员2于2026年10月17日完成的单测、标准冒烟、误判回归、异常及超时、
+密钥扫描和假Key清理证据，见 [MEMBER2_VALIDATION.md](MEMBER2_VALIDATION.md)。该记录属于分项验证；
+最终B-11仍须在三人改动合入后的同一SHA上重新运行。
