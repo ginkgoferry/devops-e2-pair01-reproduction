@@ -51,7 +51,18 @@ work/member1-build-20261018/build.log
 work/member1-build-20261018-retry/build.log
 ```
 
-日志显示固定镜像解析成功，并在安装 `git` 时从 `deb.debian.org` 下载缓慢；本次没有生成新的成员 1 镜像，因此没有伪造镜像 ID。服务器上已有的旧镜像 `e4-draft:241051006` 的 ID 是 `sha256:661ffa7538a97cb96cc15186343c734ed2d51a792a621397816560aa91a289a7`，不作为本次构建结果。
+前两次日志显示固定镜像解析成功，但 `deb.debian.org` 下载缓慢。切换到本分支的 `repo.huaweicloud.com` 后，构建成功：
+
+```text
+源码快照提交：1438a5f2d55b7703410fa151c5a4cc3efcea1755
+证据目录：work/member1-build-20261017T171517Z/
+构建退出码：0
+镜像：e4-draft:241250099
+镜像 ID：sha256:c36ae05aa7d3ddf2c76efff3cf614570a1cbc2b18b180ef931ec367d004df311
+架构：amd64
+```
+
+该目录包含 `source.json`、`build.log`、`image.json` 和 `toolchain.lock`。服务器归档由本地提交 `d1e6125` 生成；因归档不含原仓库 `.git`，服务器在快照目录初始化了本地提交，不能将 `1438a5f2...` 当作远程仓库提交号。
 
 ## B-05 Docker socket 验证
 
@@ -64,6 +75,10 @@ docker run --rm --group-add 1000 \
 ```
 
 结果显示容器用户为 `uid=10001(app)`，附加组包含 `1000`，并成功读取 Docker Server 29.1.3。该结果验证了 Compose 中 `group_add: "${DOCKER_GID}"` 的运行方式。
+
+使用新构建镜像运行 `make test smoke` 的证据目录为 `work/member1-validation-20261017T171913Z/`：单元测试 `15 passed`，标准冒烟 `passed=true`，构建退出码为 1 且包含真实的 `make: not found`。
+
+同一快照运行 `python3 -m unittest discover -s scripts/tests -q`，结果为 13 项通过。密钥扫描覆盖研究仓库已跟踪文件、Git 历史和 `e4-draft:241250099`，结果为未发现问题，退出码 0。服务器的 `doctor` 仍报告 `mem_gib=1.7` 低于 3.5，不能作为完整 `make all` 通过记录。
 
 ## Windows 登录与复跑
 
