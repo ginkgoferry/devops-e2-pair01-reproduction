@@ -7,8 +7,8 @@
 ```sh
 mkdir -p ~/<学号> && cd ~/<学号>
 git clone <本组仓库地址> && cd <仓库>
-git config user.name  "<学号>"        # 统一用学号；服务器账号是共用的，不要加 --global
-git config user.email "<学号>@localhost"  # 服务器只读克隆，用于运行
+git config --local user.name "<学号>"  # 各用独立账号，在自己的克隆里设置学号
+git config --local user.email "<学号>@localhost"  # 运行克隆的本地身份；开发提交沿用本人GitHub邮箱
 cd e4/B-draft
 make all
 ```
@@ -40,10 +40,30 @@ make all
 
 ## 本组准备状态与分工
 
-本目录从课程B模板整合，作为三人共同起点；已有功能先核对和验证，发现问题再修改。分工及截止时间见仓库根目录 `B_GROUP_ASSIGNMENT.md` 的E4章节，操作交接见 `e4/B-draft/HANDOFF.md`。
+本目录从课程B模板整合，作为三人共同起点；已有功能先核对和验证，发现问题再修改。分工及截止时间见仓库根目录 [B_GROUP_ASSIGNMENT.md](../../B_GROUP_ASSIGNMENT.md) 的E4章节，操作交接见 [HANDOFF.md](HANDOFF.md)。
 
 服务器为华为云Ubuntu 22.04 x86_64，三人各用独立账号和学号目录。原有仓库部署密钥已按组长要求撤销。成员使用本人已有GitHub仓库权限；在服务器执行Git远程操作前，需在自己的服务器账号中完成本人GitHub SSH认证。现有克隆仍可用于本地检查，工程开发及PR也可在本人电脑进行。
 
 当前实际可见内存约1.7 GiB，低于课程doctor的3.5 GiB最低值，`make doctor`会失败，`make all`会在此停止。暂不调整实例规格，也不修改阈值。开发阶段可单独执行 `make build`、`make test`、`make smoke`、`make scan` 做各项验证，这些结果不能记作完整E4验收通过。
 
 密钥扫描从整个研究仓库根目录扫描已跟踪文件及Git历史，并检查本目录.env权限和服务镜像；不要把服务器私钥或真实.env放入Git。
+
+## 组长执行链路与证据
+
+- `make all` 固定按 doctor → build → test → smoke → scan 执行，即使误加 `-j` 也不并行。命令、镜像信息导出或日志写入失败都会停止；doctor的资源阈值保持课程原值。
+- 每次默认创建带UTC时间与随机后缀的新 `work/` 目录。除课程要求的七份文件外，`source.json` 保存完整源码SHA、工作区状态和未提交输入的摘要；有改动时不能只凭HEAD SHA声称输入相同。
+- 默认一次调用使用同一目录；分项开发可以显式指定 `RUN=work/<自定义目录>`，只在同一输入版本下复用。分项结果不能替代完整 `make all`。
+- 进入交互容器使用 `make shell`，在 `/app/work` 写出的文件保留到宿主机 `work/`。`make clean`只删除本人学号的服务镜像，不删除共享样例镜像或他人缓存。
+- `.env`首次生成权限为600；已有文件权限过宽时扫描应失败。不要在Dockerfile中写入Key；运行时由Compose注入。扫描发现问题退出1，Git或镜像无法读取、检查超时等未完成情况退出2，两者都不能算扫描通过。
+
+执行组长脚本回归（不需要Docker或网络）：
+
+```sh
+python3 -m unittest discover -s scripts/tests -v
+```
+
+回归涵盖并行参数下的顺序、各阶段失败停止、日志管道失败、证据目录不覆盖、源码摘要、跨目录及历史密钥检出、检查失败不误报通过和课程内存阈值。它不替代真实服务器与容器验证。
+
+假Key验证按课程手册进行：只在自己的克隆中暂存假文件，扫描应返回失败；随后取消暂存并删除假文件，复扫应通过。不要提交假Key。测试用日志和完整运行证据分开保存。
+
+组长本轮的实测版本、结果、原始日志目录和AI使用记录见 [LEADER_RECORD.md](LEADER_RECORD.md)。目前可独立验证的B-09/B-10已完成，三人整合与完整验收仍待后续进行。

@@ -22,7 +22,7 @@ REC = {"cpus": 4, "mem_gib": 8, "disk_gib": 100}       # 建议（DRAFT 后续�
 TOOLS = [  # (名称, 版本命令, 是否必需)
     ("docker", ["docker", "version", "--format", "{{.Server.Version}}"], True),
     ("compose", ["docker", "compose", "version", "--short"], True),
-    ("buildx", ["docker", "buildx", "version"], False),
+    ("buildx", ["docker", "buildx", "version"], True),
     ("git", ["git", "--version"], True),
     ("make", ["make", "--version"], True),
     ("python3", ["python3", "--version"], True),
@@ -63,7 +63,7 @@ def git_identity(env):
     if not name or not email:
         env["problems"].append("本仓库未设置提交身份：git config user.name <学号>；git config user.email <邮箱>（不要加 --global）")
     elif not re.fullmatch(r"[A-Za-z]{0,3}\d{6,12}", name):
-        env["warnings"].append(f"user.name={name} 看起来不是学号，课程要求统一使用学号")
+        env["problems"].append("本仓库 user.name 不符合学号格式，镜像及项目名需要使用学号")
     if global_name:
         env["warnings"].append(f"服务器上设置了全局身份 user.name={global_name}；组员共用一个登录账号，建议删除：git config --global --unset user.name")
 
@@ -82,7 +82,9 @@ def main():
     if platform.system() != "Linux":
         env["problems"].append("不是 Linux：课程命令需要在分配的 Linux 服务器上执行")
     for key, low in MIN.items():
-        if spec[key] is not None and spec[key] < low:
+        if spec[key] is None:
+            env["problems"].append(f"无法读取 {key}，不能确认最低资源要求")
+        elif spec[key] < low:
             env["problems"].append(f"{key}={spec[key]} 低于最低要求 {low}")
         elif spec[key] is not None and spec[key] < REC[key]:
             env["warnings"].append(f"{key}={spec[key]} 低于建议值 {REC[key]}")
@@ -97,6 +99,8 @@ def main():
             (env["problems"] if required else env["warnings"]).append(msg)
 
     env["docker_sock_gid"] = os.stat(SOCK).st_gid if os.path.exists(SOCK) else None
+    if env["docker_sock_gid"] is None:
+        env["problems"].append("/var/run/docker.sock 不存在，B组容器无法挂载宿主机Docker")
     code, info = sh(["docker", "info", "--format", "{{json .RegistryConfig.Mirrors}}"])
     env["registry_mirrors"] = json.loads(info) if code == 0 and info.startswith("[") else None
     if code == 0 and not env["registry_mirrors"]:
