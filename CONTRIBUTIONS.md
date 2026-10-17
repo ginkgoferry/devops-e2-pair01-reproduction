@@ -79,12 +79,13 @@
 
 本次交付范围为测试基线、人工预期与实际构建观察。原始系统调用与人工图分别保存；真实BuildChecker/EChecker报告、检测结果一致性和性能比较按后续实验安排开展。提交入口见 [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)，运行说明见 [e3/a-baselines/README.md](e3/a-baselines/README.md)。
 
-## E4：B组成员2服务与测试（2026-10-16）
+## E4：B组成员2服务与测试（2026-10-16至17日）
 
 - 身份：成员2，学号241250096；分支：`feature/e4-b-tests`。
-- B-06：核对并完善DRAFT服务CLI，增加可配置的构建超时；容器内单元测试为`11 passed`。
+- B-06：核对并完善DRAFT服务CLI，增加可配置的构建超时；2026年10月17日容器内完整单元测试为`15 passed`，日志见`/home/s241250096/241250096/e4-member2-validation-20261017/evidence/test.log`。
 - B-07：在服务器容器中使用`Dockerfile.broken`真实冒烟，记录Docker Server 29.1.3、构建退出码1、`/bin/sh: 1: make: not found`，结果`passed=true`。
-- B-08：区分Docker不可用、Docker版本查询超时、构建超时、构建意外成功和其他构建失败；单元测试覆盖上述边界。服务器上用不存在的fixture验证其他失败返回`unexpected_build_failure`且CLI退出码为1。
-- 个人B-10：扫描研究仓库已跟踪文件、Git历史和服务镜像，未发现密钥；放入假Key后扫描退出1，清理后复扫通过。
+- B-08：将判据收紧为shell真实命令不存在错误，`RUN echo "make: not found" && exit 42`不再误判；标准样例仍通过。异常样例和1秒真实超时分别见`smoke-echo-regression.log`及`smoke-timeout.log`，均由CLI返回1；缺少Docker等单测见`unit-abnormal-timeout.log`。
+- 个人B-10：扫描研究仓库1143个已跟踪文件、Git历史和服务镜像，未发现密钥，见`secret-scan.txt`；假Key检查退出1，随后从索引和文件系统清理，复扫退出0且临时仓库状态为空，见`fake-key-detected.log`及`fake-key-cleanup-rescan.log`。
+- 验证版本与运行方式：完整基线SHA为`bbcd55bd05cc2fa7ad612feb484d5122401a65f9`，服务镜像为`e4-draft:241051006`，镜像ID为`sha256:8ee4b235824b8633bf90b4a07bbc6395dd7155947fc6036914f6fc4dac615082`；当前代码从服务器目录`/home/s241250096/241250096/e4-member2-validation-20261017`挂载到容器`/workspace`。完整命令、修订文件哈希和全部日志索引见`e4/B-draft/MEMBER2_VALIDATION.md`。
 - 验证边界：服务器约1.7 GiB内存不满足`make doctor`最低要求，未声称`make all`通过。额外镜像重建因Debian软件源下载过慢而中止；本次服务验证使用组长已构建的固定镜像并挂载当前服务代码。
 - 待整合后完成：B组工程PR全部合入并固定统一SHA后，按B-11要求重新克隆、运行完整流程并与另一名组员对照证据。

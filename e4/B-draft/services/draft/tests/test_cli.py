@@ -64,6 +64,45 @@ def test_smoke_accepts_only_expected_build_failure(monkeypatch):
     assert all("make: not found" not in line for line in result["log_tail"])
 
 
+def test_smoke_rejects_echoed_make_error(monkeypatch):
+    from draft import smoke
+
+    def fake_run(cmd, timeout=600):
+        if cmd[:2] == ["docker", "version"]:
+            return CommandResult(0, "29.1.3")
+        return CommandResult(
+            1,
+            '#6 [3/3] RUN echo "make: not found" && exit 42\n'
+            "#6 0.100 make: not found\n"
+            "ERROR: process did not complete successfully: exit code: 42",
+        )
+
+    monkeypatch.setattr(smoke, "run", fake_run)
+    result = smoke.run_smoke("fixtures/draft", "e4-smoke-broken:test")
+    assert result["passed"] is False
+    assert result["failure_reason"] == "unexpected_build_failure"
+    assert result["make_error_line"] is None
+    assert result["make_not_found"] is False
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "#7 0.267 /bin/sh: 1: make: not found",
+        "/bin/sh: make: not found",
+        "/usr/bin/bash: line 1: make: command not found",
+    ],
+)
+def test_smoke_accepts_shell_make_not_found_variants(monkeypatch, line):
+    from draft import smoke
+
+    results = iter([CommandResult(0, "29.1.3"), CommandResult(1, line)])
+    monkeypatch.setattr(smoke, "run", lambda cmd, timeout=600: next(results))
+    result = smoke.run_smoke("fixtures/draft", "t")
+    assert result["passed"] is True
+    assert result["make_error_line"] == line
+
+
 @pytest.mark.parametrize(
     ("build", "reason"),
     [

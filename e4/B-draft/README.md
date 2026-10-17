@@ -28,7 +28,7 @@ make all
 | `make shell` | 进入服务容器；仓库的 `work/` 挂到容器的 `/app/work`，在那里保存的文件退出后仍保留 | — |
 | `make lock` | 修改 requirements-dev.in 后重新生成锁文件 | requirements-dev.lock |
 
-预期：`make test` 的 4 个测试全部通过；`make smoke` 输出 `"passed": true`，`Dockerfile.broken` 故意构建失败，`build_exit_code` 非零，`make_error_line` 保留含 `make: not found` 的关键行；`make scan` 显示"未发现问题"。`log_tail` 只保留末尾几行，不保证包含这条关键行。E5 仍须重新保存完整原始构建日志和退出码。
+预期：`make test` 的 15 个测试全部通过；`make smoke` 输出 `"passed": true`，`Dockerfile.broken` 故意构建失败，`build_exit_code` 非零，`make_error_line` 保留shell报告的`make: not found`关键行；仅打印同名字符串后主动失败不能通过。`make scan` 显示"未发现问题"。`log_tail` 只保留末尾几行，不保证包含这条关键行。E5 仍须重新保存完整原始构建日志和退出码。
 
 ## 约定
 
@@ -47,3 +47,7 @@ make all
 当前实际可见内存约1.7 GiB，低于课程doctor的3.5 GiB最低值，`make doctor`会失败，`make all`会在此停止。暂不调整实例规格，也不修改阈值。开发阶段可单独执行 `make build`、`make test`、`make smoke`、`make scan` 做各项验证，这些结果不能记作完整E4验收通过。
 
 密钥扫描从整个研究仓库根目录扫描已跟踪文件及Git历史，并检查本目录.env权限和服务镜像；不要把服务器私钥或真实.env放入Git。
+
+成员2于2026年10月17日完成的单测、标准冒烟、误判回归、异常及超时、
+密钥扫描和假Key清理证据，见`MEMBER2_VALIDATION.md`。该记录属于分项验证；
+最终B-11仍须在三人改动合入后的同一SHA上重新运行。

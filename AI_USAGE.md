@@ -154,15 +154,16 @@
 
 - 后续按组长要求撤销三把E4只读部署密钥，并清理服务器专用私钥配置；三人改用各自GitHub身份，服务器登录密钥保持不变。
 
-## E4：B组成员2服务与测试（2026-10-16）
+## E4：B组成员2服务与测试（2026-10-16至17日）
 
 | 项目 | 记录 |
 |---|---|
 | 使用角色／工具 | B组成员2；OpenAI Codex coding agent |
 | 任务 | 完成E4 B-06～B-08，核对服务CLI、单元测试、真实冒烟、超时和退出码判据 |
 | AI辅助内容 | 阅读课件与分工材料；检查共同起点代码；实现结构化命令结果和超时处理；增加CLI超时参数；编写预期失败、意外成功、无关失败、Docker不可用和超时测试；执行本地与服务器验证 |
-| 关键判断 | 冒烟通过必须同时满足Docker Server可用、构建非零退出、未超时且日志含`make: not found`；仅有非零退出码不足以证明重现了指定失败 |
-| 实际验证 | 本地及服务器容器内均为`11 passed`；服务器真实冒烟返回Docker Server 29.1.3、构建退出码1、关键错误行和`passed=true`；不存在的fixture返回`unexpected_build_failure`并退出1 |
-| 密钥检查 | 仓库文件、Git历史和镜像扫描通过；假Key测试被检出并返回退出1，清理后复扫通过 |
+| 关键判断 | 原判据接受任意包含`make: not found`的输出，导致`RUN echo "make: not found" && exit 42`误判。AI将匹配收紧为`/bin/sh`或`/usr/bin/bash`等shell真实“命令不存在”诊断，同时保留非零退出、未超时和Docker Server可用条件 |
+| 实际验证 | 本地及服务器容器内均为`15 passed`；标准样例返回Docker Server 29.1.3、构建退出码1、真实关键错误行和`passed=true`；echo伪造样例返回`unexpected_build_failure`，1秒超时样例返回`build_timeout`，两者CLI均退出1 |
+| 证据与复跑 | 完整基线SHA`bbcd55bd05cc2fa7ad612feb484d5122401a65f9`；镜像`e4-draft:241051006`，ID `sha256:8ee4b235824b8633bf90b4a07bbc6395dd7155947fc6036914f6fc4dac615082`；源码目录挂载到`/workspace`。单测、标准冒烟、异常、超时和元数据日志统一位于`/home/s241250096/241250096/e4-member2-validation-20261017/evidence/`，命令索引见`e4/B-draft/MEMBER2_VALIDATION.md` |
+| 密钥检查 | `secret-scan.txt`记录研究仓库1143个已跟踪文件、Git历史和镜像扫描通过；`fake-key-detected.log`记录假Key被检出并返回1；假文件已从索引和文件系统删除，`fake-key-cleanup-rescan.log`记录复扫返回0且状态为空 |
 | 限制与失败记录 | 服务器内存低于课程阈值，不宣称`make all`通过；额外镜像构建在Debian软件源下载阶段耗时过长后主动中止，服务验证复用已构建镜像并挂载当前代码 |
-| 人工复核入口 | 代码、测试和Git差异可在`feature/e4-b-tests`复核；正式B-11统一SHA重跑须等待三人PR整合 |
+| 人工复核入口 | 代码、测试和Git差异可在`feature/e4-b-tests`复核；当前服务器证据为完整基线提交加本次修订文件的快照，文件SHA-256记录于验证索引。正式B-11统一SHA重跑须等待三人PR整合 |

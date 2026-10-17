@@ -5,8 +5,16 @@
 这不是 DRAFT 的修复循环；错误定位、提示与候选选择是 E5/E6 的内容。
 """
 from dataclasses import dataclass
+import re
 import subprocess
 import time
+
+
+MAKE_NOT_FOUND_RE = re.compile(
+    r"(?:^|\s)/(?:usr/)?bin/(?:ba)?sh:"
+    r"(?:\s+(?:line\s+)?\d+:)?\s+make:\s+(?:command\s+)?not found\s*$",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -36,6 +44,10 @@ def run(cmd, timeout=600):
         return CommandResult(124, output.strip(), timed_out=True)
 
 
+def _find_make_not_found(lines):
+    return next((line.strip() for line in lines if MAKE_NOT_FOUND_RE.search(line)), None)
+
+
 def run_smoke(fixture, tag, timeout=540):
     version = run(["docker", "version", "--format", "{{.Server.Version}}"], timeout=30)
     if version.exit_code != 0:
@@ -61,7 +73,7 @@ def run_smoke(fixture, tag, timeout=540):
         timeout=timeout,
     )
     lines = build.output.strip().splitlines()
-    make_error_line = next((line.strip() for line in lines if "make: not found" in line.lower()), None)
+    make_error_line = _find_make_not_found(lines)
     if build.timed_out:
         failure_reason = "build_timeout"
     elif build.exit_code == 0:
