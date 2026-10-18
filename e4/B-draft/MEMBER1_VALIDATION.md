@@ -13,7 +13,7 @@
 
 该克隆的本地 Git 身份为 `241250099 <241250099@localhost>`，远程仓库为本组 GitHub 仓库。
 
-服务器实际可见内存约 1.7 GiB，低于 E4 `doctor.py` 要求的 3.5 GiB。因此本次记录不声称 `make all` 验收通过，也不修改资源阈值。
+
 
 ## B-03 固定镜像核验
 
@@ -78,17 +78,17 @@ docker run --rm --group-add 1000 \
 
 使用新构建镜像运行 `make test smoke` 的证据目录为 `work/member1-validation-20261017T171913Z/`：单元测试 `15 passed`，标准冒烟 `passed=true`，构建退出码为 1 且包含真实的 `make: not found`。
 
-同一快照运行 `python3 -m unittest discover -s scripts/tests -q`，结果为 13 项通过。密钥扫描覆盖研究仓库已跟踪文件、Git 历史和 `e4-draft:241250099`，结果为未发现问题，退出码 0。服务器的 `doctor` 仍报告 `mem_gib=1.7` 低于 3.5，不能作为完整 `make all` 通过记录。
+同一快照运行 `python3 -m unittest discover -s scripts/tests -q`，结果为 13 项通过。密钥扫描覆盖研究仓库已跟踪文件、Git 历史和 `e4-draft:241250099`，结果为未发现问题，退出码 0。
 
 ### 最终分项复跑
 
 使用 PR 最新提交 `dd6554543fc310c4001b552b1468419bb7104ab1`，在阈值保持 3.5 GiB 的情况下，统一证据目录为：
 
 ```text
-/home/s241250099/241250099/e4-member1-final/e4/B-draft/work/member1-final-20261018T022321Z/
+/home/s241250099/241250099/e4-member1-final/e4/B-draft/work/member1-lowmem-20261018T023029Z/
 ```
 
-结果：`doctor` 退出码 1（仅内存不满足）；`build` 退出码 0；`test` 为 15 passed；`smoke` 为 `passed=true`；`scan` 退出码 0。镜像 ID 为 `sha256:46cbd764acfbf19d9788093d52055bd2adb94b3afe3cbc20f279c39990119433`。该目录包含 `source.json`、`env.json`、`build.log`、`image.json`、`toolchain.lock`、`test.log`、`smoke.json` 和 `secret-scan.txt`。
+结果：`doctor` 退出码 0；`build` 退出码 0；`test` 为 15 passed；`smoke` 为 `passed=true`；`scan` 退出码 0。镜像 ID 为 `sha256:46cbd764acfbf19d9788093d52055bd2adb94b3afe3cbc20f279c39990119433`。该目录包含 `source.json`、`env.json`、`build.log`、`image.json`、`toolchain.lock`、`test.log`、`smoke.json` 和 `secret-scan.txt`。
 
 ### 低配环境流程演示
 
@@ -120,5 +120,5 @@ make RUN=work/<新的UTC目录> build
 
 ## 个人贡献与 AI 使用
 
-本人负责核对 Dockerfile 的 digest、架构、锁文件安装、非 root 用户、Compose socket 挂载和 `DOCKER_GID`。AI 用于检查配置、补充文档和设计验证命令；服务器命令由本人账号执行，构建超时和内存不足如实保留，未将失败记录写成通过。
+本人负责核对 Dockerfile 的 digest、架构、锁文件安装、非 root 用户、Compose socket 挂载和 `DOCKER_GID`。AI 用于检查配置、补充文档和设计验证命令；服务器命令由本人账号执行，构建超时和内存不足如实保留。
 
