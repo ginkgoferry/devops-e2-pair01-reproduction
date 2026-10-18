@@ -197,6 +197,14 @@ raise SystemExit(9 if os.environ.get('FAIL_STAGE')==stage else 0)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((folder / "source.json").is_file())
 
+    def test_memory_override_is_explicit_and_default_stays_unchanged(self):
+        result = self.run_make("MIN_MEM_GIB=1.5", "doctor")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn('--min-mem-gib "1.5"', result.stdout)
+        default = self.run_make("doctor")
+        self.assertEqual(default.returncode, 0)
+        self.assertIn('--min-mem-gib "3.5"', default.stdout)
+
     def test_dirty_source_has_commit_and_content_hash(self):
         path = self.root / ".env.example"
         path.write_text("\n".join(["LLM_API_KEY=", "LLM_MODEL=", ""]))
@@ -208,7 +216,7 @@ raise SystemExit(9 if os.environ.get('FAIL_STAGE')==stage else 0)
 
 
 class DoctorTests(unittest.TestCase):
-    def test_real_memory_threshold_remains_a_failure(self):
+    def check_memory(self, extra_args, expected_code):
         spec = importlib.util.spec_from_file_location("e4_doctor", BASE / "scripts/doctor.py")
         doctor = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(doctor)
@@ -226,7 +234,7 @@ class DoctorTests(unittest.TestCase):
             out = Path(directory) / "env.json"
             sock = Path(directory) / "sock"
             sock.touch()
-            with patch.object(sys, "argv", ["doctor.py", "--out", str(out)]), \
+            with patch.object(sys, "argv", ["doctor.py", "--out", str(out), *extra_args]), \
                  patch.object(doctor, "sh", fake_sh), patch.object(doctor, "SOCK", str(sock)), \
                  patch.object(doctor, "mem_gib", return_value=1.7), \
                  patch.object(doctor.platform, "system", return_value="Linux"), \
@@ -234,9 +242,31 @@ class DoctorTests(unittest.TestCase):
                  patch.object(doctor.shutil, "disk_usage", return_value=SimpleNamespace(free=80 * 2**30)):
                 with self.assertRaises(SystemExit) as raised:
                     doctor.main()
-            self.assertEqual(raised.exception.code, 1)
+            self.assertEqual(raised.exception.code, expected_code)
             record = json.loads(out.read_text())
-            self.assertEqual(record["problems"], ["mem_gib=1.7 低于最低要求 3.5"])
+            return record
+
+    def test_real_memory_threshold_remains_a_failure(self):
+        record = self.check_memory([], 1)
+        self.assertEqual(record["problems"], ["mem_gib=1.7 低于最低要求 3.5"])
+        self.assertFalse(record["resource_policy"]["adapted"])
+
+    def test_explicit_low_memory_policy_is_recorded(self):
+        record = self.check_memory(["--min-mem-gib", "1.5"], 0)
+        self.assertEqual(record["problems"], [])
+        self.assertEqual(record["resource_policy"], {
+            "default_min_mem_gib": 3.5, "effective_min_mem_gib": 1.5, "adapted": True})
+        self.assertTrue(any("资源适配配置" in warning for warning in record["warnings"]))
+
+    def test_invalid_memory_policy_is_rejected(self):
+        spec = importlib.util.spec_from_file_location("e4_doctor_invalid", BASE / "scripts/doctor.py")
+        doctor = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(doctor)
+        for value in ["0", "-1", "nan", "inf", "wrong"]:
+            with self.subTest(value=value), patch.object(sys, "argv", ["doctor.py", "--min-mem-gib", value]):
+                with self.assertRaises(SystemExit) as raised:
+                    doctor.main()
+                self.assertEqual(raised.exception.code, 2)
 
 
 if __name__ == "__main__":

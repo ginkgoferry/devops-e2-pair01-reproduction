@@ -7,6 +7,7 @@
 """
 import argparse
 import json
+import math
 import os
 import platform
 import re
@@ -71,17 +72,27 @@ def git_identity(env):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", help="env.json 输出路径")
+    ap.add_argument("--min-mem-gib", type=float, default=MIN["mem_gib"],
+                    help="最低可见内存 GiB，默认 3.5；低配适配须显式指定并记录差异")
     args = ap.parse_args()
+    if not math.isfinite(args.min_mem_gib) or args.min_mem_gib <= 0:
+        ap.error("--min-mem-gib 必须是有限正数")
+    minimum = dict(MIN, mem_gib=args.min_mem_gib)
 
     disk = shutil.disk_usage("/var/lib/docker" if os.path.isdir("/var/lib/docker") else "/")
     spec = {"cpus": os.cpu_count(), "mem_gib": mem_gib(), "disk_gib": round(disk.free / 2**30, 1)}
     env = {"time": datetime.now(timezone.utc).isoformat(), "hostname": platform.node(),
            "os": os_release(), "kernel": platform.release(), "arch": platform.machine(),
            "spec": spec, "tools": {}, "problems": [], "warnings": []}
+    env["resource_policy"] = {"default_min_mem_gib": MIN["mem_gib"],
+                              "effective_min_mem_gib": args.min_mem_gib,
+                              "adapted": args.min_mem_gib != MIN["mem_gib"]}
+    if env["resource_policy"]["adapted"]:
+        env["warnings"].append(f"使用资源适配配置：最低内存 {args.min_mem_gib} GiB，课程默认 {MIN['mem_gib']} GiB；不等同于原资源配置验收")
 
     if platform.system() != "Linux":
         env["problems"].append("不是 Linux：课程命令需要在分配的 Linux 服务器上执行")
-    for key, low in MIN.items():
+    for key, low in minimum.items():
         if spec[key] is None:
             env["problems"].append(f"无法读取 {key}，不能确认最低资源要求")
         elif spec[key] < low:

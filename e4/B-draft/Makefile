@@ -19,6 +19,7 @@ IMAGE      := e4-$(SERVICE):$(STUDENT_ID)
 STAMP      := $(shell date -u +%Y%m%dT%H%M%SZ)-$(shell python3 -c 'import uuid; print(uuid.uuid4().hex[:8])')
 RUN        := work/$(STAMP)
 TIMEOUT    := 600
+MIN_MEM_GIB ?= 3.5
 BASE_IMAGE := $(shell sed -n 's/^ARG BASE_IMAGE=//p' services/$(SERVICE)/Dockerfile)
 # docker.sock 所属的用户组号；容器内的 app 用户需要加入这个组才能使用宿主机 Docker
 DOCKER_GID := $(shell stat -c %g /var/run/docker.sock 2>/dev/null)
@@ -40,7 +41,7 @@ $(RUN)/source.json:
 	@echo "已从 .env.example 生成 .env（权限 600），需要时再填写。"
 
 doctor: | $(RUN)/source.json
-	python3 scripts/doctor.py --out $(RUN)/env.json
+	python3 scripts/doctor.py --min-mem-gib "$(MIN_MEM_GIB)" --out $(RUN)/env.json
 
 build: .env | $(RUN)/source.json
 	set -o pipefail; $(COMPOSE) --progress=plain build 2>&1 | tee "$(RUN)/build.log"

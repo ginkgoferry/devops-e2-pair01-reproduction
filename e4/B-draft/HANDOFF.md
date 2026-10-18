@@ -29,7 +29,7 @@ cd e4/B-draft
 make doctor
 ```
 
-该服务器实际可见内存约1.7 GiB，低于doctor最低3.5 GiB；当前doctor应报告内存不满足，不能视为通过。按组长安排先保持实例现状，不降低课程阈值。准备阶段可分别执行build、test、smoke、scan；这些独立检查不是一次完整make all。最终验收仍需资源满足后，三人从同一SHA重新运行。
+该服务器受教师经费配置限制，标称2 GB、实际可见约1.7 GiB。默认doctor最低3.5 GiB保持不变；2026年10月18日起允许显式执行 `make MIN_MEM_GIB=1.5 all` 做本组低配适配验证，env.json保留默认与有效门槛。适配结果不等同于原资源配置通过，课程验收是否接受仍待教师或助教确认。组员对照需使用相同源码及相同参数。
 
 ## 成员1：构建与运行环境
 
@@ -41,7 +41,7 @@ make doctor
 
 ## 组长接续与正式验收
 
-组长负责Makefile、自检和密钥扫描脚本、.env.example、.gitignore、README整合，10月19日完成整合验证。三人独立工程PR合入main后，记录统一SHA，10月20日各自重跑并做假Key检查，再与另一人对照。若内存仍不足，保留实际失败记录并标明待验收，不声称全流程通过。
+组长负责Makefile、自检和密钥扫描脚本、.env.example、.gitignore、README整合，10月19日完成整合验证。三人独立工程PR合入main后，记录统一SHA和低配参数，10月20日按分工完成重跑、假Key检查及组员对照。默认配置内存不足的历史失败继续保留；低配成功只记作适配配置下全流程通过。
 
 .env权限600，E4骨架不需要真实LLM Key；work/不提交。每次完整运行应包含env.json、build.log、image.json、toolchain.lock、test.log、smoke.json、secret-scan.txt。假Key检查目录与完整运行目录分开，测试后删除并取消暂存假文件。
 
