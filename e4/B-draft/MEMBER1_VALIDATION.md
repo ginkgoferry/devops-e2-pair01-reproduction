@@ -5,13 +5,13 @@
 
 ## 服务器与输入版本
 
-服务器为 Ubuntu 22.04、x86_64，Docker Server 为 29.1.3。成员 1 服务器克隆当前记录的源码 SHA 为：
+服务器为 Ubuntu 22.04、x86_64，Docker Server 为 29.1.3。服务器最初克隆的 `main` SHA 为：
 
 ```text
 5c981363a9f23a62afc49a121d5bd56090b1c3e4
 ```
 
-该克隆的本地 Git 身份为 `241250099 <241250099@localhost>`，远程仓库为本组 GitHub 仓库。
+该 SHA 仅用于标记初始克隆，不是最终实测版本。成员 1 PR 的最终实测源码 SHA 为 `dd6554543fc310c4001b552b1468419bb7104ab1`；服务器快照目录中由该提交导出的本地快照提交为 `1438a5f2d55b7703410fa151c5a4cc3efcea1755`。本地 Git 身份为 `241250099 <241250099@localhost>`。
 
 
 
@@ -54,7 +54,7 @@ work/member1-build-20261018-retry/build.log
 前两次日志显示固定镜像解析成功，但 `deb.debian.org` 下载缓慢。切换到本分支的 `repo.huaweicloud.com` 后，构建成功：
 
 ```text
-源码快照提交：1438a5f2d55b7703410fa151c5a4cc3efcea1755
+源码快照提交：1438a5f2d55b7703410fa151c5a4cc3efcea1755（由 PR SHA 导出的服务器本地快照）
 证据目录：work/member1-build-20261017T171517Z/
 构建退出码：0
 镜像：e4-draft:241250099
@@ -82,23 +82,23 @@ docker run --rm --group-add 1000 \
 
 ### 最终分项复跑
 
-使用 PR 最新提交 `dd6554543fc310c4001b552b1468419bb7104ab1`，在阈值保持 3.5 GiB 的情况下，统一证据目录为：
+使用 PR 最终实测提交 `dd6554543fc310c4001b552b1468419bb7104ab1`，保持 `doctor.py` 的正式阈值 3.5 GiB，统一证据目录为：
 
 ```text
-/home/s241250099/241250099/e4-member1-final/e4/B-draft/work/member1-lowmem-20261018T023029Z/
+/home/s241250099/241250099/e4-member1-final/e4/B-draft/work/member1-final-20261018T022321Z/
 ```
 
-结果：`doctor` 退出码 0；`build` 退出码 0；`test` 为 15 passed；`smoke` 为 `passed=true`；`scan` 退出码 0。镜像 ID 为 `sha256:46cbd764acfbf19d9788093d52055bd2adb94b3afe3cbc20f279c39990119433`。该目录包含 `source.json`、`env.json`、`build.log`、`image.json`、`toolchain.lock`、`test.log`、`smoke.json` 和 `secret-scan.txt`。
+结果：`doctor` 退出码 1，原因是实际内存 1.7 GiB 低于 3.5 GiB；`build` 退出码 0；`test` 为 15 passed；`smoke` 为 `passed=true`；`scan` 退出码 0。镜像 ID 为 `sha256:46cbd764acfbf19d9788093d52055bd2adb94b3afe3cbc20f279c39990119433`。该目录包含 `source.json`、`env.json`、`build.log`、`image.json`、`toolchain.lock`、`test.log`、`smoke.json` 和 `secret-scan.txt`。
 
 ### 低配环境流程演示
 
-在独立快照中临时将 `doctor.py` 的最低内存阈值设为 1.5 GiB，运行完成后已恢复为 3.5 GiB。证据目录为：
+在独立快照中临时将 `doctor.py` 的最低内存阈值设为 1.5 GiB，运行完成后已恢复为 3.5 GiB。该次运行不是正式资源验收，证据目录为：
 
 ```text
 /home/s241250099/241250099/e4-member1-final/e4/B-draft/work/member1-lowmem-20261018T023029Z/
 ```
 
-该次 `make all` 退出码为 0，包含构建、15 项单测、标准冒烟和密钥扫描结果。`source.json` 保留了临时修改记录；该结果只用于低配环境流程演示，不代表服务器满足 3.5 GiB 资源要求。
+该次 `make all` 退出码为 0，包含构建、15 项单测、标准冒烟和密钥扫描结果；镜像 ID 为 `sha256:ac97c6528f2f75bea1b7ceb5511252b81c15b342a611b566e85a145b7744be9c`。`source.json` 保留了临时修改记录；该结果只用于低配环境流程演示，不代表服务器满足 3.5 GiB 资源要求。
 
 ## Windows 登录与复跑
 
