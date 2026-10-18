@@ -90,6 +90,16 @@ docker run --rm --group-add 1000 \
 
 结果：`doctor` 退出码 1（仅内存不满足）；`build` 退出码 0；`test` 为 15 passed；`smoke` 为 `passed=true`；`scan` 退出码 0。镜像 ID 为 `sha256:46cbd764acfbf19d9788093d52055bd2adb94b3afe3cbc20f279c39990119433`。该目录包含 `source.json`、`env.json`、`build.log`、`image.json`、`toolchain.lock`、`test.log`、`smoke.json` 和 `secret-scan.txt`。
 
+### 低配环境流程演示
+
+在独立快照中临时将 `doctor.py` 的最低内存阈值设为 1.5 GiB，运行完成后已恢复为 3.5 GiB。证据目录为：
+
+```text
+/home/s241250099/241250099/e4-member1-final/e4/B-draft/work/member1-lowmem-20261018T023029Z/
+```
+
+该次 `make all` 退出码为 0，包含构建、15 项单测、标准冒烟和密钥扫描结果。`source.json` 保留了临时修改记录；该结果只用于低配环境流程演示，不代表服务器满足 3.5 GiB 资源要求。
+
 ## Windows 登录与复跑
 
 Windows PowerShell 只负责 SSH 登录，构建命令仍在远端 Ubuntu shell 执行：
