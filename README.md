@@ -1,6 +1,18 @@
-# A01 / B01 E2契约与E3测试基线
+# A01 / B01：E2契约、E3测试基线与E4工程环境
 
-本仓库保存E2接口设计及A、B两组的E3测试基线。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义任务模型、接口、样例和设计记录，不要求部署API，也不把样例当作真实工具结果。
+本仓库保存E2接口设计、A/B两组E3测试基线及B组E4工程环境。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义契约，E3提供参考测试基线，E4建立可重复运行的服务骨架；这些成果不等于已实现完整自动工具。
+
+## 从哪里开始
+
+| 目的 | 入口 |
+|---|---|
+| 运行或检查B组E4环境 | [e4/B-draft/README.md](e4/B-draft/README.md) |
+| 查看E4三人结果、版本、证据和重跑对照 | [e4/B-draft/LEADER_RECORD.md](e4/B-draft/LEADER_RECORD.md) |
+| 查看分工、个人贡献及AI记录 | [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)、[CONTRIBUTIONS.md](CONTRIBUTIONS.md)、[AI_USAGE.md](AI_USAGE.md) |
+| 查看E3 A/B交付 | [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)、[E3_SUBMISSION.md](E3_SUBMISSION.md) |
+| 查看E2接口约定 | [INTERFACE.md](INTERFACE.md) |
+
+截至2026年10月20日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。相邻组README重跑和教师/助教对低配适配的验收反馈仍待确认；未代填A组E4进度。
 
 ## 研究对象
 
@@ -32,7 +44,7 @@ A/B双方选定以下项目和提交用于E2契约及E3复现。三个commit已�
 | `validate.py` | PPT要求的有效/无效样例检查 |
 | `requirements.txt` | 校验依赖 |
 
-## 验证
+## E2契约验证
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -41,7 +53,7 @@ python3 validate.py
 
 预期结果：四类请求和响应通过；未知任务类型、缺少baseline、REPAIR输入RD均被拒绝；检测到MD仍是`SUCCEEDED`；BuildChecker的图、报告与证据Artifact可读取且跨文件一致。
 
-## 当前状态
+## E2 / E3完成情况
 
 - B组已提交E2契约初稿，A组已通过PR #1完成检测侧契约复核。
 - FULL_CHECK输入输出已连接到可读取的实际图、声明图、MD/RD报告和证据样例；INCREMENTAL_CHECK及REPAIR边界已有可校验样例。
@@ -80,4 +92,14 @@ python3 e3/a-baselines/run.py
 
 ## E4：B组可重复工程环境
 
-B组环境位于 `e4/B-draft/`；进入该目录后按README操作。三人成果已整合，成员1、成员2在完整SHA `69adec66d8697adeb66686c8e7229bb4936a4ce6` 上分别执行 `make MIN_MEM_GIB=1.5 all`，构建、15项单测、冒烟及扫描通过，工具版本和结果对照一致；三人假Key检查完成。默认资源门槛仍为3.5 GiB，仅显式适配教师分配的标称2 GB服务器，实际可见1.7 GiB。B组内部收尾完成，外组README重跑和低配验收确认仍待反馈；不宣称原资源配置验收通过。分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)，复跑说明见 [e4/B-draft/README.md](e4/B-draft/README.md)，三人贡献及证据索引见 [LEADER_RECORD.md](e4/B-draft/LEADER_RECORD.md)。A/B既有E2/E3成果保留，未代填A组E4状态。
+在Linux服务器上的个人克隆中，先设置本仓库的学号身份，再从仓库根目录执行：
+
+```sh
+cd e4/B-draft
+make MIN_MEM_GIB=1.5 all
+```
+
+- 本组服务器标称2核、2 GB，实际可见约1.7 GiB。上述参数显式使用1.5 GiB最低可见内存；不传参数仍按课程默认3.5 GiB检查。
+- 成员1和成员2的共同实测版本为 `69adec66d8697adeb66686c8e7229bb4936a4ce6`，两人工作区干净、完整流程退出0，均15项单测通过，冒烟和扫描通过，工具清单一致。
+- 组长实测输入为上述提交前的同运行代码补丁，已记录摘要及版本差异，未写成三人完全同SHA。后续收尾提交仅修改文档，不需要因提交号变化重复实验。
+- 三人假Key检出、清理复扫及个人贡献均有索引；个人 `work/`、`.env`、密钥和镜像层不提交Git。运行条件、证据读取和外组检查方法见 [B组E4 README](e4/B-draft/README.md)。

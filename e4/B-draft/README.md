@@ -1,86 +1,108 @@
-# DRAFT 服务（E4 骨架）
+# B组E4：DRAFT可重复工程环境
 
-本仓库在 E4 中建立可重复环境，E5 起在 `services/draft/` 中实现论文方法。
+本目录是E4服务骨架，包含CLI、容器、单元测试、冒烟、自检和密钥扫描。E5起才在 `services/draft/` 实现论文方法；本次不宣称完整自动DRAFT或MDFixer已经实现。
 
-## 第一次使用
+## 当前结论
+
+截至2026年10月20日，B组三人工程改动已整合，内部验证与记录汇总完成：
+
+- 成员1、成员2以完整SHA `69adec66d8697adeb66686c8e7229bb4936a4ce6` 独立运行，工作区干净，完整命令退出0。
+- 容器单测均为15 passed，冒烟及正常密钥扫描通过；工具清单逐字节一致。
+- 三人均完成假Key检出、清理和复扫，原始证据及个人贡献已汇总。
+- 结论限于**低配适配配置下全流程通过**。相邻组仅按README重跑的反馈、教师或助教对低配适配的验收确认仍待取得。
+
+三人源码版本、证据目录和对照结论以 [LEADER_RECORD.md](LEADER_RECORD.md) 为准。组长使用提交前的同运行代码补丁输入，已保留摘要，不冒充三人完全同SHA。后续文档收尾不改变实测代码。
+
+## 运行前准备
+
+在Linux服务器上使用本人的账号与学号目录。宿主机需有Docker Engine、Compose、buildx、Git、Make、Python3，账号需可访问 `/var/run/docker.sock`。构建阶段需要访问固定digest镜像站、Debian源和Python包源；不需要真实LLM Key。
+
+服务器SSH登录与GitHub仓库认证是两回事。访问私有仓库使用本人GitHub权限，不共享个人Token、GitHub私钥或仓库部署密钥。首次SSH连接按组长提供的指纹核对，登录凭据单独交付，不在本仓库提供。
+
+首次克隆示例（把 `<学号>` 替换为本人学号；已有目录不要覆盖）：
 
 ```sh
-mkdir -p ~/<学号> && cd ~/<学号>
-git clone <本组仓库地址> && cd <仓库>
-git config --local user.name "<学号>"  # 各用独立账号，在自己的克隆里设置学号
-git config --local user.email "<学号>@localhost"  # 运行克隆的本地身份；开发提交沿用本人GitHub邮箱
-cd e4/B-draft
-make all
+mkdir -p ~/<学号>
+cd ~/<学号>
+git clone git@github.com:ginkgoferry/devops-e2-pair01-reproduction.git research-repo-e4
+cd research-repo-e4
+git config --local user.name '<学号>'
+git config --local user.email '<学号>@localhost'
+git remote -v
+git rev-parse HEAD
+git status --short
 ```
 
-本组服务器受经费限制为标称 2 核、2 GB 内存，实际可见约 1.7 GiB。默认 `make all` 仍要求最低 3.5 GiB；在本组低配实例显式运行：
+以上身份仅用于本运行克隆，不使用 `--global`。开发提交沿用本人GitHub身份。若服务器未配置GitHub认证，可先在本人已认证的电脑取得指定版本，通过Git bundle导入本人独立目录，保留完整SHA及历史、设置origin为本组仓库并记录导入方式；不能把自行初始化的快照提交号冒充原提交号。
+
+## 本组2 GB服务器如何运行
+
+教师经费配置为标称2核、2 GB，实际可见约1.7 GiB。默认内存自检门槛仍为3.5 GiB，本组使用显式低配参数：
 
 ```sh
+cd e4/B-draft
 make MIN_MEM_GIB=1.5 all
 ```
 
-这只调整宿主机内存自检门槛，不改变 Compose 限制、构建、测试、冒烟或扫描判据。`env.json` 的 `resource_policy` 记录默认值、实际门槛及适配标记。结论必须写为“低配适配配置下全流程通过”，不代表原课程资源配置通过；该适配能否作为课程验收结果仍待教师或助教确认。不要把参数放进 `.env`，它是宿主机 Make 参数。
+`all`依次执行doctor、build、test、smoke、scan，失败时停止。每次调用自动建立新的 `work/<UTC时间>-<随机后缀>/`，成功后打印证据目录。首次构建错开，不并行争抢服务器资源。
 
-`git remote -v` 应指向真正的本组远程仓库。课堂试跑所用的 `/root/E4实验包/B-draft` 只是本地模板；从它克隆不会自动同步到课程平台。共享服务器上的学号目录与 Git 身份只隔离个人工作和标记未来的提交，运行 `make all` 本身不会产生 Git 提交。
+`MIN_MEM_GIB`是宿主机Make参数，不放进 `.env`。它只改变宿主机最低可见内存检查，不改变CPU、磁盘、Compose限制或构建、测试、冒烟和扫描判据。`env.json` 的 `resource_policy` 保存默认3.5、有效1.5 GiB以及 `adapted=true`，并保留适配警告。配置满足课程原资源门槛时可直接运行 `make all`；本组低配实例若省略参数，预期在doctor因内存不足停止。
 
-## 命令
-
-| 命令 | 作用 | 证据（work/<时间>/） |
-| --- | --- | --- |
-| `make doctor` | 服务器与 Git 身份自检 | env.json |
-| `make build` | 构建服务镜像 | build.log、image.json、toolchain.lock |
-| `make test` | 容器内运行单元测试 | test.log |
-| `make smoke` | 用 E3 样例做冒烟测试 | smoke.json |
-| `make scan` | 密钥检查（工作区、Git 历史、镜像） | secret-scan.txt |
-| `make all` | 以上五步 | 同一个证据目录 |
-| `make shell` | 进入服务容器；仓库的 `work/` 挂到容器的 `/app/work`，在那里保存的文件退出后仍保留 | — |
-| `make lock` | 修改 requirements-dev.in 后重新生成锁文件 | requirements-dev.lock |
-
-预期：`make test` 的 15 个测试全部通过；`make smoke` 输出 `"passed": true`，`Dockerfile.broken` 故意构建失败，`build_exit_code` 非零，`make_error_line` 保留shell报告的`make: not found`关键行；仅打印同名字符串后主动失败不能通过。`make scan` 显示"未发现问题"。`log_tail` 只保留末尾几行，不保证包含这条关键行。E5 仍须重新保存完整原始构建日志和退出码。
-
-## 约定
-
-- Python 基础镜像、Docker 客户端镜像和冒烟样例均通过镜像站按 digest 固定；更换时须核验 digest 与架构，并在提交说明中写明来源。服务镜像从 `docker:cli` 复制客户端，不在容器里另装 Docker 引擎；`docker_server` 记录的是宿主机引擎版本。
-- 新增 Python 依赖：写进 `requirements-dev.in`，执行 `make lock`，两个文件一起提交。
-- 密钥只放在 `.env`（权限 600），不提交、不进镜像、不打印到日志。
-- E4 每名组员各自在学号目录运行一次 `make all`，记录成功的 `work/<时间>/` 和所测源码 SHA，再与另一名组员对照。`work/` 默认不提交；E4 不要求个人创建分支、提交或合并。后续课程若要求提交原始证据，另按当时要求处理。
-- 服务容器通过挂载的 `/var/run/docker.sock` 使用宿主机 Docker。这等同于宿主机 root 权限；容器的资源限制管不到它发起的构建。只构建课程指定的项目。
-
-## 本组准备状态与分工
-
-本目录从课程B模板整合，作为三人共同起点；已有功能先核对和验证，发现问题再修改。分工及截止时间见仓库根目录 [B_GROUP_ASSIGNMENT.md](../../B_GROUP_ASSIGNMENT.md) 的E4章节，操作交接见 [HANDOFF.md](HANDOFF.md)。
-
-成员 1 的构建、镜像核验、Docker socket 权限和服务器复跑记录见 [MEMBER1_VALIDATION.md](MEMBER1_VALIDATION.md)。
-
-服务器为华为云Ubuntu 22.04 x86_64，三人各用独立账号和学号目录。原有仓库部署密钥已按组长要求撤销。成员使用本人已有GitHub仓库权限；在服务器执行Git远程操作前，需在自己的服务器账号中完成本人GitHub SSH认证。现有克隆仍可用于本地检查，工程开发及PR也可在本人电脑进行。
-
-此前默认配置分项复跑中，`doctor` 因内存不足退出1，其余四项通过。现增加显式低配配置，运行记录见下方组长记录；历史分项记录不改写为全流程通过。
-
-
-密钥扫描从整个研究仓库根目录扫描已跟踪文件及Git历史，并检查本目录.env权限和服务镜像；不要把服务器私钥或真实.env放入Git。
-
-## 组长执行链路与证据
-
-- `make all` 固定按 doctor → build → test → smoke → scan 执行，即使误加 `-j` 也不并行。命令、镜像信息导出或日志写入失败都会停止；doctor默认内存阈值保持3.5 GiB，低配运行必须显式传入 `MIN_MEM_GIB=1.5`。
-- 每次默认创建带UTC时间与随机后缀的新 `work/` 目录。除课程要求的七份文件外，`source.json` 保存完整源码SHA、工作区状态和未提交输入的摘要；有改动时不能只凭HEAD SHA声称输入相同。
-- 默认一次调用使用同一目录；分项开发可以显式指定 `RUN=work/<自定义目录>`，只在同一输入版本下复用。分项结果不能替代完整 `make all`。
-- 进入交互容器使用 `make shell`，在 `/app/work` 写出的文件保留到宿主机 `work/`。`make clean`只删除本人学号的服务镜像，不删除共享样例镜像或他人缓存。
-- `.env`首次生成权限为600；已有文件权限过宽时扫描应失败。不要在Dockerfile中写入Key；运行时由Compose注入。扫描发现问题退出1，Git或镜像无法读取、检查超时等未完成情况退出2，两者都不能算扫描通过。
-
-执行组长脚本回归（不需要Docker或网络）：
+如需精确重放已核验版本，可在个人干净克隆中、进入 `e4/B-draft` 前执行：
 
 ```sh
-python3 -m unittest discover -s scripts/tests -v
+git fetch origin
+git switch --detach 69adec66d8697adeb66686c8e7229bb4936a4ce6
 ```
 
-回归涵盖并行参数下的顺序、各阶段失败停止、日志管道失败、证据目录不覆盖、源码摘要、跨目录及历史密钥检出、检查失败不误报通过和课程内存阈值。它不替代真实服务器与容器验证。
+这用于固定历史实验输入，不用于继续开发；需要开发时再回到个人分支。完整运行时记录实际SHA，不把之后的文档提交号填成旧实验实测版本。
 
-假Key验证按课程手册进行：只在自己的克隆中暂存假文件，扫描应返回失败；随后取消暂存并删除假文件，复扫应通过。不要提交假Key。测试用日志和完整运行证据分开保存。
+## 如何判断成功、读取证据
 
-组长实测版本、结果、原始日志目录和AI使用记录见 [LEADER_RECORD.md](LEADER_RECORD.md)。成员工程改动已整合；低配复跑、组员对照及外组检查分别记录，不将组长单次运行当作全组验收完成。
+| 文件或检查 | 应看到的结果 |
+|---|---|
+| 命令返回值 | `make MIN_MEM_GIB=1.5 all`退出0 |
+| source.json | 完整SHA、工作区状态和变更输入摘要；未提交改动不能仅凭HEAD判断输入相同 |
+| env.json | `problems=[]`，身份为本人学号，低配策略已记录；warnings不等于必需项失败 |
+| build.log、image.json | 服务镜像构建成功，镜像名带本人学号，记录镜像ID和架构 |
+| toolchain.lock | 系统工具、Docker CLI、Python及包版本清单 |
+| test.log | 15 passed |
+| smoke.json | Docker Server版本非空、构建退出非0且未超时、真实`make: not found`、`passed=true` |
+| secret-scan.txt | 仓库、Git历史及本人服务镜像检查通过 |
 
-两位成员的复跑结果及组长统一对照已汇总在上述记录的“组员复跑与最终收尾”，无需新增文档；统一实测提交为 `69adec66d8697adeb66686c8e7229bb4936a4ce6`。截至10月20日，两人同版本、同参数全流程通过，三人假Key检查完成；工具版本相同、单测及冒烟结论一致。B组内部收尾完成；外组README检查及低配验收确认仍待反馈，不混同为工程失败或课程已批准。
+`Dockerfile.broken`故意缺少make，冒烟中的构建退出1与 `passed=true` 可以同时出现。只打印 `make: not found` 后主动失败不能算通过。`log_tail`不一定包含关键错误，查看 `make_error_line`。
 
-成员2于2026年10月17日完成的单测、标准冒烟、误判回归、异常及超时、
-密钥扫描和假Key清理证据，见 [MEMBER2_VALIDATION.md](MEMBER2_VALIDATION.md)。该记录属于分项验证；
-最终B-11仍须在三人改动合入后的同一SHA上重新运行。
+个人原始日志保存在服务器 `work/`，组长另有本地备份；E4不要求将它们提交Git。需要发回结果时提供学号、完整SHA、克隆绝对路径、完整证据目录、命令退出码及异常说明。不要只发截图。旧失败日志保留，不用新结果覆盖。
+
+## 假Key检查与结果对照
+
+在本人克隆临时创建假Key文件并暂存，运行扫描应检出并返回非0；随后取消暂存、删除假文件，再扫描应返回0。禁止提交假Key，不使用真实凭据做测试。检测和清理日志单独命名、记录退出码，优先使用不同于完整运行的新目录，不能覆盖原 `secret-scan.txt`。清理后核对 `git status --short`，不得留下测试文件或额外暂存改动。具体已完成记录见组长索引，不需要成员再重复当前实验。
+
+由组长统一比较两位成员同SHA、同参数下的 `toolchain.lock`、单测与冒烟结论。镜像ID、时间和耗时可以不同，不要求镜像字节完全相同；当前记录来自同一服务器共享Docker缓存，不作为跨机器或无缓存复现证明。
+
+## 常用命令与安全边界
+
+所有下列命令均在 `e4/B-draft/` 执行：
+
+| 命令 | 用途 |
+|---|---|
+| `make MIN_MEM_GIB=1.5 doctor` | 本组低配自检 |
+| `make build` / `make test` / `make smoke` / `make scan` | 单独排查某阶段，不替代完整all |
+| `make shell` | 进入容器，宿主机work挂到 `/app/work`，用于E5留日志 |
+| `make lock` | 修改requirements-dev.in后重新生成带哈希锁文件，两者一起提交 |
+| `make clean` | 只删除本人学号服务镜像，不删除他人镜像或共享缓存 |
+| `python3 -m unittest discover -s scripts/tests -v` | 16项执行链路及自检/扫描回归，不替代真实容器验证 |
+
+分项排查可显式指定 `RUN=work/<自定义新目录>`，仅在同一输入版本下复用同一轮目录；新一轮使用新目录。Makefile即使收到 `-j` 也会按阶段顺序运行，命令或日志写入失败不会被tee掩盖。
+
+基础镜像和Docker CLI按digest固定，Python依赖按锁文件哈希安装；默认Debian镜像源为华为云，来源或依赖升级须记录修改并重新验证。默认以app用户运行，通过socket所属组访问宿主机Docker。
+
+`.env`由首次构建生成，权限600，仅由Compose运行时注入；不进Git、镜像或日志。扫描覆盖整个研究仓库及历史，不只扫本子目录；扫描检出退出1，检查无法完成退出2，均不能算通过。容器可访问docker.sock相当于控制宿主机Docker，只构建课程指定项目，不开放Docker TCP API，不清理他人资源。
+
+## 文档入口与后续事项
+
+- [LEADER_RECORD.md](LEADER_RECORD.md)：三人最终结果、证据绝对路径、版本差异和统一对照，当前完成状态以末尾收尾汇总为准。
+- [MEMBER1_VALIDATION.md](MEMBER1_VALIDATION.md)、[MEMBER2_VALIDATION.md](MEMBER2_VALIDATION.md)：成员早期工程交付和分项验证历史；后续同SHA完整复跑已经完成，最终结果见组长记录，不再视为待复跑。
+- [HANDOFF.md](HANDOFF.md)、[分工](../../B_GROUP_ASSIGNMENT.md)：账号/目录规则和原分工计划；[贡献](../../CONTRIBUTIONS.md)、[AI使用](../../AI_USAGE.md)、[Backlog](../../BACKLOG.md)：个人工作和完成范围。
+
+剩余外部事项为相邻组只按本README尝试重跑并反馈，以及低配适配验收确认。取得反馈后补充记录，不预先标记通过。E5应在该服务环境重新采集完整原始构建日志和退出码，E4的smoke摘要不能替代E5证据。
