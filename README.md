@@ -80,4 +80,4 @@ python3 e3/a-baselines/run.py
 
 ## E4：B组可重复工程环境
 
-B组课程模板位于 `e4/B-draft/`；从仓库根目录执行 `cd e4/B-draft` 后按该目录README操作。分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md) 的E4章节，交接见 [e4/B-draft/HANDOFF.md](e4/B-draft/HANDOFF.md)。本分支已补齐组长执行链路、自检和扫描，并完成分项验证，记录见 [LEADER_RECORD.md](e4/B-draft/LEADER_RECORD.md)。A/B的E2/E3成果保留；成员成果整合及E4正式验收尚未完成。
+B组环境位于 `e4/B-draft/`；进入该目录后按README操作。三人成果已整合，成员1、成员2在完整SHA `69adec66d8697adeb66686c8e7229bb4936a4ce6` 上分别执行 `make MIN_MEM_GIB=1.5 all`，构建、15项单测、冒烟及扫描通过，工具版本和结果对照一致；三人假Key检查完成。默认资源门槛仍为3.5 GiB，仅显式适配教师分配的标称2 GB服务器，实际可见1.7 GiB。B组内部收尾完成，外组README重跑和低配验收确认仍待反馈；不宣称原资源配置验收通过。分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)，复跑说明见 [e4/B-draft/README.md](e4/B-draft/README.md)，三人贡献及证据索引见 [LEADER_RECORD.md](e4/B-draft/LEADER_RECORD.md)。A/B既有E2/E3成果保留，未代填A组E4状态。
