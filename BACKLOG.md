@@ -46,3 +46,14 @@ E3-A01/A02原行描述真实检测器输出，属于后续工具阶段，继续�
 | E4-B05 | 贡献、AI使用、证据索引与提交整理 | 见LEADER_RECORD.md、CONTRIBUTIONS.md、AI_USAGE.md；原始work不提交Git | DONE |
 | E4-EXT01 | 相邻组仅按README重跑 | 未收到外组实测反馈 | TODO |
 | E4-EXT02 | 低配适配验收确认 | 待教师/助教反馈，不默认视为批准 | TODO |
+
+## E4 A组 BuildChecker（2026-10-20）
+
+| ID | 工作 | 结果 | 状态 |
+|---|---|---|---|
+| E4-A01 | BuildChecker镜像、Compose、锁文件与非root环境 | 工程文件已实现，待Linux Docker构建证据 | IN REVIEW |
+| E4-A02 | CLI、单元测试与MD/RD固定样例 | 本地pytest 13项服务测试、6项脚本测试通过；容器测试待服务器复跑 | IN REVIEW |
+| E4-A03 | strace冒烟、工具版本和一键证据链 | 代码与判据已实现，正式`make all`证据待生成 | IN REVIEW |
+| E4-A04 | 密钥检查及另一名成员独立复跑对照 | 扫描脚本和模板已提供，真人复跑未完成 | TODO |
+| E4-A05 | README、交接与提交索引 | 已完成，不代填运行结论 | DONE |
+| E4-A06 | B组按A组README交叉检查 | 命令、预期结果、故障排查及CROSS_CHECK.md已备齐；B组组长表示后续运行，结果待回填 | TODO |

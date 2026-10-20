@@ -1,18 +1,20 @@
 # A01 / B01：E2契约、E3测试基线与E4工程环境
 
-本仓库保存E2接口设计、A/B两组E3测试基线及B组E4工程环境。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义契约，E3提供参考测试基线，E4建立可重复运行的服务骨架；这些成果不等于已实现完整自动工具。
+本仓库保存E2接口设计、A/B两组E3测试基线及双方E4工程环境。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义契约，E3提供参考测试基线，E4建立可重复运行的服务骨架；这些成果不等于已实现完整自动工具。
 
 ## 从哪里开始
 
 | 目的 | 入口 |
 |---|---|
+| 运行或检查A组E4环境 | [e4/A-buildchecker/README.md](e4/A-buildchecker/README.md) |
+| 查看A组E4交付范围 | [A_GROUP_E4_SUBMISSION.md](A_GROUP_E4_SUBMISSION.md) |
 | 运行或检查B组E4环境 | [e4/B-draft/README.md](e4/B-draft/README.md) |
 | 查看E4三人结果、版本、证据和重跑对照 | [e4/B-draft/LEADER_RECORD.md](e4/B-draft/LEADER_RECORD.md) |
 | 查看分工、个人贡献及AI记录 | [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)、[CONTRIBUTIONS.md](CONTRIBUTIONS.md)、[AI_USAGE.md](AI_USAGE.md) |
 | 查看E3 A/B交付 | [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)、[E3_SUBMISSION.md](E3_SUBMISSION.md) |
 | 查看E2接口约定 | [INTERFACE.md](INTERFACE.md) |
 
-截至2026年10月20日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。相邻组README重跑和教师/助教对低配适配的验收反馈仍待确认；未代填A组E4进度。
+截至2026年10月20日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。A组BuildChecker环境骨架已补齐，正式Linux Docker证据和另一位成员独立复跑待完成；不提前写成通过。
 
 ## 研究对象
 
