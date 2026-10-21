@@ -105,3 +105,7 @@ make MIN_MEM_GIB=1.5 all
 - 成员1和成员2的共同实测版本为 `69adec66d8697adeb66686c8e7229bb4936a4ce6`，两人工作区干净、完整流程退出0，均15项单测通过，冒烟和扫描通过，工具清单一致。
 - 组长实测输入为上述提交前的同运行代码补丁，已记录摘要及版本差异，未写成三人完全同SHA。后续收尾提交仅修改文档，不需要因提交号变化重复实验。
 - 三人假Key检出、清理复扫及个人贡献均有索引；个人 `work/`、`.env`、密钥和镜像层不提交Git。运行条件、证据读取和外组检查方法见 [B组E4 README](e4/B-draft/README.md)。
+
+## E4：A组容器验证补强（2026-10-21）
+
+A组工程入口为 [e4/A-buildchecker/README.md](e4/A-buildchecker/README.md)，作业材料索引见 [A_GROUP_E4_SUBMISSION.md](A_GROUP_E4_SUBMISSION.md)。新增实际运行约束核验、暂存区与日志扫描、证据汇总及比较工具。本机Docker验证和课程服务器/成员独立复跑分别记录，最新进展见A组验证记录。

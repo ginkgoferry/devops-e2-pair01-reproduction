@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--history", action="store_true")
     ap.add_argument("--env-file", help="运行时.env路径；模板位于仓库子目录时使用")
     ap.add_argument("--image")
+    ap.add_argument("--evidence", help="scan this run directory, including ignored build/test logs")
     args = ap.parse_args()
     requested_root = Path(args.root).resolve()
     if not requested_root.is_dir():
@@ -90,6 +91,19 @@ def main():
             continue  # 已跟踪但在工作区删除的文件，其旧内容仍由历史扫描覆盖。
         except OSError as e:
             raise RuntimeError(f"无法读取已跟踪文件：{rel}") from e
+
+    if args.evidence:
+        evidence = Path(args.evidence).resolve()
+        if not evidence.is_dir():
+            raise RuntimeError("证据目录不存在，检查未完成")
+        for path in evidence.rglob("*"):
+            if path.is_file() and not path.is_symlink() and path.stat().st_size <= 2_000_000:
+                hits += scan_text(path.read_text(encoding="utf-8", errors="ignore"), "evidence/" + path.relative_to(evidence).as_posix())
+    if in_git:
+        staged = git(root, "diff", "--cached", "-p", "--no-color")
+        if staged.returncode != 0:
+            raise RuntimeError("无法读取暂存区，检查未完成")
+        hits += scan_text(staged.stdout, "git-index")
 
     env = Path(args.env_file).resolve() if args.env_file else requested_root / ".env"
     if env.exists() and os.name == "posix" and env.stat().st_mode & 0o077:

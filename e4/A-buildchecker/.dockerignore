@@ -1,8 +1,8 @@
-.env
-.env.*
-.git
-work
-*.pem
-*.key
-__pycache__
-.pytest_cache
+**
+!requirements-dev.lock
+!services/
+!services/buildchecker/
+!services/buildchecker/**
+!fixtures/
+!fixtures/md-rd/
+!fixtures/md-rd/**

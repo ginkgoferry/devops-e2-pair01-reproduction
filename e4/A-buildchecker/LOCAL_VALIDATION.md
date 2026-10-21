@@ -16,3 +16,7 @@
 锁文件沿用B组已验证的Linux依赖集。本地仅在隔离依赖目录安装，不变更系统Python；Windows下pytest所需的平台组件来自本地运行时。服务镜像使用Python 3.13，容器内完整依赖与工具安装仍以服务器构建结果为准。
 
 本机没有可用Docker/WSL，因此未生成容器build.log、image.json或正式smoke.json。正式证据由Linux服务器执行README中的make all生成，再由另一名A组成员同SHA重跑。B组README互查结果单独填写CROSS_CHECK.md。
+
+## 后续更新（2026-10-21）
+
+本机已补齐Ubuntu WSL、Docker Engine、Compose和buildx，并开始完成真实容器验证。上文“无Docker/WSL”描述仅对应10月20日历史环境；最新结果及边界见 [VALIDATION_20261021.md](VALIDATION_20261021.md)。脚本回归现为8项，新增暂存区与工作文件不一致、证据日志泄露两类检查。

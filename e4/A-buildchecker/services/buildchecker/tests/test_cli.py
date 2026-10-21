@@ -15,6 +15,8 @@ class SmokeTests(unittest.TestCase):
         result = evaluate(0, 0, "1\n", '123 openat(AT_FDCWD, "config.h", O_RDONLY) = 3\n')
         self.assertTrue(result["passed"])
         self.assertTrue(result["config_h_opened"])
+        self.assertEqual(result["make_exit_code"], 0)
+        self.assertEqual(result["app_exit_code"], 0)
 
     def test_evaluate_rejects_missing_header_access(self):
         self.assertFalse(evaluate(0, 0, "1\n", "")["passed"])

@@ -45,6 +45,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
     ap.add_argument("--min-mem-gib", type=float, default=DEFAULT_MIN["mem_gib"])
+    ap.add_argument("--local-validation", action="store_true", help="Local Docker check; does not satisfy server or member acceptance")
     args = ap.parse_args()
     if not math.isfinite(args.min_mem_gib) or args.min_mem_gib <= 0:
         ap.error("--min-mem-gib 必须是有限正数")
@@ -56,6 +57,7 @@ def main():
         "time": datetime.now(timezone.utc).isoformat(), "hostname": platform.node(),
         "os": platform.platform(), "kernel": platform.release(), "arch": platform.machine(),
         "spec": spec, "tools": {}, "problems": [], "warnings": [],
+        "verification_scope": "LOCAL_ONLY" if args.local_validation else "COURSE_SERVER",
         "resource_policy": {"default_min_mem_gib": DEFAULT_MIN["mem_gib"],
                             "effective_min_mem_gib": args.min_mem_gib,
                             "adapted": args.min_mem_gib != DEFAULT_MIN["mem_gib"]},
@@ -80,10 +82,13 @@ def main():
     _, email = command(["git", "config", "--local", "user.email"])
     result["git"] = {"user.name": name or None, "user.email": email or None}
     if not re.fullmatch(r"[A-Za-z]{0,3}\d{6,12}", name or "") or not email:
-        result["problems"].append("请在本仓库用 git config（不加 --global）设置学号和邮箱")
+        target = "warnings" if args.local_validation else "problems"
+        result[target].append("请在本仓库用 git config（不加 --global）设置学号和邮箱")
     mirror_code, mirrors = command(["docker", "info", "--format", "{{json .RegistryConfig.Mirrors}}"])
     result["registry_mirrors"] = mirrors if mirror_code == 0 else None
 
+    if args.local_validation:
+        result["warnings"].append("仅本地Docker验证；服务器、学号身份与另一名组员复跑仍需独立验收")
     text = json.dumps(result, ensure_ascii=False, indent=2)
     if args.out:
         path = Path(args.out)

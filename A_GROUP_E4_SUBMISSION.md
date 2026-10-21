@@ -1,38 +1,37 @@
-# A组 E4 交付索引
+# A组 E4 作业材料索引
 
-## 已实现
+| 课件要求 | 材料与核验方式 |
+|---|---|
+| 服务镜像、Compose、一键命令 | e4/A-buildchecker/services/buildchecker/Dockerfile、compose.yaml、Makefile |
+| 固定基础镜像 | Dockerfile中的完整sha256摘要，build.log的resolve记录 |
+| Python依赖与系统工具版本 | requirements-dev.in、requirements-dev.lock；按哈希安装；toolchain.lock记录实际版本 |
+| CLI与单元测试 | services/buildchecker/buildchecker/、tests/；容器13项服务测试，宿主机8项脚本回归 |
+| E3样例与strace冒烟 | fixtures/md-rd/；smoke.json、trace.log及原始构建/程序日志 |
+| 普通用户、禁网与资源限制 | compose.yaml；runtime-policy.json核对实际UID、网络、cgroup和能力约束 |
+| 密钥管理与检查 | .env.example、.gitignore、.dockerignore；secret-scan.txt与secret-selftest.json |
+| 证据版本与完整性 | source.json、summary.json、sha256.json；每次新建work目录 |
+| 组员重跑对照 | RERUN_RECORD.md、scripts/compare_runs.py；需要真实独立成员记录 |
+| README互查 | CROSS_CHECK.md；等待B组执行反馈 |
 
-- `e4/A-buildchecker/services/buildchecker/`：BuildChecker CLI、固定样例smoke及单元测试；
-- `Dockerfile`、`compose.yaml`、锁文件：digest固定基础镜像、工具清单、哈希依赖、非root、禁网和资源限制；
-- `Makefile` 与 `scripts/`：doctor/build/test/smoke/scan一键流程、源码状态记录和密钥扫描；
-- `fixtures/md-rd/`：沿用A组E3中经验证的MD/RD最小项目；
-- `README.md`、`HANDOFF.md`、`RERUN_RECORD.md`、`CROSS_CHECK.md`：验收、组内独立复跑及B组README互查流程。
+## 当前完成范围
 
-## 当前验证边界
+工程代码与本机容器验证位于分支 `codex/e4-a-buildchecker`。本轮基于 `20094d6` 的工作区补丁执行，具体输入摘要保存在每轮source.json中。最新说明见 [A组验证记录](e4/A-buildchecker/VALIDATION_20261021.md)。
 
-本次完成本地pytest 13项服务测试、6项脚本测试、五个锁定依赖的下载及哈希安装、假Key检出/脱敏/清理复扫、Python语法和全仓库文件/Git历史扫描。细节见 `e4/A-buildchecker/LOCAL_VALIDATION.md`。
-
-当前机器没有可用Docker/WSL，Linux Docker `make all`及另一位A组成员独立复跑保持待办。B组组长已表示后续按README运行，跨组结果填写 `CROSS_CHECK.md`，不替代课件要求的A组内部两人复跑对照。本分支已达到源码与交接材料可提交的状态；正式实验验收仍需补齐上述实测记录。
-
-## 提交建议
-
-在本分支检查 `git status`，只提交上述源码和文档；不要加入 `.env`、`work/` 或凭据。推送后创建PR，请B组只按 `e4/A-buildchecker/README.md` 从干净克隆复跑并反馈，不要求其修改A组代码。
-
-在桌面仓库的Git Bash执行：
+本机验证命令：
 
 ```sh
-git branch --show-current
-git add e4/A-buildchecker A_GROUP_E4_SUBMISSION.md README.md BACKLOG.md CONTRIBUTIONS.md AI_USAGE.md
-git diff --cached --check
-git diff --cached --stat
-git commit -m "feat(e4): complete A-group BuildChecker environment and handoff"
-git push -u origin codex/e4-a-buildchecker
+cd e4/A-buildchecker
+make DOCTOR_FLAGS=--local-validation STUDENT_ID=local-e4 all
 ```
 
-分支应为 `codex/e4-a-buildchecker`。提交前核对本仓库Git身份，课件要求作者用本人学号。
+正式服务器执行前，在仓库中设置本人学号和邮箱，再按 [A组README](e4/A-buildchecker/README.md) 执行普通make all。本地验证不会放宽正式流程的身份检查，也不替代课程服务器及另一名组员的独立复跑。上述待办未取得证据前保持待验收。
 
-## 可粘贴的PR说明
+## 证据交付
 
-标题：`E4 A组：BuildChecker工程环境与README复跑交付`
+原始证据保存在每轮work目录，日志和摘要随验证压缩包提供，不将.env、密钥或镜像层加入Git。服务当前无需LLM API或GitHub Token。扫描器检查已知文本模式、Git历史及镜像构建历史和环境变量，不代表对任意镜像文件或二进制内容完成安全证明。
 
-内容：新增A组BuildChecker服务骨架、digest/哈希固定依赖、非root及禁网Compose、构建/strace冒烟、原始日志与密钥自测，提供B组只按README即可复跑的命令与反馈模板。本地pytest 13项服务测试、6项脚本测试、依赖哈希安装与假Key检出清理通过。Linux Docker完整流程和组内独立复跑待实测，请B组组长在运行后反馈SHA、命令、退出码与证据路径。
+本实验只交付工程骨架与固定样例的构建/跟踪验证，完整BuildChecker算法在后续实验开展。
+
+## 助教材料复核
+
+正式完成流程见 [TA_ALIGNMENT.md](e4/A-buildchecker/TA_ALIGNMENT.md)。每名成员在本人学号目录运行并记录证据即可，不要求个人提交或PR；本地邮箱可用“学号@localhost”。本仓库A模板位于子目录，运行前进入e4/A-buildchecker。官方3项服务测试已扩展为13项，判定仍为全部通过与冒烟符合预期。

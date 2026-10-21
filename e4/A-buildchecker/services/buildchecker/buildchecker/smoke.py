@@ -10,7 +10,9 @@ def evaluate(make_code, app_code, app_output, trace_text):
         r'openat\([^\n]*"(?:[^"\n]*/)?config\.h",[^\n]*\)\s*=\s*\d+', line)), None)
     return {
         "make_exit": make_code,
+        "make_exit_code": make_code,
         "app_exit": app_code,
+        "app_exit_code": app_code,
         "app_output": app_output.strip(),
         "config_h_opened": bool(match),
         "trace_match": match,

@@ -1,6 +1,6 @@
 # A组 E4：BuildChecker 可重复工程环境
 
-本目录实现课件 E4 的 A 组最小交付：固定镜像与依赖、非 root 服务、资源限制、单元测试、`make + strace` 冒烟、密钥扫描和可追溯证据目录。它是 BuildChecker 的可运行工程骨架，不声称已经实现论文中的完整依赖检测算法。
+本目录实现课件 E4 的 A 组最小交付：固定镜像与依赖、非 root 服务、资源限制、单元测试、`make + strace` 冒烟、实际运行约束检查、密钥扫描和可追溯证据目录。它是 BuildChecker 的可运行工程骨架，不声称已经实现论文中的完整依赖检测算法。
 
 ## 在 Linux 服务器运行
 
@@ -10,12 +10,12 @@
 
 ```sh
 git config --local user.name '<学号>'
-git config --local user.email '<本人邮箱>'
+git config --local user.email '<学号>@localhost'
 cd e4/A-buildchecker
 make all
 ```
 
-若服务器实际内存不足 3.5 GiB，可用与 B 组相同的显式适配命令 `make MIN_MEM_GIB=1.5 all` 记录低配运行结果；`env.json` 会保留适配标记。课程是否接受低配结果仍待教师/助教确认。执行成员应使用同样的参数。
+正式自检最低可见内存为3.5 GiB。资源不足时保存失败记录并向助教确认。`MIN_MEM_GIB`仅保留为诊断适配参数，降低门槛所得结果不作为默认要求通过的证据。
 
 成功后新目录 `work/<UTC时间>-<随机串>/` 应包含：
 
@@ -26,14 +26,16 @@ make all
 - `runner-test.log`：宿主机证据链、自检及扫描脚本测试；
 - `smoke.json`、`trace.log`：固定样例构建、输出1及 `config.h` 的 `openat` 证据；
 - `make.stdout.log`、`make.stderr.log`、`app.stdout.log`、`app.stderr.log`：冒烟原始构建和程序日志；
-- `secret-scan.txt`：仓库文件、Git历史和镜像层扫描。
+- `secret-scan.txt`：仓库文件、暂存区、当前运行日志、Git历史、镜像构建历史及环境变量扫描。
+- `runtime-policy.json`：实际UID、网络、CPU/内存/进程限制、ptrace允许集合和no-new-privileges检查。
+- `summary.json`、`sha256.json`：完整运行结论及证据哈希清单。
 - `secret-selftest.json`：临时仓库中的假Key检出、脱敏、清理和复扫结果。
 
-每次重新执行 `make all` 会生成新证据目录。单独排查可执行 `make doctor`、`make build`、`make test`、`make smoke`、`make scan`、`make secret-selftest`。`make shell` 可进入镜像，宿主机work挂载到 `/app/work`。`make clean` 仅删除本人学号的服务镜像。
+每次重新执行 `make all` 会生成新证据目录。单独排查可执行 `make policy`、`make doctor`、`make build`、`make test`、`make smoke`、`make scan`、`make secret-selftest`。`make shell` 可进入镜像，宿主机work挂载到 `/app/work`。`make clean` 仅删除本人学号的服务镜像。
 
 ## 验收判据
 
-`make all` 必须整体退出0。`test.log` 应为13项服务测试通过，`runner-test.log` 应为6项脚本测试通过。`smoke.json` 中 `passed=true`、`make_exit=0`、`app_exit=0`、`app_output="1"`、`config_h_opened=true`；`trace.log` 可找到成功打开 `config.h` 的 `openat`，返回值为非负文件描述符。`secret-selftest.json` 应为 `passed=true`，检出退出1、清理复扫退出0。镜像以学号命名，基础镜像按digest固定，依赖按哈希安装，默认用户不是root，Compose禁网并限制CPU、内存和进程数。
+`make all` 必须整体退出0。`test.log` 应为13项服务测试通过，`runner-test.log` 应为9项脚本测试通过。`smoke.json` 中 `passed=true`、`make_exit=0`、`app_exit=0`、`app_output="1"`、`config_h_opened=true`；`trace.log` 可找到成功打开 `config.h` 的 `openat`，返回值为非负文件描述符。`secret-selftest.json` 应为 `passed=true`，检出退出1、清理复扫退出0。镜像以学号命名，基础镜像按digest固定，依赖按哈希安装，默认用户不是root，Compose禁网并限制CPU、内存和进程数。
 
 `source.json` 保存运行SHA和补丁输入哈希。`image.json` 保存本地镜像ID、架构和创建时间；基础镜像digest固定在Dockerfile首行。首次安装时apt仍读取软件源当前包，因此两人的工具版本应比较 `toolchain.lock`；若不同，保留原始记录并解释软件源或架构差异。
 
@@ -74,10 +76,38 @@ make all
 
 ## 本地开发检查
 
-在服务目录执行 `python3 -m unittest discover -s tests -v` 可用标准库运行相同的13项服务测试；在本目录执行 `python3 -m unittest discover -s scripts/tests -v` 运行6项脚本测试。这些测试覆盖失败访问、超时、缺失工具、陈旧产物与trace拒绝、假Key检出清理及扫描失败判定。正式容器运行仍由 `make all` 生成。
+在服务目录执行 `python3 -m unittest discover -s tests -v` 可用标准库运行相同的13项服务测试；在本目录执行 `python3 -m unittest discover -s scripts/tests -v` 运行9项脚本测试。这些测试覆盖失败访问、超时、缺失工具、陈旧产物与trace拒绝、假Key检出清理、暂存区与工作文件不一致、日志泄露及扫描失败判定。正式容器运行仍由 `make all` 生成。
+
+## 本地Docker预演
+
+已安装Linux Docker的开发环境可执行：
+
+```sh
+make DOCTOR_FLAGS=--local-validation STUDENT_ID=local-e4 all
+```
+
+本地模式仅放宽个人学号身份项，依然检查Linux、Docker和资源条件，并执行同样的镜像构建、容器测试、strace、扫描及运行约束核验。`env.json` 标记 `LOCAL_ONLY`，完整通过时 `summary.json` 标记 `PASS_LOCAL`；它不代替课程服务器或另一名成员的独立运行。普通 `make all` 的学号检查保持严格。
+
+容器默认用户为app。root宿主机执行冒烟时映射为10001，其他宿主机映射为当前非root UID，避免因宿主机身份而把服务改为root。工作目录必须可供该UID写入；不得为了冒烟改用特权容器。非root进程的有效能力集可能为空，运行约束检查记录能力边界集合，并由成功的strace冒烟检验跟踪可用性。
+
+扫描器按已知密钥模式检查文本，镜像检查范围为构建历史和运行环境配置，不是任意二进制或全部镜像文件内容的安全证明。源码和日志不得依赖扫描器自动脱敏；真实凭据仅通过后续经审阅的运行时注入方式使用。
 
 ## 独立复跑与交付
 
 另一名A组成员应从同一提交重新克隆，在自己的账号和目录执行相同命令，把提交SHA、参数、证据绝对路径及结论填写到 [RERUN_RECORD.md](RERUN_RECORD.md)。两人的 `source.json` 提交、资源参数、工具链、测试数量和smoke字段一致后，才能把E4-A04标记为DONE。
 
 提交时只加入源码与文档，不加入 `work/` 和 `.env`。入口与当前完成边界见仓库根目录 [A_GROUP_E4_SUBMISSION.md](../../A_GROUP_E4_SUBMISSION.md)。
+
+两份证据可先执行技术对照，再由执行成员确认身份与独立性：
+
+```sh
+python3 scripts/compare_runs.py work/<首轮> work/<复跑>
+```
+
+当前实测进展及失败记录见 [VALIDATION_20261021.md](VALIDATION_20261021.md)，历史Windows测试见 [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md)。
+
+## 助教材料核对
+
+完整完成流程、共享仓库路径适配和官方模板差异见 [TA_ALIGNMENT.md](TA_ALIGNMENT.md)。E4个人运行不要求创建分支、提交或PR，`学号@localhost`可作为本地邮箱。官方模板为3项服务测试，本工程扩展为13项；以全部通过和冒烟语义正确为准。E5须重新生成完整strace -ff、make -p及分析证据。
+
+显式降低内存门槛的技术运行在summary.json中标记PASS_ADAPTED，并保留PENDING_APPROVAL，不作为默认资源验收通过。新增状态回归后，当前宿主机脚本测试为9项；此前8项记录保留为历史实测。
