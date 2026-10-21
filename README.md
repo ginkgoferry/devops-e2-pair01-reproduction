@@ -1,18 +1,23 @@
 # A01 / B01：E2契约、E3测试基线与E4工程环境
 
-本仓库保存E2接口设计、A/B两组E3测试基线及B组E4工程环境。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义契约，E3提供参考测试基线，E4建立可重复运行的服务骨架；这些成果不等于已实现完整自动工具。
+本仓库保存E2接口设计、A/B两组E3测试基线及双方E4工程环境。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义契约，E3提供参考测试基线，E4建立可重复运行的服务骨架；这些成果不等于已实现完整自动工具。
 
 ## 从哪里开始
 
 | 目的 | 入口 |
 |---|---|
+| 运行或检查A组E4环境 | [e4/A-buildchecker/README.md](e4/A-buildchecker/README.md) |
+| 查看A组E4交付范围 | [A_GROUP_E4_SUBMISSION.md](A_GROUP_E4_SUBMISSION.md) |
+| 查看A组241250102复跑与两轮对照 | [个人复跑报告](e4/A-buildchecker/MEMBER_241250102_VALIDATION.md)、[两轮记录](e4/A-buildchecker/RERUN_RECORD.md) |
 | 运行或检查B组E4环境 | [e4/B-draft/README.md](e4/B-draft/README.md) |
 | 查看E4三人结果、版本、证据和重跑对照 | [e4/B-draft/LEADER_RECORD.md](e4/B-draft/LEADER_RECORD.md) |
 | 查看分工、个人贡献及AI记录 | [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)、[CONTRIBUTIONS.md](CONTRIBUTIONS.md)、[AI_USAGE.md](AI_USAGE.md) |
 | 查看E3 A/B交付 | [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)、[E3_SUBMISSION.md](E3_SUBMISSION.md) |
 | 查看E2接口约定 | [INTERFACE.md](INTERFACE.md) |
 
-截至2026年10月21日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。B检查A的一侧也已完成：对A组PR #14分支提交baec67c，授权bundle导入后按其README运行通过；不是对main或合并后版本的验证。A检查B的反馈及B组低配验收确认仍待取得，详见组长记录。
+截至2026年10月21日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。A组韩瑞241250087首轮与241250102本人授权AI辅助的个人新克隆复跑均退出0；同SHA、同资源参数，13项服务/9项脚本测试通过，8项技术对照一致，原始日志已回收核验。详细参与方式与验收范围见A组交付索引。
+
+B检查A的一侧已完成：对A组PR #14分支提交baec67c，授权bundle导入后按其README运行通过；这份记录对应该历史分支版本，不作为合并后版本另一次实测。B组记录中的A检查B反馈及B组低配验收确认仍待取得，详见组长记录。
 
 ## 研究对象
 
@@ -103,3 +108,7 @@ make MIN_MEM_GIB=1.5 all
 - 成员1和成员2的共同实测版本为 `69adec66d8697adeb66686c8e7229bb4936a4ce6`，两人工作区干净、完整流程退出0，均15项单测通过，冒烟和扫描通过，工具清单一致。
 - 组长实测输入为上述提交前的同运行代码补丁，已记录摘要及版本差异，未写成三人完全同SHA。后续收尾提交仅修改文档，不需要因提交号变化重复实验。
 - 三人假Key检出、清理复扫及个人贡献均有索引；个人 `work/`、`.env`、密钥和镜像层不提交Git。运行条件、证据读取和外组检查方法见 [B组E4 README](e4/B-draft/README.md)。
+
+## E4：A组容器验证补强（2026-10-21）
+
+A组工程入口为 [e4/A-buildchecker/README.md](e4/A-buildchecker/README.md)，作业材料索引见 [A_GROUP_E4_SUBMISSION.md](A_GROUP_E4_SUBMISSION.md)。新增实际运行约束核验、暂存区与日志扫描、证据汇总及比较工具。本机Docker验证和课程服务器/成员独立复跑分别记录，最新进展见A组验证记录。
