@@ -12,7 +12,7 @@
 | 查看E3 A/B交付 | [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)、[E3_SUBMISSION.md](E3_SUBMISSION.md) |
 | 查看E2接口约定 | [INTERFACE.md](INTERFACE.md) |
 
-截至2026年10月20日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。相邻组README重跑和教师/助教对低配适配的验收反馈仍待确认；未代填A组E4进度。
+截至2026年10月21日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。B检查A的一侧也已完成：对A组PR #14分支提交baec67c，授权bundle导入后按其README运行通过；不是对main或合并后版本的验证。A检查B的反馈及B组低配验收确认仍待取得，详见组长记录。
 
 ## 研究对象
 

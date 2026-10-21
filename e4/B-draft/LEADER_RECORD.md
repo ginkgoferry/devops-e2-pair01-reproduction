@@ -1,6 +1,6 @@
 # E4组长执行链路与扫描记录
 
-负责人：B组组长，学号241051006。最新汇总：2026年10月20日。下方10月16日、18日内容为历史记录，当前完成情况以末尾收尾汇总为准。
+负责人：B组组长，学号241051006。最新汇总：2026年10月21日。下方10月16日、18日内容为历史记录，当前组内结果及B检查A互查结果以末尾汇总为准。
 
 ## 实现与验证版本
 
@@ -110,3 +110,35 @@ python3 -m unittest discover -s e4/B-draft/scripts/tests -v
 `make MIN_MEM_GIB=1.5 all`退出0，15项单测、标准冒烟与正常扫描通过；扫描实际暂存假文件返回1，取消暂存并删除后复扫返回0，工作区恢复原有补丁状态。没有提交假Key。工具版本与两位成员完全相同，三人均在同一服务器共享Docker缓存，不宣称跨机器或无缓存复现。
 
 **B组内部工程、成员复跑、结果对照、假Key检查及贡献汇总已收尾。**剩余为相邻组README重跑反馈和教师/助教对低配适配的确认；当前均未获得，不标记完成。E4范围仅为环境骨架，非完整自动DRAFT/MDFixer实现；无需成员继续开发或重复当前运行。课件原件和成员历史记录不改写。
+
+## 10月21日：B组仅README检查A组（已完成低配运行）
+
+A组PR #14仍为OPEN、未合并，交付分支 `codex/e4-a-buildchecker`，本次读取的完整SHA为 `baec67ca8657ee10803f9e68d4985d594044c253`。只使用该版本 `e4/A-buildchecker/README.md` 的复跑说明，未改A组代码、未合并PR，也未替A组完成内部复跑。
+
+已在B组组长账号尝试README中的HTTPS克隆命令，目标新目录为 `/home/s241051006/241051006/a-e4-readme-check-20261021`。克隆持续未返回；另一次非交互 `git ls-remote` 使用20秒外部timeout和低速限时，退出124且未取得远端引用。随后仅停止本次已定位的无响应克隆进程，未删除目录或影响其他成员任务。
+
+上述仅为首次获取源码时的准备故障，未能区分网络与认证原因，不归因于A组实验代码错误。随后用户明确允许把该指定A组版本及Git历史以bundle上传本组服务器，已按此继续；不宣称HTTPS直接克隆步骤通过。
+
+### 实际输入与命令
+
+- B组执行账号：s241051006；本地Git身份241051006，邮箱241051006@localhost。
+- 新独立克隆：`/home/s241051006/241051006/a-e4-readme-bundle-baec67c-20261021/`；origin设回本组GitHub HTTPS地址。
+- Git bundle完整保留提交 `baec67ca8657ee10803f9e68d4985d594044c253` 与历史，固定该提交运行，source.json记录工作区干净、changed_inputs为空；运行后工作区仍干净。
+- 只依据该提交 `e4/A-buildchecker/README.md` 执行，在该子目录运行 `make MIN_MEM_GIB=1.5 all`，实际总退出码0。没有读取其他源码来补足运行步骤、没有修改A组代码或额外放宽参数。
+
+### README判据核验结果
+
+| 项目 | 实际结果 |
+|---|---|
+| doctor | problems=[]；实际1.7 GiB、显式门槛1.5 GiB、adapted=true |
+| 镜像构建 | 成功；e4-buildchecker:241051006；sha256:1b7c952e7efd078c6eb326f12b84e498577f3d4229bd4ea0326833ea2cfc10c5；默认用户app |
+| 服务单测 / 宿主机脚本测试 | 13 passed / Ran 9 tests，OK |
+| strace冒烟 | passed=true；make_exit=0、app_exit=0、app_output=1；config_h_opened=true；trace中成功openat config.h，返回4 |
+| 正常扫描 | 仓库1186个文件、Git历史、运行证据及本人镜像检查通过 |
+| 假Key自动自检 | passed=true；未跟踪和已暂存假Key均检出退出1，清理复扫0，脱敏和临时工作区清理通过 |
+| 运行约束 | passed=true；uid=10001，禁网仅lo，内存1073741824、pids=256、CPU=2，no-new-privileges=true，ptrace在能力边界集合中 |
+| summary / 哈希 | PASS_ADAPTED；17份证据SHA-256全部验证通过 |
+
+原始证据绝对路径：`/home/s241051006/241051006/a-e4-readme-bundle-baec67c-20261021/e4/A-buildchecker/work/20261021T040814Z-fc528d2c/`。本地备份：`Reproduction/server-access/preparation-evidence/20261021T040814Z-fc528d2c/`，不提交Git。
+
+结论：在用户批准的bundle源码导入准备后，B组按A组README原样完成低配配置完整复跑，未发现构建、测试或冒烟问题。首次HTTPS获取失败需在交叉反馈中说明，不将替代导入写成原克隆步骤无障碍。summary保留PENDING_APPROVAL及A组内部成员复跑PENDING，未将本次外组检查冒充A组内部第二名成员运行。此结果只完成B检查A方向；A检查B方向、A内部独立复跑与PR合并由对方另行处理。本次未合并PR、未向PR发布评论。
