@@ -111,3 +111,9 @@ python3 scripts/compare_runs.py work/<首轮> work/<复跑>
 完整完成流程、共享仓库路径适配和官方模板差异见 [TA_ALIGNMENT.md](TA_ALIGNMENT.md)。E4个人运行不要求创建分支、提交或PR，`学号@localhost`可作为本地邮箱。官方模板为3项服务测试，本工程扩展为13项；以全部通过和冒烟语义正确为准。E5须重新生成完整strace -ff、make -p及分析证据。
 
 显式降低内存门槛的技术运行在summary.json中标记PASS_ADAPTED，并保留PENDING_APPROVAL，不作为默认资源验收通过。新增状态回归后，当前宿主机脚本测试为9项；此前8项记录保留为历史实测。
+
+## 最新服务器实测（2026-10-21）
+
+韩瑞241250087已在华为云以 `9c911a17953dbfc3b772139ec6816282f9e7dce2` 的干净工作区执行 `make MIN_MEM_GIB=1.5 all`，总退出0；容器13项测试、宿主机9项测试、冒烟、扫描及运行约束检查通过。2 GiB配置由韩瑞转达助教已确认允许，实际资源与默认失败证据仍保留。
+
+完整索引见 [SERVER_VALIDATION_20261021.md](SERVER_VALIDATION_20261021.md)。第二名成员须使用相同SHA和参数独立运行，不能以本机自动重放替代。

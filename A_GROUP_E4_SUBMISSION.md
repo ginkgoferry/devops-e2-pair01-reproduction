@@ -24,7 +24,7 @@ cd e4/A-buildchecker
 make DOCTOR_FLAGS=--local-validation STUDENT_ID=local-e4 all
 ```
 
-正式服务器执行前，在仓库中设置本人学号和邮箱，再按 [A组README](e4/A-buildchecker/README.md) 执行普通make all。本地验证不会放宽正式流程的身份检查，也不替代课程服务器及另一名组员的独立复跑。上述待办未取得证据前保持待验收。
+韩瑞241250087已在华为云服务器完成首轮：按助教已允许的2 GiB配置执行 `make MIN_MEM_GIB=1.5 all`，退出0。容器13项服务测试、宿主机9项脚本测试、冒烟和扫描通过；详细版本与证据见 [服务器验证记录](e4/A-buildchecker/SERVER_VALIDATION_20261021.md)。第二名成员独立复跑及B组README互查仍待实际记录。
 
 ## 证据交付
 
@@ -35,3 +35,5 @@ make DOCTOR_FLAGS=--local-validation STUDENT_ID=local-e4 all
 ## 助教材料复核
 
 正式完成流程见 [TA_ALIGNMENT.md](e4/A-buildchecker/TA_ALIGNMENT.md)。每名成员在本人学号目录运行并记录证据即可，不要求个人提交或PR；本地邮箱可用“学号@localhost”。本仓库A模板位于子目录，运行前进入e4/A-buildchecker。官方3项服务测试已扩展为13项，判定仍为全部通过与冒烟符合预期。
+
+本轮服务器代码SHA：`9c911a17953dbfc3b772139ec6816282f9e7dce2`。原始证据随提交压缩包提供，work目录不加入Git。
