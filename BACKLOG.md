@@ -44,7 +44,7 @@ E3-A01/A02原行描述真实检测器输出，属于后续工具阶段，继续�
 | E4-B03 | 一键执行、自检、扫描及低配适配 | 默认3.5 GiB保留；显式1.5 GiB配置全流程通过 | DONE |
 | E4-B04 | 成员独立复跑、假Key及结果对照 | 两成员同69adec6完整SHA、同参数；工具清单一致，三人假Key均检出且清理复扫通过 | DONE |
 | E4-B05 | 贡献、AI使用、证据索引与提交整理 | 见LEADER_RECORD.md、CONTRIBUTIONS.md、AI_USAGE.md；原始work不提交Git | DONE |
-| E4-EXT01 | 相邻组仅按README重跑 | 未收到外组实测反馈 | TODO |
+| E4-EXT01 | 相邻组仅按README重跑 | 10月21日B检查A：baec67c低配完整运行通过，HTTPS获取超时后经授权改用bundle；A检查B反馈尚未收到 | IN_PROGRESS |
 | E4-EXT02 | 低配适配验收确认 | 待教师/助教反馈，不默认视为批准 | TODO |
 
 ## E4 A组 BuildChecker（2026-10-20）
