@@ -15,7 +15,7 @@
 
 ## 当前完成范围
 
-工程代码与本机容器验证位于分支 `codex/e4-a-buildchecker`。本轮基于 `20094d6` 的工作区补丁执行，具体输入摘要保存在每轮source.json中。最新说明见 [A组验证记录](e4/A-buildchecker/VALIDATION_20261021.md)。
+工程代码与本机容器验证位于分支 `codex/e4-a-buildchecker`。早期本机验证基于 `20094d6` 的工作区补丁；后续华为云验证已使用提交的干净版本 `9c911a17953dbfc3b772139ec6816282f9e7dce2`。各轮具体输入分别保存在source.json中。最新说明见 [A组验证记录](e4/A-buildchecker/VALIDATION_20261021.md)。
 
 本机验证命令：
 

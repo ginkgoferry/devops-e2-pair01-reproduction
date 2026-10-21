@@ -4,7 +4,7 @@
 
 1. 与首位执行者约定已推送的分支和完整源码SHA，在本人学号目录从本组远程仓库重新克隆。
 2. 在该克隆内设置本地user.name为本人学号、user.email为“学号@localhost”，不要设置共享的全局身份。
-3. 进入e4/A-buildchecker执行make doctor及make all；正式记录保留默认资源要求。
+3. 进入e4/A-buildchecker执行 `make MIN_MEM_GIB=1.5 doctor` 及 `make MIN_MEM_GIB=1.5 all`；本组2 GiB配置已由韩瑞转达助教确认允许，同时保留默认3.5 GiB自检失败记录。
 4. 保存成功work目录、源码SHA和工具清单，完成假Key检出、清理与复扫。
 5. 与另一名成员对照结果，填写RERUN_RECORD.md。E4不要求个人分支、提交、推送或PR；work默认不进入Git。
 

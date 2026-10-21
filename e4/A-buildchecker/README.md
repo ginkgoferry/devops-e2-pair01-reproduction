@@ -12,10 +12,10 @@
 git config --local user.name '<学号>'
 git config --local user.email '<学号>@localhost'
 cd e4/A-buildchecker
-make all
+make MIN_MEM_GIB=1.5 all
 ```
 
-正式自检最低可见内存为3.5 GiB。资源不足时保存失败记录并向助教确认。`MIN_MEM_GIB`仅保留为诊断适配参数，降低门槛所得结果不作为默认要求通过的证据。
+本组当前华为云配置为2 GiB，韩瑞已转达助教确认允许，故本组复跑使用上述显式1.5 GiB可见内存门槛；实际可见内存为1.7 GiB。默认 `make all` 仍检查3.5 GiB，满足默认资源条件的其他机器可直接使用。适配结果不改写为默认门槛通过。
 
 成功后新目录 `work/<UTC时间>-<随机串>/` 应包含：
 
@@ -94,7 +94,7 @@ make DOCTOR_FLAGS=--local-validation STUDENT_ID=local-e4 all
 
 ## 独立复跑与交付
 
-另一名A组成员应从同一提交重新克隆，在自己的账号和目录执行相同命令，把提交SHA、参数、证据绝对路径及结论填写到 [RERUN_RECORD.md](RERUN_RECORD.md)。两人的 `source.json` 提交、资源参数、工具链、测试数量和smoke字段一致后，才能把E4-A04标记为DONE。
+另一名A组成员应从同一提交重新克隆，在自己的学号目录执行相同的 `make MIN_MEM_GIB=1.5 all` 命令，把提交SHA、参数、证据绝对路径及结论填写到 [RERUN_RECORD.md](RERUN_RECORD.md)。两人的 `source.json` 提交、资源参数、工具链、测试数量和smoke字段一致后，才能把E4-A04标记为DONE。
 
 提交时只加入源码与文档，不加入 `work/` 和 `.env`。入口与当前完成边界见仓库根目录 [A_GROUP_E4_SUBMISSION.md](../../A_GROUP_E4_SUBMISSION.md)。
 
