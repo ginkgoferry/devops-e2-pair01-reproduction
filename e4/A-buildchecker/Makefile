@@ -1,6 +1,6 @@
 # A组 E4 一键入口。每次 make 使用一个新的 work/<时间>/，避免覆盖旧证据。
 SHELL       := /bin/bash
-.SHELLFLAGS := -eu -o pipefail -c
+.SHELLFLAGS := --noprofile --norc -eu -o pipefail -c
 .NOTPARALLEL:
 SERVICE     := buildchecker
 STUDENT_ID  := $(or $(shell git config user.name 2>/dev/null),local)
