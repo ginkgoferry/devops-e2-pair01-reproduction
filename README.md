@@ -8,13 +8,14 @@
 |---|---|
 | 运行或检查A组E4环境 | [e4/A-buildchecker/README.md](e4/A-buildchecker/README.md) |
 | 查看A组E4交付范围 | [A_GROUP_E4_SUBMISSION.md](A_GROUP_E4_SUBMISSION.md) |
+| 查看A组241250102复跑与两轮对照 | [个人复跑报告](e4/A-buildchecker/MEMBER_241250102_VALIDATION.md)、[两轮记录](e4/A-buildchecker/RERUN_RECORD.md) |
 | 运行或检查B组E4环境 | [e4/B-draft/README.md](e4/B-draft/README.md) |
 | 查看E4三人结果、版本、证据和重跑对照 | [e4/B-draft/LEADER_RECORD.md](e4/B-draft/LEADER_RECORD.md) |
 | 查看分工、个人贡献及AI记录 | [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)、[CONTRIBUTIONS.md](CONTRIBUTIONS.md)、[AI_USAGE.md](AI_USAGE.md) |
 | 查看E3 A/B交付 | [A_GROUP_E3_SUBMISSION.md](A_GROUP_E3_SUBMISSION.md)、[E3_SUBMISSION.md](E3_SUBMISSION.md) |
 | 查看E2接口约定 | [INTERFACE.md](INTERFACE.md) |
 
-截至2026年10月20日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。A组BuildChecker环境骨架已补齐，正式Linux Docker证据和另一位成员独立复跑待完成；不提前写成通过。
+截至2026年10月21日，B组E4内部工程、独立复跑、结果对照及假Key检查已完成，结论为**低配适配配置下全流程通过**。A组韩瑞241250087首轮与241250102本人授权AI辅助的个人新克隆复跑均退出0；同SHA、同资源参数，13项服务/9项脚本测试通过，8项技术对照一致，原始日志已回收核验。详细参与方式与验收范围见A组交付索引。
 
 ## 研究对象
 

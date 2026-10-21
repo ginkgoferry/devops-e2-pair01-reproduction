@@ -5,12 +5,12 @@
 | 服务镜像、Compose、一键命令 | e4/A-buildchecker/services/buildchecker/Dockerfile、compose.yaml、Makefile |
 | 固定基础镜像 | Dockerfile中的完整sha256摘要，build.log的resolve记录 |
 | Python依赖与系统工具版本 | requirements-dev.in、requirements-dev.lock；按哈希安装；toolchain.lock记录实际版本 |
-| CLI与单元测试 | services/buildchecker/buildchecker/、tests/；容器13项服务测试，宿主机8项脚本回归 |
+| CLI与单元测试 | services/buildchecker/buildchecker/、tests/；容器13项服务测试，宿主机9项脚本回归 |
 | E3样例与strace冒烟 | fixtures/md-rd/；smoke.json、trace.log及原始构建/程序日志 |
 | 普通用户、禁网与资源限制 | compose.yaml；runtime-policy.json核对实际UID、网络、cgroup和能力约束 |
 | 密钥管理与检查 | .env.example、.gitignore、.dockerignore；secret-scan.txt与secret-selftest.json |
 | 证据版本与完整性 | source.json、summary.json、sha256.json；每次新建work目录 |
-| 组员重跑对照 | RERUN_RECORD.md、scripts/compare_runs.py；需要真实独立成员记录 |
+| 组员重跑对照 | RERUN_RECORD.md、MEMBER_241250102_VALIDATION.md；241250102授权AI辅助新克隆完整复跑，8项技术对照通过 |
 | README互查 | CROSS_CHECK.md；等待B组执行反馈 |
 
 ## 当前完成范围
@@ -24,11 +24,13 @@ cd e4/A-buildchecker
 make DOCTOR_FLAGS=--local-validation STUDENT_ID=local-e4 all
 ```
 
-韩瑞241250087已在华为云服务器完成首轮：按助教已允许的2 GiB配置执行 `make MIN_MEM_GIB=1.5 all`，退出0。容器13项服务测试、宿主机9项脚本测试、冒烟和扫描通过；详细版本与证据见 [服务器验证记录](e4/A-buildchecker/SERVER_VALIDATION_20261021.md)。第二名成员独立复跑及B组README互查仍待实际记录。
+韩瑞241250087已在华为云服务器完成首轮：按助教已允许的2 GiB配置执行 `make MIN_MEM_GIB=1.5 all`，退出0。容器13项服务测试、宿主机9项脚本测试、冒烟和扫描通过；详细版本与证据见 [服务器验证记录](e4/A-buildchecker/SERVER_VALIDATION_20261021.md)。241250102随后本人授权AI在个人新克隆取得相同SHA与参数完成全流程，退出0，8项技术对照通过；见[个人复跑报告](e4/A-buildchecker/MEMBER_241250102_VALIDATION.md)及[两轮记录](e4/A-buildchecker/RERUN_RECORD.md)。B组README互查仍保持原待反馈状态。
 
 ## 证据交付
 
 原始证据保存在每轮work目录，日志和摘要随验证压缩包提供，不将.env、密钥或镜像层加入Git。服务当前无需LLM API或GitHub Token。扫描器检查已知文本模式、Git历史及镜像构建历史和环境变量，不代表对任意镜像文件或二进制内容完成安全证明。
+
+本次复跑及首轮对照包为`e4/A-buildchecker/work/cloud-241250102/e4-rerun-evidence-20261021T054202Z.tar.gz`，SHA256为`4dd14c2494c0ebf22759404dbaf48d434726f4c2c8b83f06f9a2c5d428ff99f7`；45项导出文件及两轮原始清单均已核验。该包保持Git忽略，另行交付。
 
 本实验只交付工程骨架与固定样例的构建/跟踪验证，完整BuildChecker算法在后续实验开展。
 

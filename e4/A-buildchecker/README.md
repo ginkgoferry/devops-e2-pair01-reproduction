@@ -116,4 +116,4 @@ python3 scripts/compare_runs.py work/<首轮> work/<复跑>
 
 韩瑞241250087已在华为云以 `9c911a17953dbfc3b772139ec6816282f9e7dce2` 的干净工作区执行 `make MIN_MEM_GIB=1.5 all`，总退出0；容器13项测试、宿主机9项测试、冒烟、扫描及运行约束检查通过。2 GiB配置由韩瑞转达助教已确认允许，实际资源与默认失败证据仍保留。
 
-完整索引见 [SERVER_VALIDATION_20261021.md](SERVER_VALIDATION_20261021.md)。第二名成员须使用相同SHA和参数独立运行，不能以本机自动重放替代。
+完整首轮索引见 [SERVER_VALIDATION_20261021.md](SERVER_VALIDATION_20261021.md)。241250102本人授权AI在个人新目录克隆相同SHA并以相同资源参数完成复跑，总退出0，13项服务测试、9项脚本测试及8项技术对照通过。新证据已下载并核验，见[个人复跑报告](MEMBER_241250102_VALIDATION.md)和[两轮记录](RERUN_RECORD.md)。两轮参与方式均明确记录AI辅助，不把脚本默认身份确认字段写成组长或教师已评审。
