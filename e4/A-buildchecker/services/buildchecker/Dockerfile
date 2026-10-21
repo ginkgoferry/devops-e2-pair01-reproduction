@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=m.daocloud.io/docker.io/library/python@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74
+ARG BASE_IMAGE=docker.m.daocloud.io/library/python@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74
 FROM ${BASE_IMAGE}
 ARG DEBIAN_MIRROR=repo.huaweicloud.com
 
