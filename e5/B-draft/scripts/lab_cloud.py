@@ -123,7 +123,8 @@ def main(argv=None):
         log = '\n'.join((iteration / 'build' / n).read_text(encoding='utf-8', errors='replace') for n in ('stdout.log', 'stderr.log'))
         (iteration / 'build-retry.log').write_text(log, encoding='utf-8')
         (iteration / 'result-retry.json').write_text(json.dumps({'build_exit_code': code}), encoding='utf-8')
-        from services.draft.draft.smoke import _find_make_not_found
+        sys.path.insert(0, str(ROOT / 'services/draft'))
+        from draft.smoke import _find_make_not_found
         if code in (0, 124) or _find_make_not_found(log.splitlines()) is None:
             print('Baseline did not reach the expected missing-make error. Preserve logs and fix infrastructure.')
             return 1

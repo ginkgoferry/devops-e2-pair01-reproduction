@@ -53,4 +53,6 @@ python3 scripts/secret_scan.py . --history
 
 来源为老师10月28日GitHub统一包 `07_实验包/E5E7/B-draft`。保留本组E4的冒烟误判修复、超时、扫描、资源适配及执行链路回归。默认内存阈值使用新版4 GiB；course.py支持显式低配doctor参数，输出保留源码溯源。提示生成改为每类3个候选，并拒绝伪造错误字符串及超时输入。
 
+初始样例的Docker Hub直连在服务器超时，已改为镜像站同一digest。教师原候选保存在 `fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile`，镜像路径改动及哈希见同目录 `provenance.json`；模型候选必须沿用本次实际初始FROM。
+
 参考包随附的E6/E7代码保持教学来源，尚未在本次执行或验收。E7 workflow保存为 `course-support/ci/*.template`，本周不启用CI与分支门禁。

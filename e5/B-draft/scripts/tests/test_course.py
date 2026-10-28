@@ -1,5 +1,7 @@
 """E5提示完整性、错误判定和个人入口回归。"""
 import json
+import importlib.util
+from unittest.mock import patch
 from pathlib import Path
 import shutil
 import subprocess
@@ -56,7 +58,7 @@ class PromptTests(unittest.TestCase):
 class StudentEntryTests(unittest.TestCase):
     def test_student_image_policy_and_exit_status_are_forwarded(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             (root / 'scripts').mkdir()
             shutil.copy(BASE / 'scripts/course.py', root / 'scripts/course.py')
             (root / 'scripts/lab_cloud.py').write_text('import sys\nprint(repr(sys.argv[1:]))\nraise SystemExit(17)\n')
@@ -71,6 +73,41 @@ class StudentEntryTests(unittest.TestCase):
             bad = subprocess.run([sys.executable, str(root / 'scripts/course.py'), 'e5',
                                   '--min-mem-gib', '1.5'],cwd=root,capture_output=True,text=True)
             self.assertEqual(bad.returncode,2)
+
+
+class E5EntryTests(unittest.TestCase):
+    def test_real_shell_error_reaches_prompt_generation_from_script_directory(self):
+        spec = importlib.util.spec_from_file_location('course_lab', BASE / 'scripts/lab_cloud.py')
+        lab = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(lab)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            for name in ['scripts', 'services/draft/draft', 'fixtures/draft', 'fixtures/ci-candidates']:
+                (root / name).mkdir(parents=True)
+            for name in ['smoke.py', '__init__.py']:
+                shutil.copy(BASE / 'services/draft/draft' / name, root / 'services/draft/draft' / name)
+            shutil.copy(BASE / 'scripts/prepare_e5_prompts.py', root / 'scripts/prepare_e5_prompts.py')
+            (root / 'fixtures/draft/README.md').write_text('sample readme')
+            (root / 'fixtures/draft/Dockerfile.broken').write_text('FROM original\nRUN make\n')
+            (root / 'fixtures/ci-candidates/DeepSeek-E5.Dockerfile').write_text('FROM pinned\n')
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            for key, value in [('user.name', '241051006'), ('user.email', '241051006@localhost')]:
+                subprocess.run(['git', 'config', key, value], cwd=root, check=True)
+            subprocess.run(['git', 'add', '.'], cwd=root, check=True)
+            subprocess.run(['git', 'commit', '-qm', 'fixture'], cwd=root, check=True)
+
+            def fake_execute(command, folder, timeout=1800):
+                folder.mkdir(parents=True)
+                if command[:2] == ['docker', 'build']:
+                    (folder / 'stdout.log').write_text('')
+                    (folder / 'stderr.log').write_text('#8 0.1 /bin/sh: 1: make: not found\n')
+                    return 1
+                return 0
+
+            with patch.object(lab, 'ROOT', root), patch.object(lab, 'execute', fake_execute), patch.object(lab.sys, 'platform', 'linux'):
+                self.assertEqual(lab.main(['e5', '--out', 'work/e5']), 0)
+            prompt = root / 'work/e5/iter-01/prompt-error-driven.txt'
+            self.assertIn('exactly three numbered candidate', prompt.read_text())
 
 
 if __name__ == '__main__':
