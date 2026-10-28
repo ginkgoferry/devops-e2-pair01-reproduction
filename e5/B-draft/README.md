@@ -1,0 +1,58 @@
+# E5 B组：DRAFT复现入口
+
+从仓库根目录进入 `e5/B-draft/` 执行。E4原目录与证据保留，A组文件不变。
+
+## 个人准备
+
+在自己的服务器克隆中拉取组长发布的共同版本，仓库内设置身份：
+
+```bash
+git config --local user.name <本人学号>
+git config --local user.email <本人邮箱>
+cd e5/B-draft
+python3 scripts/course.py doctor --out work/doctor-default-01
+```
+
+新版默认最低可见内存4 GiB；现有2 GB实例约可见1.7 GiB，默认检查会失败。
+经组长确认，本次暂以显式低配参数试跑，不代表满足默认资源验收：
+
+```bash
+python3 scripts/course.py doctor --min-mem-gib 1.5 --out work/doctor-lowmem-01
+python3 scripts/course.py build --out work/build-01 --build-timeout 1200
+```
+
+每次使用新输出目录。doctor保存真实资源及适配参数；各阶段保存 `source.json`、`source-commit.txt`、`invocation.json` 和命令/退出码。构建标签为 `course1027-draft:<学号>`，三人错峰构建。
+
+参考包原服务测试24项，保留本组15项CLI/冒烟回归替换原3项，合计36项。预期容器内 `36 passed`。脚本回归另运行：
+
+```bash
+python3 -m unittest discover -s scripts/tests -v
+```
+
+## E5实验
+
+成员1采集初始失败并共享两类提示：
+
+```bash
+python3 scripts/course.py e5 --out work/e5-01 --build-timeout 1200
+```
+
+采集成功退出0；内部docker build预期退出1，真实日志含shell报告的make缺失。两类提示各请求3个候选，分别使用新对话，保存完整提示、原始回复和来源；包内DeepSeek候选仅为已记录的教学参考，不能记作本人生成。
+
+各自手工构建候选，使用本次 `work/e5-01/project` 作为上下文，随后按镜像ID、`--network none`验证退出0且输出 `hello E3`。具体命令及验收按老师《E5 B组操作手册》，分工见仓库根目录 `B_GROUP_ASSIGNMENT.md`。
+
+个人报告放在 `docs/<学号>/e5-b.md`，采用 `course-support/templates/` 内模板，注明SHA、输入、来源、选择、人工修改、镜像ID、命令、结果及服务器证据路径。`work/`不提交Git，另行备份。
+
+提交前检查整个仓库与历史（需要扫描镜像时加 `--image course1027-draft:<学号>`）：
+
+```bash
+python3 scripts/secret_scan.py . --history
+```
+
+## 接入说明
+
+来源为老师10月28日GitHub统一包 `07_实验包/E5E7/B-draft`。保留本组E4的冒烟误判修复、超时、扫描、资源适配及执行链路回归。默认内存阈值使用新版4 GiB；course.py支持显式低配doctor参数，输出保留源码溯源。提示生成改为每类3个候选，并拒绝伪造错误字符串及超时输入。
+
+初始样例的Docker Hub直连在服务器超时，已改为镜像站同一digest。教师原候选保存在 `fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile`，镜像路径改动及哈希见同目录 `provenance.json`；模型候选必须沿用本次实际初始FROM。
+
+参考包随附的E6/E7代码保持教学来源，尚未在本次执行或验收。E7 workflow保存为 `course-support/ci/*.template`，本周不启用CI与分支门禁。

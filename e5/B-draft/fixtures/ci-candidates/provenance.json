@@ -1,0 +1,15 @@
+{
+  "candidate_file": "DeepSeek-E5.Dockerfile",
+  "sha256": "1f94ff0d4cd38463a1a192aa9dd9426ebf848e1793055318052aef156296de5e",
+  "provider": "DeepSeek",
+  "acquisition": "Manual transfer of E5 error-driven prompt; no API call in CI",
+  "model_version": "Not recorded",
+  "selection": "E5 candidate 1; teaching selection normalized line continuations",
+  "source_evidence": "E5-B/e5-b-XsZXMk/iter-02/Dockerfile",
+  "scope": "Recorded teaching fixture, not a new model generation result",
+  "original_candidate_file": "DeepSeek-E5.original.Dockerfile",
+  "original_sha256": "ede21b0fab394071641526e2fccefc41565efb00de6fb54d9d5b906aebeb535d",
+  "manual_changes": [
+    "2026-10-28: prepend m.daocloud.io/docker.io/library/ to FROM registry path after Docker Hub connection timeout; digest unchanged. Original teacher candidate retained separately."
+  ]
+}
