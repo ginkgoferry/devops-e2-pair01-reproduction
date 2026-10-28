@@ -112,3 +112,7 @@ make MIN_MEM_GIB=1.5 all
 ## E4：A组容器验证补强（2026-10-21）
 
 A组工程入口为 [e4/A-buildchecker/README.md](e4/A-buildchecker/README.md)，作业材料索引见 [A_GROUP_E4_SUBMISSION.md](A_GROUP_E4_SUBMISSION.md)。新增实际运行约束核验、暂存区与日志扫描、证据汇总及比较工具。本机Docker验证和课程服务器/成员独立复跑分别记录，最新进展见A组验证记录。
+
+## E5 B组准备
+
+B组DRAFT后续入口见 [e5/B-draft/README.md](e5/B-draft/README.md)，10月29日至11月2日分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)。E4原成果保留；当前新增的是E5参考环境准备，不表示候选实验已完成。
