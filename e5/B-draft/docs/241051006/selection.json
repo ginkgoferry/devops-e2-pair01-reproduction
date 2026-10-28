@@ -1,0 +1,23 @@
+{
+  "status": "PENDING_MEMBER_DELIVERY",
+  "reviewer": "241051006",
+  "baseline_source_sha": null,
+  "baseline_dockerfile": null,
+  "baseline_project": null,
+  "initial_failure_log": null,
+  "groups": {
+    "error": {"owner": "241250099", "prompt": null, "provider": null, "model_version": null, "date": null, "raw_response": null, "candidates": []},
+    "context": {"owner": "241250096", "prompt": null, "provider": null, "model_version": null, "date": null, "raw_response": null, "candidates": []}
+  },
+  "R1": {"status": "PENDING", "attempt_history": null, "previously_built_normalized_sha256": []},
+  "R2": {"status": "PENDING", "normalization": "strip blank/comment lines, fold backslash continuations, collapse whitespace; preserve case/order", "error_review_json": null, "context_review_json": null},
+  "R3": {"status": "PENDING", "keyword": "make", "evidence": null},
+  "R4": {"status": "PENDING", "needed": null, "prompt": null, "raw_response": null, "reason": null},
+  "selected_candidate": null,
+  "selected_sha256": null,
+  "selection_reason": null,
+  "manual_changes": [],
+  "leader_build_evidence": null,
+  "leader_verify_evidence": null,
+  "member2_final_review": null
+}

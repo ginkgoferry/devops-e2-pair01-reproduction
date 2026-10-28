@@ -56,3 +56,25 @@ python3 scripts/secret_scan.py . --history
 初始样例的Docker Hub直连在服务器超时，已改为镜像站同一digest。教师原候选保存在 `fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile`，镜像路径改动及哈希见同目录 `provenance.json`；模型候选必须沿用本次实际初始FROM。
 
 参考包随附的E6/E7代码保持教学来源，尚未在本次执行或验收。E7 workflow保存为 `course-support/ci/*.template`，本周不启用CI与分支门禁。
+
+## 组长评审与手工复建
+
+正式候选到齐后，填 `docs/241051006/selection.json`。每类3个候选分别运行只读比较，例如：
+
+```bash
+python3 scripts/review_e5_candidates.py --baseline work/e5-01/iter-01/Dockerfile \
+  --candidate work/error-01/Dockerfile --candidate work/error-02/Dockerfile \
+  --candidate work/error-03/Dockerfile --out work/error-review-01.json
+```
+
+R1已有构建记录时，逐项追加 `--built-normalized-sha256`。R2分组、R3额外指令命中和build-essential提示只作为人工选择依据；R4需要另存模型回复。模型来源、原始回复与成员运行日志按报告逐项人工核对。
+
+确定候选及项目副本后，可分别执行以下单次留证命令，代替手工重定向日志；它们不选择候选、不调用模型、不执行迭代修复：
+
+```bash
+python3 scripts/manual_e5.py build --candidate "$CANDIDATE_FILE" \
+  --project "$PROJECT_DIR" --out work/leader-build-01 --timeout 1200
+python3 scripts/manual_e5.py verify --build work/leader-build-01 --out work/leader-verify-01
+```
+
+先确认build成功再执行verify。每次使用新目录；工具保存输入副本、哈希、命令、退出码及源码记录，并按本次镜像ID验证hello E3。组长报告见 `docs/241051006/e5-b.md`；正式结果与教师候选预演分别记录。
