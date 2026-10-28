@@ -6,13 +6,58 @@
   "baseline_project": null,
   "initial_failure_log": null,
   "groups": {
-    "error": {"owner": "241250099", "prompt": null, "provider": null, "model_version": null, "date": null, "raw_response": null, "candidates": []},
-    "context": {"owner": "241250096", "prompt": null, "provider": null, "model_version": null, "date": null, "raw_response": null, "candidates": []}
+    "error": {
+      "owner": "241250099",
+      "prompt": null,
+      "provider": null,
+      "model_version": null,
+      "date": null,
+      "raw_response": null,
+      "candidates": []
+    },
+    "context": {
+      "owner": "241250096",
+      "prompt": null,
+      "provider": null,
+      "model_version": null,
+      "date": null,
+      "raw_response": null,
+      "candidates": []
+    }
   },
-  "R1": {"status": "PENDING", "attempt_history": null, "previously_built_normalized_sha256": []},
-  "R2": {"status": "PENDING", "normalization": "strip blank/comment lines, fold backslash continuations, collapse whitespace; preserve case/order", "error_review_json": null, "context_review_json": null},
-  "R3": {"status": "PENDING", "keyword": "make", "evidence": null},
-  "R4": {"status": "PENDING", "needed": null, "prompt": null, "raw_response": null, "reason": null},
+  "R1": {
+    "status": "PENDING",
+    "attempt_history": null,
+    "previously_built_normalized_sha256": [],
+    "known_rehearsal_attempts": [
+      {
+        "scope": "teacher recorded candidate rehearsal, not a member model response",
+        "code_sha": "bffe6b90265c8317a88afa8d6d495fda6d215248",
+        "candidate_sha256": "96b25e7e55ebc165a7c7154471785732cc43308d420becec64100e7a4fb69c4d",
+        "normalized_sha256": "872541f388ce162798b6685b4282f245b02ff94059b2ffeb23504d2c2aa77cbe",
+        "image_id": "sha256:c780713e7daec4a2e06bc5e8cae82e31697845fa1385983bee3baf7d116f5f57",
+        "evidence": "/home/s241051006/241051006/e5-leader-verification-20261028/e5/B-draft/work/leader-rehearsal-20261028"
+      }
+    ]
+  },
+  "R2": {
+    "status": "PENDING",
+    "normalization": "strip blank/comment lines, fold backslash continuations, collapse whitespace; preserve case/order",
+    "error_review_json": null,
+    "context_review_json": null
+  },
+  "R3": {
+    "status": "PENDING",
+    "keyword": "make",
+    "evidence": null
+  },
+  "R4": {
+    "status": "PENDING",
+    "needed": null,
+    "prompt": null,
+    "raw_response": null,
+    "reason": null
+  },
   "selected_candidate": null,
   "selected_sha256": null,
   "selection_reason": null,

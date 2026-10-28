@@ -37,4 +37,24 @@
 
 ## 组长预演
 
-待在服务器使用明确标记的教师参考候选验证留证工具，结果只记为预演，不填入上方正式验收表。
+2026年10月28日预演通过，代码SHA为`bffe6b90265c8317a88afa8d6d495fda6d215248`；后续报告提交另记，不冒充实测代码SHA。
+
+- 服务器克隆：`/home/s241051006/241051006/e5-leader-verification-20261028`。
+- 证据目录：上述克隆的`e5/B-draft/work/leader-rehearsal-20261028/`。
+- 本地备份：`Reproduction/server-access/preparation-evidence/e5-leader-verification-20261028/`。
+- 来源：教师已记录DeepSeek候选，未新调用模型；仅将候选Debian源切换至清华源，FROM digest和项目指令不变，原文及修改保存在证据目录。
+
+| 检查 | 结果 | 证据目录内路径 |
+|---|---|---|
+| 脚本回归与低配环境 | 30项通过；显式1.5 GiB配置通过 | runner-tests.log、doctor/env.json |
+| 输入与构建 | 保存候选/项目副本及哈希，构建退出0，约330秒 | rehearsal-source.json、build/inputs.json、build/build/ |
+| 镜像与运行 | 按同一镜像ID运行，退出0，stdout为hello E3 | build/result.json、verify/result.json、verify/verify/ |
+| 扫描与版本 | 仓库、历史及镜像扫描通过，工作区干净 | scan.log、各阶段source.json、status.log |
+
+镜像ID：`sha256:c780713e7daec4a2e06bc5e8cae82e31697845fa1385983bee3baf7d116f5f57`。
+候选SHA256：`96b25e7e55ebc165a7c7154471785732cc43308d420becec64100e7a4fb69c4d`。
+已交叉核对源码SHA、原始输入哈希、构建与运行的镜像ID及输出。本地服务36项及原有E2契约检查通过。
+
+该结果只证明组长记录与复建流程可运行，不填入正式候选验收表。预演候选哈希保存在selection.json的已知历史中，正式R1评审时一并核对。
+
+当前无法继续的步骤：远端尚无成员1、成员2的E5正式分支或PR，缺少两类候选、原始回复、来源及本人构建/运行证据。因此最终候选选择、正式独立复建和成员2最终复核保持PENDING。
