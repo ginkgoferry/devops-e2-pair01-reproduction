@@ -78,3 +78,5 @@ python3 scripts/manual_e5.py verify --build work/leader-build-01 --out work/lead
 ```
 
 先确认build成功再执行verify。每次使用新目录；工具保存输入副本、哈希、命令、退出码及源码记录，并按本次镜像ID验证hello E3。组长报告见 `docs/241051006/e5-b.md`；正式结果与教师候选预演分别记录。
+
+最终方案、完整复跑命令及归档入口见仓库根目录 [E5_SUBMISSION.md](../../E5_SUBMISSION.md)，正式实测源码为5488041；原准备与预演记录仅作历史留存。

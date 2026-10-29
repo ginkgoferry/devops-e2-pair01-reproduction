@@ -1,5 +1,5 @@
 {
-  "status": "FINAL_INPUTS_FROZEN_AWAITING_LEADER_RUN",
+  "status": "COMPLETED_WITH_DECLARED_DIFFERENCES",
   "reviewer": "241051006",
   "baseline_source_sha": "c748d44cca845c25355517b27f319c1e68e54321",
   "baseline_dockerfile": "docs/241051006/final-inputs/initial.Dockerfile",
@@ -87,7 +87,18 @@
     "Member1 recorded digest completion with retained origin uncertainty",
     "Member1 Huawei Debian source adaptation; leader copies final bytes unchanged"
   ],
-  "leader_build_evidence": null,
-  "leader_verify_evidence": null,
-  "member2_final_review": null
+  "leader_build_evidence": "/home/s241051006/241051006/e5-final-20261029/e5/B-draft/work/final-acceptance-20261029/final-build",
+  "leader_verify_evidence": "/home/s241051006/241051006/e5-final-20261029/e5/B-draft/work/final-acceptance-20261029/final-verify",
+  "member2_final_review": {
+    "status": "PASS_TECHNICAL_RECHECK",
+    "code_sha": "54880419bcd6c760085a4c3c7d3de01dfb28ef09",
+    "account": "s241250096",
+    "executor": "Codex automation authorized by group leader; not a member2 personal attestation",
+    "personal_attestation": false,
+    "image_id": "sha256:a6985f873b737981875748bec91dbc5932faabe826acce0c26443cd8ebf1664d",
+    "evidence": "/home/s241250096/241250096/e5-final-review-20261029/e5/B-draft/work/final-review-20261029"
+  },
+  "acceptance_code_sha": "54880419bcd6c760085a4c3c7d3de01dfb28ef09",
+  "final_image_id": "sha256:a6985f873b737981875748bec91dbc5932faabe826acce0c26443cd8ebf1664d",
+  "archive": "B01-E5-20261029.tar.gz; source and all member/final evidence, no credentials"
 }
