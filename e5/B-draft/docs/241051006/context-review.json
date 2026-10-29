@@ -1,0 +1,71 @@
+{
+  "normalization": "Teacher instructions(): strip blank/comment lines, fold backslash continuations, collapse whitespace; case and instruction order unchanged.",
+  "built_normalized_sha256": [
+    "93293de0373f0853c85d83fbe552547d61ec8245209751c3d3898a2625cd6646"
+  ],
+  "candidates": [
+    {
+      "file": "docs/241250096/context-candidates/Dockerfile.context-draft-01",
+      "sha256": "3a18171222c6095f5af1c4d6ebc5e9ee14674cf9a2e5f8be673453845c28eb6e",
+      "normalized_sha256": "3ac042d31719658f1c49830dde39ec24e09a8d94501584b90b2c27382fff3b29",
+      "same_from": true,
+      "project_instructions_preserved": true,
+      "r1_previously_built": false,
+      "r3_keyword": "make",
+      "r3_added_instruction_matches": [],
+      "dependency_hint_build_essential": true
+    },
+    {
+      "file": "docs/241250096/context-candidates/Dockerfile.context-draft-02",
+      "sha256": "6d7f5aa4486ac581c557a63382e98d4c969e5768c8e13f74cd7d7516881bc353",
+      "normalized_sha256": "190759392e993376c9777c2d8a43cf6daedfbb97fb91704a0544329ee8d239be",
+      "same_from": true,
+      "project_instructions_preserved": true,
+      "r1_previously_built": false,
+      "r3_keyword": "make",
+      "r3_added_instruction_matches": [
+        4
+      ],
+      "dependency_hint_build_essential": false
+    },
+    {
+      "file": "docs/241250096/context-candidates/Dockerfile.context-draft-03",
+      "sha256": "7ff7846c1aa557930c5408a2b1a4d514a87169bec5fd5dbbc882167c365e2772",
+      "normalized_sha256": "56f75ffc563f589d0676054650cbaacc7114ca81add80c32683f231cccdefa19",
+      "same_from": true,
+      "project_instructions_preserved": true,
+      "r1_previously_built": false,
+      "r3_keyword": "make",
+      "r3_added_instruction_matches": [
+        4
+      ],
+      "dependency_hint_build_essential": false
+    }
+  ],
+  "r2_eligible_groups": [
+    {
+      "normalized_sha256": "3ac042d31719658f1c49830dde39ec24e09a8d94501584b90b2c27382fff3b29",
+      "files": [
+        "docs/241250096/context-candidates/Dockerfile.context-draft-01"
+      ],
+      "count": 1
+    },
+    {
+      "normalized_sha256": "190759392e993376c9777c2d8a43cf6daedfbb97fb91704a0544329ee8d239be",
+      "files": [
+        "docs/241250096/context-candidates/Dockerfile.context-draft-02"
+      ],
+      "count": 1
+    },
+    {
+      "normalized_sha256": "56f75ffc563f589d0676054650cbaacc7114ca81add80c32683f231cccdefa19",
+      "files": [
+        "docs/241250096/context-candidates/Dockerfile.context-draft-03"
+      ],
+      "count": 1
+    }
+  ],
+  "status": "HUMAN_REVIEW_REQUIRED",
+  "selected_candidate": null,
+  "note": "R1 history must include all prior attempts. Record R1-R4 decisions manually; build-essential is a dependency hint, not an exact make keyword match. Text checks do not prove build or behavior."
+}
