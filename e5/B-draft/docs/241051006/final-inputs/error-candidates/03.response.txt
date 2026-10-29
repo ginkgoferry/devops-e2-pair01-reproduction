@@ -1,0 +1,16 @@
+以下是根据构建日志修复后的 Dockerfile。日志显示基础镜像 `python:3.13-slim` 中缺少 `make`，所以需要在 `RUN make` 之前安装 build-essential（提供 make 和 gcc 等编译工具）。
+
+```dockerfile
+FROM m.daocloud.io/docker.io/library/python:3.13-slim@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f
+WORKDIR /work
+COPY main.c Makefile ./
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
+RUN make
+CMD ["./hello"]
+```
+
+说明：
+- 保留了原始固定的 `FROM` 镜像和 digest。
+- 保留了项目文件 `main.c`、`Makefile`，`WORKDIR /work`，构建命令 `make` 和最终程序命令 `./hello`。
+- 新增 `apt-get install build-essential` 来提供 `make`（以及 C 编译所需的 gcc 等），解决日志中 `make: not found`（exit code 127）的问题。
+- 清理 apt 缓存以减小镜像体积，未绕过构建或替换程序。

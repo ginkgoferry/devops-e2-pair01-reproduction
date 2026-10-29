@@ -1,0 +1,4 @@
+
+# Preserve original E5 model prompts, including whitespace in copied build logs.
+e5/B-draft/docs/241051006/final-inputs/error-prompt.txt -whitespace
+e5/B-draft/docs/241051006/final-inputs/context-prompt.txt -whitespace

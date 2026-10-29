@@ -1,0 +1,16 @@
+以下是根据构建日志修复后的完整 Dockerfile。失败原因是 `python:3.13-slim` 镜像中没有 `make`，因此需要安装 `build-essential`（提供 `make` 和 C 编译器）。
+
+```dockerfile
+FROM m.daocloud.io/docker.io/library/python:3.13-slim@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f
+
+WORKDIR /work
+
+COPY main.c Makefile ./
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential \
+    && rm -rf /var/lib/apt/lists/* \
+    && make
+
+CMD ["./hello"]
+```

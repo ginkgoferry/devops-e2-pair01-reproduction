@@ -1,34 +1,52 @@
 {
-  "status": "PENDING_MEMBER_DELIVERY",
+  "status": "FINAL_INPUTS_FROZEN_AWAITING_LEADER_RUN",
   "reviewer": "241051006",
-  "baseline_source_sha": null,
-  "baseline_dockerfile": null,
-  "baseline_project": null,
-  "initial_failure_log": null,
+  "baseline_source_sha": "c748d44cca845c25355517b27f319c1e68e54321",
+  "baseline_dockerfile": "docs/241051006/final-inputs/initial.Dockerfile",
+  "baseline_project": "docs/241051006/final-inputs/project",
+  "initial_failure_log": "/home/s241250099/241250099/e5-member1-20261028/e5/B-draft/work/e5-01/iter-01/build-retry.log",
   "groups": {
     "error": {
       "owner": "241250099",
-      "prompt": null,
-      "provider": null,
-      "model_version": null,
-      "date": null,
-      "raw_response": null,
-      "candidates": []
+      "prompt": "docs/241051006/final-inputs/error-prompt.txt",
+      "provider": "DeepSeek web chat",
+      "model_version": "not displayed / unknown",
+      "date": "2026-10-28",
+      "raw_response": "docs/241051006/final-inputs/error-candidates/*.response.txt",
+      "candidates": [
+        "docs/241051006/final-inputs/error-candidates/01.Dockerfile",
+        "docs/241051006/final-inputs/error-candidates/02.Dockerfile",
+        "docs/241051006/final-inputs/error-candidates/03.Dockerfile"
+      ],
+      "member_commit": "6756fe2ac58ef46c8a473d82a2b1a1ae6b49caab",
+      "selected_by_member": "02",
+      "selection": "R2: candidate02 and03 are byte-identical",
+      "digest_origin_note": "Member1 digest-origin uncertainty retained and accepted by leader on 2026-10-29"
     },
     "context": {
       "owner": "241250096",
-      "prompt": null,
-      "provider": null,
-      "model_version": null,
-      "date": null,
-      "raw_response": null,
-      "candidates": []
+      "prompt": "docs/241051006/final-inputs/context-prompt.txt",
+      "provider": "OpenAI Codex coding agent",
+      "model_version": "current session / unspecified",
+      "date": "2026-10-28",
+      "raw_response": "docs/241250096/context-candidates/model-response-codex-self-generated.txt",
+      "candidates": [
+        "docs/241250096/context-candidates/Dockerfile.context-draft-01",
+        "docs/241250096/context-candidates/Dockerfile.context-draft-02",
+        "docs/241250096/context-candidates/Dockerfile.context-draft-03"
+      ],
+      "member_commit": "15fd7f6835d5cf30ccfe6010817ff7db524e6bf1",
+      "selected_by_member": "01",
+      "selection": "manual engineering choice, not unique R3 result; R4 not performed",
+      "details": "docs/241250096/context-selection.json"
     }
   },
   "R1": {
-    "status": "PENDING",
-    "attempt_history": null,
-    "previously_built_normalized_sha256": [],
+    "status": "DOCUMENTED_PER_EXPERIMENT",
+    "attempt_history": "Member reports, candidate histories and original build logs; failed/timeout attempts retained",
+    "previously_built_normalized_sha256": [
+      "93293de0373f0853c85d83fbe552547d61ec8245209751c3d3898a2625cd6646"
+    ],
     "known_rehearsal_attempts": [
       {
         "scope": "teacher recorded candidate rehearsal, not a member model response",
@@ -38,30 +56,37 @@
         "image_id": "sha256:c780713e7daec4a2e06bc5e8cae82e31697845fa1385983bee3baf7d116f5f57",
         "evidence": "/home/s241051006/241051006/e5-leader-verification-20261028/e5/B-draft/work/leader-rehearsal-20261028"
       }
-    ]
+    ],
+    "scope_note": "R1 applies to candidate generation/selection inside each repair experiment. Final independent acceptance intentionally rebuilds already-selected known candidates; it is not another repair iteration."
   },
   "R2": {
-    "status": "PENDING",
+    "status": "ERROR_MAJORITY_CONTEXT_NO_MAJORITY",
     "normalization": "strip blank/comment lines, fold backslash continuations, collapse whitespace; preserve case/order",
-    "error_review_json": null,
-    "context_review_json": null
+    "error_review_json": "docs/241051006/error-review.json",
+    "context_review_json": "docs/241051006/context-review.json"
   },
   "R3": {
-    "status": "PENDING",
+    "status": "ERROR_NOT_NEEDED_AFTER_R2_CONTEXT_NOT_UNIQUE",
     "keyword": "make",
-    "evidence": null
+    "evidence": "Both selected solutions install build-essential; context candidate03 is also plausible. See per-track records."
   },
   "R4": {
-    "status": "PENDING",
-    "needed": null,
+    "status": "ERROR_NOT_REQUIRED_CONTEXT_NOT_PERFORMED_DECLARED_DIFFERENCE",
+    "needed": {
+      "error": false,
+      "context": "not uniquely resolved by R3"
+    },
     "prompt": null,
     "raw_response": null,
-    "reason": null
+    "reason": "Error-driven R2 determines candidate02. Context manual preference and omitted R4 are explicitly preserved; no retrospective model decision is invented."
   },
-  "selected_candidate": null,
-  "selected_sha256": null,
-  "selection_reason": null,
-  "manual_changes": [],
+  "selected_candidate": "docs/241051006/final-inputs/selected.Dockerfile",
+  "selected_sha256": "10d91d7f4e7da233711c19da1492a71380ca86384f3df8cec0c09a0333e9463d",
+  "selection_reason": "Adopt error-driven candidate02 with member1 recorded Huawei mirror adaptation: R2 has actual agreement of candidates02/03, exact inputs and a successful image are traceable, and both tracks have passed behavior checks. This is the group acceptance choice, not a new paper repair iteration; no claim of source-mirror or prompt superiority.",
+  "manual_changes": [
+    "Member1 recorded digest completion with retained origin uncertainty",
+    "Member1 Huawei Debian source adaptation; leader copies final bytes unchanged"
+  ],
   "leader_build_evidence": null,
   "leader_verify_evidence": null,
   "member2_final_review": null

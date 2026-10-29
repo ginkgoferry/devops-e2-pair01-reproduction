@@ -1,0 +1,29 @@
+{
+  "scope": "Frozen final E5 inputs; member original logs backed up separately",
+  "error_member_commit": "6756fe2ac58ef46c8a473d82a2b1a1ae6b49caab",
+  "context_member_commit": "15fd7f6835d5cf30ccfe6010817ff7db524e6bf1",
+  "selected_source": "member1 work/selected-candidate-02/Dockerfile.final",
+  "selected_sha256": "10d91d7f4e7da233711c19da1492a71380ca86384f3df8cec0c09a0333e9463d",
+  "files": {
+    "context-prompt.txt": "efe960e071719aa9f34d6917ff64d3288a2f7be171c0d8ca187648d85a082041",
+    "error-candidates/01.Dockerfile": "a7fd96e0ac7066ed91f8f85708a337eb0d4c0f92d2ceb2c3f0ce92cef16bcac4",
+    "error-candidates/01.response.txt": "dfaefcf4f13de74691617e1e2691c41bc3c81ce081e1851a466c938a5390a429",
+    "error-candidates/02.Dockerfile": "6d2d4e5195617b2b6354ed7b54910feb47c91b394a714e47dd4de25bb3e57167",
+    "error-candidates/02.response.txt": "99776d526a8af6ba9c36c192882159e3205a9978a938bac42fd410eea4274e15",
+    "error-candidates/03.Dockerfile": "6d2d4e5195617b2b6354ed7b54910feb47c91b394a714e47dd4de25bb3e57167",
+    "error-candidates/03.response.txt": "8c87278a9634573004accbe6a9bd32a73a1e889e194b93546c167e9af771938b",
+    "error-prompt.txt": "48269e0982ac75813dbe0700235e888aa8e810648d39cafd1752971e7965b89d",
+    "initial.Dockerfile": "7fca75bcce08b0b55b94b494fd7bfd50e5887f3f0fbb3d1e78ed2b817b1bd70a",
+    "project/.dockerignore": "4e2d01841cd05ae77ebcac6d7ed12f277fc7ab86506a5eb0186d2b7600e6487c",
+    "project/Dockerfile.broken": "c8f44a699752cab0a61c4eefba44ff483f50481bed88293b89ca2ace505b6307",
+    "project/Makefile": "7ed3f5b85a10827cf4c177ee9fa9855b1c70166b5339e5da8e81f4decee74cc3",
+    "project/README.md": "706f5780103451757caa6327b11159989d0bbcd80688405a25e5f15eaa57c011",
+    "project/main.c": "05f3bcbf50c51513eb01dd78b3a9a4ae0a01115140fed7d1030cc47451807bc1",
+    "selected.Dockerfile": "10d91d7f4e7da233711c19da1492a71380ca86384f3df8cec0c09a0333e9463d"
+  },
+  "limitations": [
+    "Member1 digest-origin uncertainty retained and accepted by leader on 2026-10-29",
+    "Context candidates generated in one Codex session; manual selection, R4 not performed",
+    "Different model and interaction settings: no causal claim about context advantage"
+  ]
+}

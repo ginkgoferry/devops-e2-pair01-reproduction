@@ -1,0 +1,20 @@
+根据构建日志，失败原因是 `make` 命令不存在（exit code 127）。基础镜像是 `python:3.13-slim`，这是一个 Debian slim 镜像，需要安装 `build-essential`（提供 gcc、make 等编译 C 程序所需的工具）。
+
+以下修复后的 Dockerfile：
+
+```dockerfile
+FROM m.daocloud.io/docker.io/library/python:3.13-slim@sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5678c2f
+WORKDIR /work
+COPY main.c Makefile ./
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
+RUN make
+CMD ["./hello"]
+```
+
+说明：
+- 保留了原始固定的 `FROM` 镜像及 digest。
+- 保留了 `WORKDIR /work`、`COPY main.c Makefile ./`、`RUN make` 和 `CMD ["./hello"]`。
+- 新增安装 `build-essential`，它包含 `make`、`gcc` 以及编译 C 程序所需的标准库头文件，解决 `make: not found` 问题；同时清理 apt 缓存以减小镜像体积。
+- 未绕过构建、未抑制失败、未替换程序输出。
+
+如果 `main.c` 只依赖 `gcc` 和 `make`，也可以更精简地只安装 `make gcc libc6-dev`，但 `build-essential` 更稳妥。
