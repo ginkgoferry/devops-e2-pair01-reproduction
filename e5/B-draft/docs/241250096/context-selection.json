@@ -2,7 +2,7 @@
   "status": "COMPLETED_WITH_USER_AUTHORIZED_CODEX_SELF_GENERATION",
   "owner": "241250096",
   "track": "context-driven",
-  "code_sha": "ff0f17c7ffca0e909edad4c29afda6a802133139",
+  "code_sha": "5c981363a9f23a62afc49a121d5bd56090b1c3e4",
   "date": "2026-10-28",
   "prompt_path": "/home/s241250096/241250096/research-repo/e5/B-draft/work/e5-01-member2/iter-01/prompt-context-driven.txt",
   "prompt_sha256": "efe960e071719aa9f34d6917ff64d3288a2f7be171c0d8ca187648d85a082041",
@@ -10,7 +10,9 @@
     "status": "user_authorized_self_generation",
     "provider": "OpenAI Codex coding agent",
     "model_version": "Codex current session",
-    "raw_response_paths": ["docs/241250096/context-candidates/model-response-codex-self-generated.txt"],
+    "raw_response_paths": [
+      "docs/241250096/context-candidates/model-response-codex-self-generated.txt"
+    ],
     "reason": "The user explicitly authorized Codex to generate the three candidates after the external model channel was unavailable. This is one Codex generation, not three independent model conversations."
   },
   "baseline": {
@@ -41,28 +43,42 @@
     }
   ],
   "r1": {
-    "status": "passed_for_selected_candidate",
-    "previously_built_normalized_sha256": [],
-    "reason": "No member2 candidate had completed a successful build before this attempt."
+    "status": "selected_r2_hash_not_previously_attempted",
+    "previously_built_normalized_sha256": [
+      "93293de0373f0853c85d83fbe552547d61ec8245209751c3d3898a2625cd6646"
+    ],
+    "reason": "Include failed attempts: the original candidate timed out with exit 124. The mirror-adjusted r2 candidate has a different normalized hash. The raw r2 review had an empty history; this record corrects that omission."
   },
   "r2": {
     "status": "no_majority",
     "normalization": "strip blank/comment lines, fold backslash continuations, collapse whitespace; preserve case/order",
-    "review_path": "/home/s241250096/241250096/research-repo/e5/B-draft/work/context-review-member2-20261028.json"
+    "review_path": "/home/s241250096/241250096/research-repo/e5/B-draft/work/context-review-member2-20261028-r2.json"
   },
   "r3": {
-    "status": "selected_and_verified",
+    "status": "manual_engineering_selection_not_unique_r3_result",
     "keyword": "make",
     "selected_for_attempt": "context-draft-01",
-    "reason": "It directly installs build-essential, uses an accessible Debian mirror, and preserves the project build and run commands."
+    "reason": "Candidate 1 installs build-essential (make and the C toolchain needed by Makefile cc) and switches to the Tsinghua mirror after the default source stalled. Candidate 2 uses the default source; candidate 3 uses the same mirror and explicitly installs make gcc libc6-dev, so it is also plausible. The preference for the dependency metapackage is an engineering judgment, not proof that candidate 1 is superior or a unique R3 result.",
+    "literal_keyword_matches": {
+      "context-draft-01": false,
+      "context-draft-02": true,
+      "context-draft-03": true
+    }
   },
   "r4": {
-    "status": "not_triggered",
-    "reason": "The engineering drafts were distinguishable by R3; no model tie-break response exists."
+    "status": "not_performed_protocol_deviation",
+    "reason": "No original model tie-break response exists. R3 does not uniquely justify candidate 1. Build/function success is verified, but strict R1-R4 selection compliance remains pending leader/TA review."
   },
-  "manual_changes": [],
+  "manual_changes": [
+    {
+      "type": "mirror_adjustment_before_r2",
+      "before_sha256": "1f94ff0d4cd38463a1a192aa9dd9426ebf848e1793055318052aef156296de5e",
+      "after_sha256": "3a18171222c6095f5af1c4d6ebc5e9ee14674cf9a2e5f8be673453845c28eb6e",
+      "description": "Candidate 1 was regenerated with Tsinghua Debian sources after the original attempt timed out; FROM and project inputs were preserved. Current source text records the revised candidates, not the original first-attempt Dockerfile; use the first build evidence for the original input."
+    }
+  ],
   "build_attempt": {
-    "path": "/home/s241250096/241250096/research-repo/e5/B-draft/work/context-build-member2-20261028",
+    "path": "/home/s241250096/241250096/research-repo/e5/B-draft/work/context-build-member2-20261028-r2",
     "status": "passed",
     "image_id": "sha256:2b22b8670586be75ad740fa650fc1451d947680328c3d85b74a98fc315fdd01f",
     "build_exit_code": 0,
@@ -75,5 +91,24 @@
     "image_id": "sha256:2b22b8670586be75ad740fa650fc1451d947680328c3d85b74a98fc315fdd01f",
     "program_exit_code": 0,
     "stdout": "hello E3"
-  }
+  },
+  "source_provenance": {
+    "local_reference_sha": "ff0f17c7ffca0e909edad4c29afda6a802133139",
+    "server_git_head": "5c981363a9f23a62afc49a121d5bd56090b1c3e4",
+    "server_worktree_status": "?? e5/",
+    "deployment": "E5 files copied into the server worktree; not a clean checkout of the local reference SHA.",
+    "source_manifest": "/home/s241250096/241250096/research-repo/e5/B-draft/work/context-build-member2-20261028-r2/source.json",
+    "reproducibility_limit": "Use source.json changed_inputs hashes plus build inputs.json; neither Git SHA alone identifies the executed E5 snapshot. scripts/manual_e5.py exists on the server but is absent from the local reference commit.",
+    "manual_e5_sha256": "4bb675520420c30e896c4019a967132207d3699f9415a9f891cbb45224ad5850"
+  },
+  "previous_build_attempts": [
+    {
+      "id": "context-draft-01-original",
+      "path": "/home/s241250096/241250096/research-repo/e5/B-draft/work/context-build-member2-20261028",
+      "candidate_sha256": "1f94ff0d4cd38463a1a192aa9dd9426ebf848e1793055318052aef156296de5e",
+      "normalized_sha256": "93293de0373f0853c85d83fbe552547d61ec8245209751c3d3898a2625cd6646",
+      "build_exit_code": 124,
+      "status": "timeout"
+    }
+  ]
 }

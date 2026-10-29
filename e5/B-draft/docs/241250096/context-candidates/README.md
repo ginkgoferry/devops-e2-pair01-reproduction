@@ -8,3 +8,9 @@ independent external model responses. The source record is
 The drafts preserve the actual iter-01 `FROM` line, project copy instructions, `WORKDIR`,
 `RUN make`, and `CMD ["./hello"]`. They differ only in the explicit Debian build dependency
 installation command so that the build and functional verification path remains testable.
+
+Candidate 1 is the revised mirror-adjusted input used in the successful r2 build.
+The first attempt used a different Dockerfile hash and exited 124. See
+`../context-selection.json` for both hashes, the manual selection rationale,
+and the unresolved R3/R4 protocol deviation. The source text records the revised
+candidates and does not preserve the original first-attempt Dockerfile.
