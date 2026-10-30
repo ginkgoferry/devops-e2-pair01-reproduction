@@ -129,7 +129,7 @@ def main(argv=None):
             print('Baseline did not reach the expected missing-make error. Preserve logs and fix infrastructure.')
             return 1
         return subprocess.run([sys.executable, 'scripts/prepare_e5_prompts.py', '--run-dir', str(output)], cwd=ROOT).returncode
-    candidate = (ROOT / args.candidate).resolve() if args.candidate else ROOT / 'fixtures/ci-candidates/DeepSeek-E5.Dockerfile'
+    candidate = (ROOT / args.candidate).resolve() if args.candidate else ROOT / 'fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile'
     if not candidate.is_file():
         raise ValueError(f'Candidate missing: {candidate}')
     meta['candidate_sha256'] = hashlib.sha256(candidate.read_bytes()).hexdigest()
@@ -137,7 +137,7 @@ def main(argv=None):
     (output / 'invocation.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     evidence = output / 'evidence'
     evidence.mkdir()
-    return execute(container(['--network', 'bridge', '--cidfile', str(output / 'service-container-id.txt'), '--group-add', str(Path('/var/run/docker.sock').stat().st_gid), '-v', '/var/run/docker.sock:/var/run/docker.sock', '--mount', f'type=bind,src={candidate},dst=/inputs/Dockerfile,readonly', '--mount', f'type=bind,src={evidence},dst=/evidence']) + [args.image, 'python3', '-m', 'draft', 'auto-build', '--fixture', '/app/fixtures/draft', '--candidate', '/inputs/Dockerfile', '--out', '/evidence', '--expected-output', 'hello E3', '--timeout', str(args.build_timeout)], output / 'runner', 2 * args.build_timeout + 180)
+    return execute(container(['--network', 'bridge', '--cidfile', str(output / 'service-container-id.txt'), '--group-add', str(Path('/var/run/docker.sock').stat().st_gid), '-v', '/var/run/docker.sock:/var/run/docker.sock', '--mount', f'type=bind,src={candidate},dst=/inputs/Dockerfile,readonly', '--mount', f'type=bind,src={evidence},dst=/evidence']) + [args.image, 'python3', '-m', 'draft', 'auto-build', '--fixture', '/app/fixtures/e6-draft', '--candidate', '/inputs/Dockerfile', '--out', '/evidence', '--expected-output', 'hello E3', '--timeout', str(args.build_timeout)], output / 'runner', 2 * args.build_timeout + 180)
 
 if __name__ == '__main__':
     try:
