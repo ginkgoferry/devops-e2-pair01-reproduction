@@ -14,19 +14,33 @@ def verify(directory):
     attempts = report["attempts"]
     if len(attempts) != 2 or [a["iteration"] for a in attempts] != [1, 2]:
         raise ValueError("Expected exactly two ordered attempts")
-    if attempts[0]["build_exit_code"] == 0 or attempts[0]["failure_class"] != "MISSING_MAKE":
+    if attempts[0]["build_exit_code"] != 1 or attempts[0]["failure_class"] != "MISSING_MAKE":
         raise ValueError("Baseline did not reproduce missing make")
     initial_logs = "\n".join((root / "iter-01" / name).read_text(encoding="utf-8")
                              for name in ("build-stdout.log", "build-stderr.log"))
-    if not re.search(r"/bin/sh:.*\bmake: (?:not found|command not found)", initial_logs):
+    if not any(re.search(r"(?:^|\s)/(?:usr/)?bin/(?:ba)?sh:(?:\s+(?:line\s+)?\d+:)?\s+make:\s+(?:command\s+)?not found\s*$", line, re.IGNORECASE) for line in initial_logs.splitlines()):
         raise ValueError("Missing-make evidence was not found in saved logs")
     if attempts[1]["build_exit_code"] != 0:
         raise ValueError("Candidate build did not succeed")
+    for iteration in ("iter-01", "iter-02"):
+        for name in ("Dockerfile", "build-stdout.log", "build-stderr.log"):
+            if not (root / iteration / name).is_file():
+                raise ValueError(f"Missing raw artifact: {iteration}/{name}")
+    if not (root / "verify-stderr.log").is_file():
+        raise ValueError("Missing program stderr log")
     candidate = (root / "iter-02/Dockerfile").read_bytes()
     if hashlib.sha256(candidate).hexdigest() != report["candidate_sha256"]:
         raise ValueError("Candidate hash mismatch")
     image = json.loads((root / "iter-02/image-inspect.json").read_text(encoding="utf-8"))[0]["Id"]
+    if not isinstance(image, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
+        raise ValueError("Invalid immutable image ID")
     verification = report["verification"]
+    command = verification["command"]
+    prefix = ["docker", "run", "--rm", "--network", "none", "--cpus", "1", "--memory", "128m", "--pids-limit", "64", "--cidfile"]
+    if not isinstance(command, list) or len(command) != len(prefix) + 2 or command[:-2] != prefix:
+        raise ValueError("Verification command lacks required network/resource isolation")
+    if verification.get("timed_out", False):
+        raise ValueError("Program verification timed out")
     if image != attempts[1]["image_id"] or verification["command"][-1] != image:
         raise ValueError("Built and verified image IDs differ")
     actual = (root / "verify.log").read_text(encoding="utf-8")
@@ -37,7 +51,11 @@ def verify(directory):
     project = root / "project"
     if (project / "Dockerfile.reference").exists():
         raise ValueError("Reference answer leaked into build context")
-    for name, expected in report["input_sha256"].items():
+    inputs = report["input_sha256"]
+    actual_files = {p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file()}
+    if not inputs or set(inputs) != actual_files:
+        raise ValueError("Input hash inventory does not cover the complete project")
+    for name, expected in inputs.items():
         path = (project / name).resolve()
         if not path.is_relative_to(project.resolve()):
             raise ValueError("Input path is outside project")

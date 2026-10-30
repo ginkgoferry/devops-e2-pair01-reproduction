@@ -65,6 +65,29 @@ def classify_failure(text):
         return "INFRASTRUCTURE"
     return "OTHER_BUILD_ERROR"
 
+def verify_built_image(image_id, output, report, expected_output, timeout):
+    """Run the inspected immutable image and retain evidence even on timeout."""
+    if not isinstance(image_id, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id):
+        raise ValueError("Invalid immutable image ID")
+    output = Path(output)
+    command = ["docker", "run", "--rm", "--network", "none", "--cpus", "1", "--memory", "128m",
+               "--pids-limit", "64", "--cidfile", str(output / "verify-container-id.txt"), image_id]
+    verification = {"command": command, "exit_code": None, "expected_output": expected_output,
+                    "actual_output": "", "output_matches": False, "timed_out": False}
+    report["verification"] = verification
+    try:
+        verification["exit_code"] = execute(command, output / "verify.log", output / "verify-stderr.log", timeout)
+    except TimeoutError:
+        verification.update(exit_code=124, timed_out=True)
+        raise
+    finally:
+        if (output / "verify.log").is_file():
+            verification["actual_output"] = (output / "verify.log").read_text(encoding="utf-8")
+        verification["output_matches"] = verification["actual_output"].rstrip("\r\n") == expected_output
+    if verification["exit_code"] != 0 or not verification["output_matches"]:
+        raise ValueError("Program verification failed: nonzero exit or unexpected output")
+
+
 def auto_build(fixture, candidate, output, expected_output, timeout=300, verify_timeout=30):
     if os.name != "posix":
         raise ValueError("Run inside the Linux service container")
@@ -118,14 +141,7 @@ def auto_build(fixture, candidate, output, expected_output, timeout=300, verify_
                 raise ValueError("Cannot inspect built image")
             image_id = json.loads(inspect_path.read_text())[0]["Id"]
             attempt["image_id"] = image_id
-            verify = ["docker", "run", "--rm", "--network", "none", "--cpus", "1", "--memory", "128m",
-                      "--pids-limit", "64", "--cidfile", str(cid_path), image_id]
-            code = execute(verify, output / "verify.log", output / "verify-stderr.log", verify_timeout)
-            actual = (output / "verify.log").read_text(encoding="utf-8")
-            report["verification"] = {"command": verify, "exit_code": code, "expected_output": expected_output,
-                                      "actual_output": actual, "output_matches": actual.rstrip("\r\n") == expected_output}
-            if code != 0 or not report["verification"]["output_matches"]:
-                raise ValueError("Program verification failed: nonzero exit or unexpected output")
+            verify_built_image(image_id, output, report, expected_output, verify_timeout)
         report["status"] = "SUCCEEDED"
     except TimeoutError as exc:
         report.update(status="TIMED_OUT", error=str(exc))
