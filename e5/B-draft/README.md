@@ -55,7 +55,7 @@ python3 scripts/secret_scan.py . --history
 
 初始样例的Docker Hub直连在服务器超时，已改为镜像站同一digest。教师原候选保存在 `fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile`，镜像路径改动及哈希见同目录 `provenance.json`；模型候选必须沿用本次实际初始FROM。
 
-参考包随附的E6/E7代码保持教学来源，尚未在本次执行或验收。E7 workflow保存为 `course-support/ci/*.template`，本周不启用CI与分支门禁。
+E6参考代码继续用于本次开发，进展见下方E6入口；E7尚未开展。E7 workflow保存为 `course-support/ci/*.template`，本周不启用CI与分支门禁。
 
 ## 组长评审与手工复建
 
@@ -80,3 +80,32 @@ python3 scripts/manual_e5.py verify --build work/leader-build-01 --out work/lead
 先确认build成功再执行verify。每次使用新目录；工具保存输入副本、哈希、命令、退出码及源码记录，并按本次镜像ID验证hello E3。组长报告见 `docs/241051006/e5-b.md`；正式结果与教师候选预演分别记录。
 
 最终方案、完整复跑命令及归档入口见仓库根目录 [E5_SUBMISSION.md](../../E5_SUBMISSION.md)，正式实测源码为5488041；原准备与预演记录仅作历史留存。
+
+
+## E6：自动两轮构建与运行验证
+
+在本目录、本人服务器克隆中执行，先设置数字学号Git身份。首次运行：
+
+```bash
+python3 scripts/course.py doctor --out work/e6-doctor-default-01
+python3 scripts/course.py doctor --min-mem-gib 1.5 --out work/e6-doctor-lowmem-01
+python3 scripts/course.py build --out work/e6-build-01 --build-timeout 1200
+```
+
+默认doctor在现有低配服务器上预期失败；显式低配结果单独保存。正式候选由成员1发布，需符合原始 `python:3.13-slim` 标签和固定digest；E5镜像站前缀不能直接通过原始标签检查。先核对本机同digest镜像，必要时添加原始标签，不放宽候选约束。
+
+候选未发布时可用教师记录回放检查流程（不算本人模型生成）：
+
+```bash
+python3 scripts/course.py e6 --replay --out work/e6-replay-01 --build-timeout 600
+python3 scripts/verify_e6_b_evidence.py --run-dir work/e6-replay-01/evidence
+```
+
+正式运行将回放命令替换为：
+
+```bash
+python3 scripts/course.py e6 --candidate <已核定候选路径> --out work/e6-own-01 --build-timeout 600
+python3 scripts/verify_e6_b_evidence.py --run-dir work/e6-own-01/evidence
+```
+
+新增测试放在 `services/draft/tests/`，修改后重新build，再用新的work目录运行E6。报告使用 `course-support/templates/e6/` 模板，保存到 `docs/<学号>/e6/`。记录源码位置、测试输入/预期/实际结果、命令和退出码。整个work目录下载备份，不进Git；证据校验只检查一致性，不替代实际运行。构建错峰，保留他人镜像。
