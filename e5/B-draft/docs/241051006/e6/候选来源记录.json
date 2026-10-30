@@ -1,0 +1,16 @@
+{
+  "provider": "DeepSeek网页，E5成员1已保存候选；组长E6准备回放",
+  "model_version": "未记录",
+  "date": "2026-10-30",
+  "prompt_path": "docs/241051006/final-inputs/error-prompt.txt",
+  "raw_response_path": "docs/241051006/final-inputs/error-candidates/02.response.txt",
+  "candidate_path": "docs/241051006/e6/preparation-candidate.Dockerfile",
+  "candidate_sha256": "76b94594ca6952bcc2ffc8eb4e053b426d878b12537f5ff40b8f6ac97830c7f7",
+  "source_path": "docs/241051006/final-inputs/selected.Dockerfile",
+  "source_sha256": "10d91d7f4e7da233711c19da1492a71380ca86384f3df8cec0c09a0333e9463d",
+  "manual_changes": [
+    "恢复python:3.13-slim原始FROM前缀，固定70729b46摘要不变；保留E5已记录的华为apt源修改"
+  ],
+  "selection_reason": "复用E5最终候选验证组长E6实现；不是成员1本次正式交付",
+  "is_recorded_replay": true
+}

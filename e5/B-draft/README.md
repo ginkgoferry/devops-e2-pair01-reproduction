@@ -23,7 +23,7 @@ python3 scripts/course.py build --out work/build-01 --build-timeout 1200
 
 每次使用新输出目录。doctor保存真实资源及适配参数；各阶段保存 `source.json`、`source-commit.txt`、`invocation.json` 和命令/退出码。构建标签为 `course1027-draft:<学号>`，三人错峰构建。
 
-参考包原服务测试24项，保留本组15项CLI/冒烟回归替换原3项，合计36项。预期容器内 `36 passed`。脚本回归另运行：
+参考包原服务测试24项，保留本组15项CLI/冒烟回归替换原3项，合计36项。E5原验收为 `36 passed`；E6组长分支新增5项服务测试后为 `41 passed`，后续以实际日志为准。脚本回归另运行：
 
 ```bash
 python3 -m unittest discover -s scripts/tests -v
@@ -109,3 +109,5 @@ python3 scripts/verify_e6_b_evidence.py --run-dir work/e6-own-01/evidence
 ```
 
 新增测试放在 `services/draft/tests/`，修改后重新build，再用新的work目录运行E6。报告使用 `course-support/templates/e6/` 模板，保存到 `docs/<学号>/e6/`。记录源码位置、测试输入/预期/实际结果、命令和退出码。整个work目录下载备份，不进Git；证据校验只检查一致性，不替代实际运行。构建错峰，保留他人镜像。
+
+组长E6独立实现及服务器实测见 [实验记录](docs/241051006/e6/report.md)；准备PR已合并，成员交付及全组最终验收仍待完成。
