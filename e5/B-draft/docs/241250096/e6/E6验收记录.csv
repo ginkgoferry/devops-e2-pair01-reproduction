@@ -1,0 +1,5 @@
+轨道,检查项,预期结果,实际结果,证据路径,通过
+B,初始构建,MISSING_MAKE,failure_class=MISSING_MAKE 且 build_exit_code=1,work/e6-own-241250096-01/evidence/result.json（attempts[0]）与 iter-01/build-stderr.log,是
+B,候选构建,build_exit_code=0,attempts[1].build_exit_code=0,work/e6-own-241250096-01/evidence/result.json 与 iter-02/build-stderr.log,是
+B,运行验证,同一image_id且exit=0及hello E3,verification.exit_code=0 且 output_matches=true 且 image_id=sha256:18c472058c4cff7e2236a38c46925b6209be2a64ad13951ed282f3282d10edb8,work/e6-own-241250096-01/evidence/result.json 与 verify.log,是
+共同,新增测试,测试通过且镜像已重建,51 passed（基线36+新增15）且镜像 course1027-draft:241250096 已重建,work/e6-build-241250096-01/unit-tests/stdout.log,是
