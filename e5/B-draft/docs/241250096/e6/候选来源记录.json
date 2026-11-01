@@ -1,0 +1,15 @@
+{
+  "provider": "DeepSeek（记录回放）＋本地镜像站适配",
+  "model_version": "未记录",
+  "date": "2026-10-28（E5 记录）",
+  "prompt_path": "E5 error-driven prompt（记录于 provenance.json，无 API 调用）",
+  "raw_response_path": "e5/B-draft/fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile",
+  "candidate_path": "e5/B-draft/fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile",
+  "candidate_sha256": "ede21b0fab394071641526e2fccefc41565efb00de6fb54d9d5b906aebeb535d",
+  "manual_changes": [
+    "本报告两轮运行：--replay 用教师原候选（未修改，sha256 ede21b0f…），其 apt-get 直连 deb.debian.org 在华为云极慢，第二轮构建 600s 超时（TIMED_OUT，网络基础设施问题，非候选约束问题）。",
+    "为验证成员2 auto-build 代码端到端，另用镜像适配候选（sha256 76b94594…）：在教师原候选的 RUN make 前，新增 RUN sed -i 's|deb.debian.org|repo.huaweicloud.com|g' /etc/apt/sources.list.d/debian.sources && apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*，其余（固定 FROM、WORKDIR、COPY、CMD）不变。该候选仅用于本地流程验证，不替代成员1 正式 E6 候选。"
+  ],
+  "selection_reason": "成员2 负责自动构建流程；正式验收使用成员1 统一候选，此前用教师记录回放与镜像适配候选校验两轮构建与运行验证流程，均非本人模型生成。",
+  "is_recorded_replay": true
+}
