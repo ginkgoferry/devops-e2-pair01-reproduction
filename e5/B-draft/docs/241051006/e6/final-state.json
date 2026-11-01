@@ -1,0 +1,14 @@
+{
+  "runtime_sha": "a65754ef006975f00ba442e89a4da135d017a437",
+  "git_status": "",
+  "image_id": "sha256:9cb5bff48b8972f2d5e8d2ad723475840a007b02975389b4a518971f8c873cf1",
+  "candidate_sha256": "76b94594ca6952bcc2ffc8eb4e053b426d878b12537f5ff40b8f6ac97830c7f7",
+  "candidate_path": "docs/241250099/e6/candidate/Dockerfile",
+  "scope": "B-group E6 final integration; explicit 1.5GiB profile",
+  "service_tests": 57,
+  "script_tests": 40,
+  "status": "SUCCEEDED",
+  "verification_exit_code": 0,
+  "expected_output": "hello E3",
+  "source_sha_note": "后续仅报告、索引及合并提交；运行源码与输入不变"
+}
