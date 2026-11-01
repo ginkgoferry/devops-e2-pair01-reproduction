@@ -1,0 +1,17 @@
+{
+  "provider": "DeepSeek网页模型",
+  "model_version": "网页未显示具体型号",
+  "date": "2026-10-28 22:07左右",
+  "prompt_path": "docs/241051006/final-inputs/error-prompt.txt",
+  "raw_response_path": "docs/241051006/final-inputs/error-candidates/02.response.txt",
+  "candidate_path": "docs/241250099/e6/candidate/Dockerfile",
+  "candidate_sha256": "76b94594ca6952bcc2ffc8eb4e053b426d878b12537f5ff40b8f6ac97830c7f7",
+  "manual_changes": [
+    "复用E5错误驱动实验的候选2及其原始回复，没有重新生成模型回复",
+    "将E5候选中的镜像站FROM前缀恢复为操作手册要求的原始python:3.13-slim标签，保留相同完整digest",
+    "因服务器访问官方Debian软件源超时，在新增依赖安装RUN中切换为repo.huaweicloud.com；该环境适配用于服务器复跑并已在报告中说明"
+  ],
+  "selection_reason": "E6统一使用成员1已发布候选；三人成功输入字节一致，不产生新模型候选",
+  "is_recorded_replay": false,
+  "reused_from": "E5 work/candidate-02"
+}

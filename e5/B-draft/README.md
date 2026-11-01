@@ -1,4 +1,4 @@
-# E5 B组：DRAFT复现入口
+# E5/E6 B组：DRAFT复现入口
 
 从仓库根目录进入 `e5/B-draft/` 执行。E4原目录与证据保留，A组文件不变。
 
@@ -23,7 +23,7 @@ python3 scripts/course.py build --out work/build-01 --build-timeout 1200
 
 每次使用新输出目录。doctor保存真实资源及适配参数；各阶段保存 `source.json`、`source-commit.txt`、`invocation.json` 和命令/退出码。构建标签为 `course1027-draft:<学号>`，三人错峰构建。
 
-参考包原服务测试24项，保留本组15项CLI/冒烟回归替换原3项，合计36项。预期容器内 `36 passed`。脚本回归另运行：
+参考包原服务测试24项，保留本组15项CLI/冒烟回归替换原3项，合计36项。E5原验收为 `36 passed`；E6整合新增21项服务测试，最终为 `57 passed`。脚本回归另运行：
 
 ```bash
 python3 -m unittest discover -s scripts/tests -v
@@ -55,7 +55,7 @@ python3 scripts/secret_scan.py . --history
 
 初始样例的Docker Hub直连在服务器超时，已改为镜像站同一digest。教师原候选保存在 `fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile`，镜像路径改动及哈希见同目录 `provenance.json`；模型候选必须沿用本次实际初始FROM。
 
-E6参考代码继续用于本次开发，进展见下方E6入口；E7尚未开展。E7 workflow保存为 `course-support/ci/*.template`，本周不启用CI与分支门禁。
+E6参考代码与组内改动已完成整合验收，见下方入口；E7尚未开展。E7 workflow保存为 `course-support/ci/*.template`，本周不启用CI与分支门禁。
 
 ## 组长评审与手工复建
 
@@ -101,11 +101,13 @@ python3 scripts/course.py e6 --replay --out work/e6-replay-01 --build-timeout 60
 python3 scripts/verify_e6_b_evidence.py --run-dir work/e6-replay-01/evidence
 ```
 
-正式运行将回放命令替换为：
+正式统一候选运行：
 
 ```bash
-python3 scripts/course.py e6 --candidate <已核定候选路径> --out work/e6-own-01 --build-timeout 600
+python3 scripts/course.py e6 --candidate docs/241250099/e6/candidate/Dockerfile --out work/e6-own-01 --build-timeout 600
 python3 scripts/verify_e6_b_evidence.py --run-dir work/e6-own-01/evidence
 ```
 
 新增测试放在 `services/draft/tests/`，修改后重新build，再用新的work目录运行E6。报告使用 `course-support/templates/e6/` 模板，保存到 `docs/<学号>/e6/`。记录源码位置、测试输入/预期/实际结果、命令和退出码。整个work目录下载备份，不进Git；证据校验只检查一致性，不替代实际运行。构建错峰，保留他人镜像。
+
+组长独立实现历史见 [实验记录](docs/241051006/e6/report.md)；三人最终整合验收、57项服务及40项脚本测试结果见 [E6_SUBMISSION.md](../../E6_SUBMISSION.md)。

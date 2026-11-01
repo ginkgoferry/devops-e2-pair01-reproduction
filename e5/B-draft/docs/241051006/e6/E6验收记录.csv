@@ -1,0 +1,5 @@
+轨道,检查项,预期结果,实际结果,证据路径,通过
+B,初始构建,MISSING_MAKE,build_exit_code=1且MISSING_MAKE,work/e6-leader-own/evidence/iter-01/,是
+B,候选构建,build_exit_code=0,build_exit_code=0,work/e6-leader-own/evidence/iter-02/,是
+B,运行验证,同一image_id且exit=0及hello E3,exit=0且output_matches=true,work/e6-leader-own/evidence/result.json,是
+共同,新增测试,测试通过且镜像已重建,41项服务及40项脚本测试通过,work/e6-leader-build/及work/leader-check-20261030/scripts.log,是

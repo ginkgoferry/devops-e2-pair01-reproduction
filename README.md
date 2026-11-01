@@ -115,4 +115,8 @@ A组工程入口为 [e4/A-buildchecker/README.md](e4/A-buildchecker/README.md)�
 
 ## E5 B组复现
 
-B组DRAFT后续入口见 [e5/B-draft/README.md](e5/B-draft/README.md)，10月29日至11月2日分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)。E4原成果保留；两类候选、成员交付及组长最终低配技术验收已完成，详见 [E5_SUBMISSION.md](E5_SUBMISSION.md)。资源与方法差异如实记录，E6/E7另行开展。
+B组DRAFT后续入口见 [e5/B-draft/README.md](e5/B-draft/README.md)，10月29日至11月2日分工见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)。E4原成果保留；两类候选、成员交付及组长最终低配技术验收已完成，详见 [E5_SUBMISSION.md](E5_SUBMISSION.md)。资源与方法差异如实记录；E6结果见下方，E7另行开展。
+
+## E6 B组自动构建验证
+
+三人交付已整合，最终服务器57项容器测试、40项脚本测试、自动两轮构建及同镜像ID禁网运行通过。最终报告、候选来源及证据入口见 [E6_SUBMISSION.md](E6_SUBMISSION.md)。默认4 GiB自检失败与显式1.5 GiB适配结果分别保留；A组任务及E7不在本次范围内。
