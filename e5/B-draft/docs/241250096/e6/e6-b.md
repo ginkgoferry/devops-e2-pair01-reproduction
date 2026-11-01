@@ -4,7 +4,7 @@
 - 轨道：B（候选构建与运行验证）
 - 仓库地址：https://github.com/ginkgoferry/devops-e2-pair01-reproduction
 - 分支：`feature/e6-b-autobuild`
-- 提交 SHA：（提交后回填）
+- 提交 SHA：d280f05494d62e88d6b52ce1f7ae2a19b484639c
 - 实验日期：2026-11-01
 
 ## 1. 实验目标与输入
