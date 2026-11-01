@@ -1,2 +1,2 @@
 E5错误驱动候选2的原始回复记录位于个人E5服务器工作目录 work/candidate-02/model-response.txt。
-本E6候选仅将FROM的镜像站前缀还原为操作手册要求的原始 python:3.13-slim 标签，并保留完整digest；其余项目指令和build-essential修复保持不变。
+本E6候选仅将FROM的镜像站前缀还原为操作手册要求的原始 python:3.13-slim 标签，并保留完整digest；其余项目指令和build-essential修复保持不变。因服务器网络条件，在新增安装 RUN 中切换 Debian 软件源为华为云镜像。
