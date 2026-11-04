@@ -1,0 +1,9 @@
+阶段,检查项,状态,证据或说明
+E5,提交源码与环境,PASS,work/e5-01/invocation.json
+E5,输入副本,PASS,work/e5-01/input/
+E5,清理构建并运行退出0且输出1,PASS,work/e5-01/runner/exit-code.json; work/e5-01/evidence/program-output.txt
+E5,进程归属与MD/RD,PASS,templates/实验报告.md; work/e5-01/evidence/trace/; work/e5-01/evidence/make-db.txt
+E5,原始证据哈希,PASS,work/e5-01/sha256.json
+E6,自动检测和修复复检,PENDING,本次未执行
+E7,重复运行及故障场景,PENDING,本次未执行
+CI,合并门禁,PENDING,本次未执行
