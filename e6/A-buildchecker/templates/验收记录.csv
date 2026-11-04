@@ -1,0 +1,7 @@
+阶段,检查项,状态,证据或说明
+E6,重建镜像及26项测试,PASS,work/build-01/
+E6,精确MD和RD及证据行,PASS,work/e6-before/evidence/
+E6,修复后空报告及仅Makefile变化,PASS,work/e6-after/evidence/; work/verification.json
+E6,扩展截断路径回归,PASS,services/buildchecker/tests/test_fullcheck.py; work/build-01/unit-tests/
+E7,重复验证和故障场景,PENDING,本次未执行
+CI,合并门禁,PENDING,本次未执行
