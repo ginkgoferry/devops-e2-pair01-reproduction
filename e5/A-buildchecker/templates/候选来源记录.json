@@ -1,0 +1,7 @@
+{
+  "stage": "E5",
+  "track": "A",
+  "applicable": false,
+  "reason": "A 组 BuildChecker 只采集构建证据并人工比较依赖，不生成 DRAFT Dockerfile 候选。",
+  "is_recorded_replay": false
+}

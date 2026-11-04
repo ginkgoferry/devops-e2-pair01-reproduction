@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!buildchecker/
+!buildchecker/*.py
+!tests/
+!tests/*.py
