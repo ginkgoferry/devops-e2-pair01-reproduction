@@ -111,3 +111,19 @@ python3 scripts/verify_e6_b_evidence.py --run-dir work/e6-own-01/evidence
 新增测试放在 `services/draft/tests/`，修改后重新build，再用新的work目录运行E6。报告使用 `course-support/templates/e6/` 模板，保存到 `docs/<学号>/e6/`。记录源码位置、测试输入/预期/实际结果、命令和退出码。整个work目录下载备份，不进Git；证据校验只检查一致性，不替代实际运行。构建错峰，保留他人镜像。
 
 组长独立实现历史见 [实验记录](docs/241051006/e6/report.md)；三人最终整合验收、57项服务及40项脚本测试结果见 [E6_SUBMISSION.md](../../E6_SUBMISSION.md)。
+
+
+## E7：六项门禁
+
+在本人服务器克隆中，从本目录执行，先按前文完成Git身份、doctor及镜像构建。E7沿用E6原始FROM标签与统一候选，不修改E5输入。
+
+```bash
+python3 scripts/course.py build --out work/e7-build-01 --build-timeout 1200
+python3 scripts/course.py gate --candidate docs/241250099/e6/candidate/Dockerfile --out work/e7-01 --build-timeout 1200
+python3 -m json.tool work/e7-01/gate/gate-result.json
+cat work/e7-01/gate/results.csv
+```
+
+服务测试加success、wrong-output、invalid-candidate、build-failed、runtime-timeout共六行必须全部passed=true，整体退出0。故障场景工具退出1但case通过是预期；构建下载超时不能替代运行超时。每人新增独立边界测试，重建后定向运行，再用新work目录跑完整gate；镜像标签带学号，构建错峰。
+
+分工见根目录B_GROUP_ASSIGNMENT.md。个人报告放docs/学号/e7/，注明测试目的、输入/预期/实际、源码SHA及镜像ID、完整命令和证据路径；work另行备份不进Git。组长负责共享CI及保护规则，成员引用同一演示PR和运行链接。
