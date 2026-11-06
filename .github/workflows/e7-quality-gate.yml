@@ -1,0 +1,65 @@
+name: E7 B quality gate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: e7-b-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  b-quality-gate:
+    name: e7-b-quality-gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: e5/B-draft
+        shell: bash
+    env:
+      IMAGE: e7-draft:ci
+    steps:
+      - name: Checkout triggering revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record source and validate syntax and script tests
+        run: |
+          set -euo pipefail
+          mkdir -p work/ci
+          git rev-parse HEAD > work/ci/commit.txt
+          docker version > work/ci/docker-version.txt
+          python3 -m compileall -q services/draft scripts
+          python3 -m unittest discover -s scripts/tests -v > work/ci/script-tests.log 2>&1
+      - name: Scan source and history
+        run: |
+          set -euo pipefail
+          python3 scripts/secret_scan.py . --history 2>&1 | tee work/ci/source-scan.log
+      - name: Build service and inspect image
+        run: |
+          set -euo pipefail
+          docker build --progress=plain -f services/draft/Dockerfile -t "$IMAGE" \
+            --build-arg BASE_IMAGE=python:3.13-slim@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74 \
+            --build-arg DOCKER_CLI_IMAGE=docker:28.5.1-cli@sha256:9190b0613792e658a7783cf14b2d5ace5941bb68ede7276922ea36ee457d76ad . 2>&1 | tee work/ci/build.log
+          docker image inspect "$IMAGE" > work/ci/service-image-inspect.json
+      - name: Scan built image
+        run: |
+          set -euo pipefail
+          python3 scripts/secret_scan.py . --image "$IMAGE" 2>&1 | tee work/ci/image-scan.log
+      - name: Run all six real gate checks
+        run: |
+          set -euo pipefail
+          python3 scripts/run_e7_b_gate.py --image "$IMAGE" \
+            --candidate docs/241250099/e6/candidate/Dockerfile \
+            --out work/ci/gate --build-timeout 600 2>&1 | tee work/ci/gate-console.log
+      - name: Upload evidence on success and failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: e7-b-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: e5/B-draft/work/ci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
