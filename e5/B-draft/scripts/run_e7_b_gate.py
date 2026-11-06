@@ -1,6 +1,7 @@
 """Real Docker workflows using recorded candidates and explicit fault injections."""
 import argparse
 import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -30,6 +31,17 @@ def check_artifacts(name, evidence, report):
         return
     if (evidence / "project/Dockerfile.reference").exists():
         raise ValueError("Reference answer leaked into build context")
+    project = evidence / "project"
+    inputs = report.get("input_sha256", {})
+    actual = {p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file()}
+    if not inputs or set(inputs) != actual:
+        raise ValueError("Project input hash inventory is incomplete")
+    for name, digest in inputs.items():
+        path = (project / name).resolve()
+        if not path.is_relative_to(project.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError("Project input hash mismatch")
+    if hashlib.sha256((evidence / "iter-02/Dockerfile").read_bytes()).hexdigest() != report.get("candidate_sha256"):
+        raise ValueError("Candidate hash mismatch")
     logs = (evidence / "iter-01/build-stdout.log").read_text() + (evidence / "iter-01/build-stderr.log").read_text()
     if not re.search(r"/bin/sh:.*\bmake: not found", logs):
         raise ValueError("Missing actual baseline failure log")

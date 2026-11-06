@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: e7-b-${{ github.ref }}
+  group: e7-b-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   b-quality-gate:
@@ -54,6 +54,7 @@ jobs:
           python3 scripts/run_e7_b_gate.py --image "$IMAGE" \
             --candidate docs/241250099/e6/candidate/Dockerfile \
             --out work/ci/gate --build-timeout 600 2>&1 | tee work/ci/gate-console.log
+          python3 scripts/verify_e7_b_evidence.py --run-dir work/ci/gate | tee work/ci/evidence-check.json
       - name: Upload evidence on success and failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
