@@ -90,7 +90,7 @@ def main(argv=None):
     if args.stage == 'gate':
         command = [sys.executable, f'scripts/run_e7_{TRACK.lower()}_gate.py', '--image', args.image, '--out', str(output / 'gate')]
         if TRACK == 'B':
-            candidate = (ROOT / args.candidate).resolve() if args.candidate else ROOT / 'fixtures/ci-candidates/DeepSeek-E5.Dockerfile'
+            candidate = (ROOT / args.candidate).resolve() if args.candidate else ROOT / 'fixtures/ci-candidates/DeepSeek-E5.original.Dockerfile'
             command += ['--candidate', str(candidate), '--build-timeout', str(args.build_timeout)]
         return execute(command, output / 'driver', 12 * args.build_timeout + 1200)
     if TRACK == 'A':

@@ -106,7 +106,7 @@ def main():
     if os.name != "posix":
         parser.error("Run on the Ubuntu host using Docker CLI")
     root = Path(__file__).resolve().parents[1]
-    fixture, candidate, output = root / "fixtures/draft", Path(args.candidate).resolve(), Path(args.out).resolve()
+    fixture, candidate, output = root / "fixtures/e6-draft", Path(args.candidate).resolve(), Path(args.out).resolve()
     if not fixture.is_dir() or not candidate.is_file():
         parser.error("Fixture or recorded candidate missing")
     if output == fixture or fixture in output.parents or (output.exists() and any(output.iterdir())):
