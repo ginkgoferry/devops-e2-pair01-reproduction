@@ -122,6 +122,7 @@ python3 scripts/course.py build --out work/e7-build-01 --build-timeout 1200
 python3 scripts/course.py gate --candidate docs/241250099/e6/candidate/Dockerfile --out work/e7-01 --build-timeout 1200
 python3 -m json.tool work/e7-01/gate/gate-result.json
 cat work/e7-01/gate/results.csv
+python3 scripts/verify_e7_b_evidence.py --run-dir work/e7-01/gate
 ```
 
 服务测试加success、wrong-output、invalid-candidate、build-failed、runtime-timeout共六行必须全部passed=true，整体退出0。故障场景工具退出1但case通过是预期；构建下载超时不能替代运行超时。每人新增独立边界测试，重建后定向运行，再用新work目录跑完整gate；镜像标签带学号，构建错峰。
