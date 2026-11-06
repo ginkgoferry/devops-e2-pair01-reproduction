@@ -43,3 +43,23 @@ class SavedEvidenceTests(unittest.TestCase):
     def test_cli_report_mismatch_fails(self):
         root = self.fixture();(root / 'success/evidence/result.json').write_text('{"modified":true}')
         with patch('verify_e7_b_evidence.evaluate'), self.assertRaisesRegex(ValueError, 'differs'): verify(root)
+
+class LiveArtifactChecks(unittest.TestCase):
+    def test_timeout_case_still_checks_cleanup_after_hash_inventory(self):
+        import hashlib
+        from run_e7_b_gate import check_artifacts
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'project').mkdir();(root / 'project/main.c').write_text('source')
+            for it in ['iter-01', 'iter-02']:
+                (root / it).mkdir()
+                (root / it / 'build-stdout.log').write_text('')
+                (root / it / 'build-stderr.log').write_text('/bin/sh: 1: make: not found')
+            (root / 'iter-02/Dockerfile').write_text('candidate')
+            (root / 'verify-container-id.txt').write_text('c' * 64)
+            report = {'input_sha256': {'main.c': hashlib.sha256(b'source').hexdigest()},
+                      'candidate_sha256': hashlib.sha256(b'candidate').hexdigest()}
+            with patch('run_e7_b_gate.run_logged', return_value=0) as inspect:
+                with self.assertRaisesRegex(ValueError, 'still exists'):
+                    check_artifacts('runtime-timeout', root, report)
+                inspect.assert_called_once()
