@@ -1,0 +1,6 @@
+轨道,检查项,预期结果,实际结果,证据路径,通过
+B,候选构建失败,注入RUN exit 23后第二轮构建失败、报告FAILED、工具退出1、无程序验证,status=FAILED 且 attempts[1].build_exit_code=1 且 无verification 且 iter-02日志含exit code: 23 且 工具exit=1,work/e7-gate-241250096-02/build-failed/evidence/result.json 与 iter-02/build-stderr.log,是
+B,运行超时,初始与候选CMD加sleep 10、1秒预算、第二轮先构建成功再TIMED_OUT、工具退出1、保存注入/容器ID/清理证据,status=TIMED_OUT 且 attempts[1].build_exit_code=0 且 verification.exit_code=124/timed_out=true 且 工具exit=1 且 cleanup-check含No such container,work/e7-gate-241250096-02/runtime-timeout/evidence/result.json 与 fault-injection.json 与 cleanup-check/stderr.log,是
+B,完整gate,六行全部passed=true、gate退出0,passed=true 且 六行(success/wrong-output/invalid-candidate/build-failed/runtime-timeout) 全 passed,work/e7-gate-241250096-02/gate-result.json 与 results.csv,是
+B,离线证据校验,JSON/CSV/落盘报告/日志/清理一致、passed=true,{"passed": true, "cases": 6},work/e7-gate-241250096-02/（verify_e7_b_evidence.py 输出）,是
+共同,新增测试,测试通过且镜像已重建,64 passed（基线59+新增5）且镜像 course1027-draft:241250096 已重建,work/e7-build-241250096-02/unit-tests/stdout.log,是

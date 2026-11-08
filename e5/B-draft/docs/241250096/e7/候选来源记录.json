@@ -1,0 +1,8 @@
+{
+  "provider": "沿用 E6 成员1 正式候选（未重新生成）",
+  "candidate_path": "服务器 work/e6-local-mirror-verification.Dockerfile（与本机 E6 报告所述候选逐字节一致）",
+  "candidate_sha256": "76b94594ca6952bcc2ffc8eb4e053b426d878b12537f5ff40b8f6ac97830c7f7",
+  "selection_reason": "E7 沿用 E6 统一候选（原始 python:3.13-slim 标签 + 固定 digest 70729b46…，apt 源切换 repo.huaweicloud.com）。成员2 仅负责 B-06/B-07 场景，候选不重新生成模型回复，与 E6 候选来源记录一致（见 docs/241250096/e6/候选来源记录.json）。",
+  "is_recorded_replay": false,
+  "reference_e6_record": "e5/B-draft/docs/241250096/e6/候选来源记录.json"
+}
