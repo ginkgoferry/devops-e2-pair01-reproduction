@@ -1,0 +1,14 @@
+{
+  "student_id": "241250099",
+  "model": "DeepSeek 网页模型（复用 E5 已记录原始回复）",
+  "time": "E5 原始对话时间见 docs/241250099/e6/candidate/来源记录.json",
+  "prompt_and_raw_reply": "docs/241250099/e6/candidate/model-response.txt",
+  "candidate_path": "docs/241250099/e6/candidate/Dockerfile",
+  "candidate_sha256": "76b94594ca6952bcc2ffc8eb4e053b426d878b12537f5ff40b8f6ac97830c7f7",
+  "manual_changes": [
+    "复用 E5 候选，不重新生成模型回复",
+    "恢复固定 FROM 前缀及 digest",
+    "切换 Debian 软件源为华为镜像以适配服务器网络"
+  ],
+  "note": "E7 仅回放统一候选；原始回复、人工修改和哈希沿用 E5 记录。"
+}

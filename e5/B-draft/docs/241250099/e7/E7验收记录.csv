@@ -1,0 +1,8 @@
+检查项,预期结果,实际结果,证据路径,通过
+服务测试,重建后全部测试通过,58 passed,work/e7-build-01/,是
+正常候选,SUCCEEDED且工具退出0,SUCCEEDED/0,work/e7-01/gate/,是
+输出不符,FAILED且工具退出1,FAILED/1/output_matches=false,work/e7-01/gate/,是
+无效候选,构建前拒绝且attempts为空,FAILED/1/attempts为空,work/e7-01/gate/,是
+候选构建失败,FAILED且不执行验证,FAILED/1,work/e7-01/gate/,是
+运行超时,TIMED_OUT且工具退出1,TIMED_OUT/1,work/e7-01/gate/,是
+新增边界测试,多阶段候选被拒绝,测试通过,test_e7_candidate_boundary.py,是
