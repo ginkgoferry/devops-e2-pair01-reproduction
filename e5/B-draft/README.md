@@ -128,3 +128,5 @@ python3 scripts/verify_e7_b_evidence.py --run-dir work/e7-01/gate
 服务测试加success、wrong-output、invalid-candidate、build-failed、runtime-timeout共六行必须全部passed=true，整体退出0。故障场景工具退出1但case通过是预期；构建下载超时不能替代运行超时。每人新增独立边界测试，重建后定向运行，再用新work目录跑完整gate；镜像标签带学号，构建错峰。
 
 分工见根目录B_GROUP_ASSIGNMENT.md。个人报告放docs/学号/e7/，注明测试目的、输入/预期/实际、源码SHA及镜像ID、完整命令和证据路径；work另行备份不进Git。组长负责共享CI及保护规则，成员引用同一演示PR和运行链接。
+
+E7三人最终结果及复跑证据见 [E7_SUBMISSION.md](../../E7_SUBMISSION.md)；最终65项服务测试、53项脚本测试，原个人历史数量保留。

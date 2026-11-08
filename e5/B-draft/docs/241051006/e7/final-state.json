@@ -1,0 +1,49 @@
+{
+  "runtime_sha": "ce78b3593bf7e3127520fa0224ea54fa5bc22ac4",
+  "git_status": "",
+  "cases": [
+    {
+      "case": "unit-tests",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "case": "success",
+      "passed": true,
+      "exit_code": 0,
+      "workflow_status": "SUCCEEDED",
+      "trace_id": "e6-b-60970b15bec843c5bb7fa81d9a167b2d"
+    },
+    {
+      "case": "wrong-output",
+      "passed": true,
+      "exit_code": 1,
+      "workflow_status": "FAILED",
+      "trace_id": "e6-b-80fd8f23f80541ddacd2f34096c7fe1a"
+    },
+    {
+      "case": "invalid-candidate",
+      "passed": true,
+      "exit_code": 1,
+      "workflow_status": "FAILED",
+      "trace_id": ""
+    },
+    {
+      "case": "build-failed",
+      "passed": true,
+      "exit_code": 1,
+      "workflow_status": "FAILED",
+      "trace_id": "e6-b-5b193fe294fb45c8ad464a1bfbba3ffb"
+    },
+    {
+      "case": "runtime-timeout",
+      "passed": true,
+      "exit_code": 1,
+      "workflow_status": "TIMED_OUT",
+      "trace_id": "e6-b-d8f743750fdf4582b230ea2c0b736d5a"
+    }
+  ],
+  "service_tests": 65,
+  "script_tests": 53,
+  "scope": "B-group E7 final server acceptance"
+}
