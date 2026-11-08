@@ -1,0 +1,7 @@
+检查项,预期,实际,证据
+服务测试,全部通过,65 passed,work/final-build/unit-tests/stdout.log
+新增测试,三人独立新增,7项定向通过,work/final-20261109/targeted.log
+六项gate,全部passed且退出0,全部passed且退出0,work/final-gate/gate/gate-result.json
+超时清理,构建成功后运行超时且容器移除,TIMED_OUT/1且No such container,work/final-gate/gate/runtime-timeout/evidence/cleanup-check/stderr.log
+证据校验,JSON与CSV及日志一致,passed=true,work/final-20261109/evidence.log
+CI与保护,成功失败恢复及实际拒绝,同PR26恢复后正常MERGED,共享ci/recovery/PR-merged.json

@@ -120,3 +120,7 @@ B组DRAFT后续入口见 [e5/B-draft/README.md](e5/B-draft/README.md)，10月29�
 ## E6 B组自动构建验证
 
 三人交付已整合，最终服务器57项容器测试、40项脚本测试、自动两轮构建及同镜像ID禁网运行通过。最终报告、候选来源及证据入口见 [E6_SUBMISSION.md](E6_SUBMISSION.md)。默认4 GiB自检失败与显式1.5 GiB适配结果分别保留；A组任务及E7不在本次范围内。
+
+## E7 B组验证与CI
+
+三人交付整合完成，最终服务器65项服务测试、53项脚本测试及六项gate通过；真实CI保护、失败拦截和同PR恢复记录齐全。交付与证据见 [E7_SUBMISSION.md](E7_SUBMISSION.md)。
