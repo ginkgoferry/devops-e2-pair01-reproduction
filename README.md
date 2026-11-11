@@ -124,3 +124,18 @@ B组DRAFT后续入口见 [e5/B-draft/README.md](e5/B-draft/README.md)，10月29�
 ## E7 B组验证与CI
 
 三人交付整合完成，最终服务器65项服务测试、53项脚本测试及六项gate通过；真实CI保护、失败拦截和同PR恢复记录齐全。交付与证据见 [E7_SUBMISSION.md](E7_SUBMISSION.md)。
+
+## E8—E10：EChecker / MDfixer
+
+课程代码位于 `labs/e8e10/`，E4—E7保持原目录；本次B组先完成E8/E9，计划见 [B_GROUP_ASSIGNMENT.md](B_GROUP_ASSIGNMENT.md)。
+
+在自己的Linux服务器克隆根目录设置数字学号身份，执行：
+
+```bash
+git config --local user.name 本人学号
+python3 run_lab.py build
+source ./classroom_helpers.sh
+lab_ready
+```
+
+按教师B组手册选择分步或一键路线，输出使用新的 `work/` 子目录。个人文档模板在 `labs/e8e10/templates/`；CI的E10参考自检不代替个人E10验收。
