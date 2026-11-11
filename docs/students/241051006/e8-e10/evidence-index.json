@@ -1,0 +1,67 @@
+{
+  "student_id": "241051006",
+  "stages": [
+    "E8",
+    "E9"
+  ],
+  "e10_personal_acceptance": "NOT_STARTED",
+  "server_source_sha": "16ac48ce63edb52e6aa15d88744e86165848740c",
+  "image_id": "sha256:ffc70e60086df667c0bcfadea1bb8a3dafc08091826a50a939ff00963ec58e6b",
+  "shared_main_sha": "ab61185e88e0d03afbe6aa3feb424ed6374d93a7",
+  "server_repo": "/home/s241051006/241051006/e8-e9-leader-20261111",
+  "local_evidence_dir": "/Users/ginkgoferry/DevOps/Lab2026/实验论文/Reproduction/server-access/preparation-evidence/e8-e9-leader-20261111",
+  "archive_local": "/Users/ginkgoferry/DevOps/Lab2026/实验论文/Reproduction/B01-E8-E9-leader-20261111.tar.gz",
+  "archive_server": "/home/s241051006/241051006/devops-submissions/B01-E8-E9-leader-20261111.tar.gz",
+  "results": {
+    "directed_tests": 12,
+    "full_tests": 19,
+    "e8": "PASS",
+    "e9": "PASS",
+    "default_doctor_exit_code": 1,
+    "default_doctor_problem": "memory 1.7 GiB < 4 GiB",
+    "source_history_scan_exit_code": 0,
+    "image_scan_exit_code": 0
+  },
+  "evidence": {
+    "directed_tests": "work/leader/directed-tests.log",
+    "full_tests": "work/leader/full-tests.log",
+    "environment": "work/leader/host-environment.log",
+    "toolchain": "work/leader/toolchain.lock",
+    "default_doctor": "work/preparation/doctor-default.json",
+    "build": "work/preparation/environment-build.log",
+    "e8": "work/e8-B-leader-16ac48c",
+    "e9": "work/e9-B-leader-16ac48c",
+    "dedup_comparison": "work/leader/dedup-before-after.json",
+    "hashes": "work/SHA256SUMS"
+  },
+  "code_sha256": {
+    "labs/e8e10/lab.py": "5b1505cfe131249ee64155f3b4c40718e402aef1a50f1c5ebb4433dae8b2b881",
+    "labs/e8e10/test_leader_241051006.py": "bb3120c905c2810e39cd9a93b52dd899aae38b48ab1221b2a0205e829a9bfadb",
+    "labs/e8e10/run_leader_241051006.py": "2133915b0a7fdcaf44cf9a05c4e165d3b07990e8ddbd60d739aa13d518bbba74"
+  },
+  "personal_pr": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/31",
+  "ci_code_validation": [
+    {
+      "workflow": "e8e10-quality-gate",
+      "url": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/actions/runs/43008586326",
+      "run_id": 43008586326,
+      "headSha": "e0c42aa4d40ad617bd63e99ad8e11e1bc9dd144a",
+      "conclusion": "success",
+      "artifact_dir": "ci/code-pr/e8e10"
+    },
+    {
+      "workflow": "e7-b-quality-gate",
+      "url": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/actions/runs/43008586265",
+      "run_id": 43008586265,
+      "headSha": "e0c42aa4d40ad617bd63e99ad8e11e1bc9dd144a",
+      "conclusion": "success",
+      "artifact_dir": "ci/code-pr/e7"
+    }
+  ],
+  "final_pr_snapshot": "ci/final-pr/ (download latest head run.json and artifacts after documentation commit)",
+  "pending": [
+    "member1 and member2 personal deliveries",
+    "merged final group rerun and group submission",
+    "E10 personal acceptance"
+  ]
+}
