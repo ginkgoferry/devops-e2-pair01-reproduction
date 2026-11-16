@@ -4,11 +4,11 @@
 轨道：B  
 实验阶段：E9 macro  
 输入项目：服务器 `work/241250099/e9-02/macro/`  
-基线说明：macro 使用独立生成的 macro 项目；不引用 E9 顶层 `baseline.json` 作为本项目报告。该文件保留给 direct 风格。
+基线报告：`work/241250099/e9-02/macro-baseline.json`（macro 独立项目基线）。E9 顶层 `baseline.json` 仍只对应 direct。
 
 ## 基线与修补
 
-macro 项目的 Makefile 使用：
+macro 基线报告由 `work/241250099/e9-02/macro/` 重新扫描生成，记录该独立项目的 commit、实际依赖、声明依赖和 findings。macro 项目的 Makefile 使用：
 
 ```make
 DEPS = main.c unused.h
