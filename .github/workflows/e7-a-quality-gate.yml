@@ -1,0 +1,53 @@
+name: E7 A quality gate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  a-quality-gate:
+    name: e7-a-quality-gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EVIDENCE: e7/A-buildchecker/work/ci
+      IMAGE: e7-buildchecker:ci
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record source and test gate assertions
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE"
+          git rev-parse HEAD > "$EVIDENCE/commit.txt"
+          docker version > "$EVIDENCE/docker-version.txt"
+          python3 -m compileall -q e7/A-buildchecker/scripts e6/A-buildchecker/services
+          python3 -m unittest discover -s e7/A-buildchecker/tests -v 2>&1 | tee "$EVIDENCE/assertions.log"
+      - name: Scan source and history
+        run: python3 e4/A-buildchecker/scripts/secret_scan.py . --history 2>&1 | tee "$EVIDENCE/source-scan.log"
+        shell: bash
+      - name: Build service images
+        run: |
+          set -euo pipefail
+          docker build --progress=plain -f e4/A-buildchecker/services/buildchecker/Dockerfile \
+            --build-arg BASE_IMAGE=python:3.13-slim@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74 \
+            --build-arg DEBIAN_MIRROR=deb.debian.org -t e7-a-base:ci e4/A-buildchecker 2>&1 | tee "$EVIDENCE/base-build.log"
+          docker build --network none --progress=plain --build-arg BASE_IMAGE=e7-a-base:ci \
+            -t "$IMAGE" e6/A-buildchecker/services/buildchecker 2>&1 | tee "$EVIDENCE/service-build.log"
+          docker image inspect "$IMAGE" > "$EVIDENCE/image.json"
+      - name: Scan image
+        run: python3 e4/A-buildchecker/scripts/secret_scan.py . --image "$IMAGE" 2>&1 | tee "$EVIDENCE/image-scan.log"
+        shell: bash
+      - name: Run eight real checks
+        run: python3 e7/A-buildchecker/scripts/run_e7_a_gate.py --image "$IMAGE" --out "$EVIDENCE/gate" 2>&1 | tee "$EVIDENCE/gate-console.log"
+        shell: bash
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e7-a-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: e7/A-buildchecker/work/ci/
+          retention-days: 14
+          if-no-files-found: error
