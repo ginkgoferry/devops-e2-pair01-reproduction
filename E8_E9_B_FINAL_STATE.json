@@ -1,0 +1,127 @@
+{
+  "scope": "B group E8/E9",
+  "status": "COMPLETE",
+  "execution_date": "2026-11-16",
+  "server_source_sha": "fd89a1ccc4d92dd0d5de3775600167636c8c664d",
+  "server_repo": "/home/s241051006/241051006/e8-e9-final-20261116",
+  "image_id": "sha256:ffc70e60086df667c0bcfadea1bb8a3dafc08091826a50a939ff00963ec58e6b",
+  "tests": {
+    "leader": 12,
+    "member1": 3,
+    "member2": 8,
+    "full": 30
+  },
+  "e8": "PASS",
+  "e9": "PASS",
+  "copy_builds": [
+    {
+      "case": "e8",
+      "build_exit": 0,
+      "program_exit": 0,
+      "program_output": "1",
+      "original_unchanged": true
+    },
+    {
+      "case": "direct",
+      "build_exit": 0,
+      "program_exit": 0,
+      "program_output": "1",
+      "original_unchanged": true
+    },
+    {
+      "case": "macro",
+      "build_exit": 0,
+      "program_exit": 0,
+      "program_output": "1",
+      "original_unchanged": true
+    },
+    {
+      "case": "mixed",
+      "build_exit": 0,
+      "program_exit": 0,
+      "program_output": "1",
+      "original_unchanged": true
+    }
+  ],
+  "source_clean": true,
+  "default_doctor_exit": 1,
+  "default_resource_requirement_met": false,
+  "resource_note": "Existing 1.7 GiB host, default 4 GiB doctor failure preserved; low-memory fixture results only.",
+  "merged_prs": {
+    "31": {
+      "head": "cc412b52a4fa193e96169838d562d6cd5be594dc",
+      "merge": "08714ef747a8be3c747f2f08b988aede2eee73cc",
+      "url": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/31"
+    },
+    "32": {
+      "head": "0c37bd08ebb290f136e6ce6562e8ce47cdf78faa",
+      "merge": "fd89a1ccc4d92dd0d5de3775600167636c8c664d",
+      "url": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/32"
+    },
+    "34": {
+      "head": "430af5ca6d39dc76ea04356d5b3d123b0f4b2961",
+      "merge": "665ac4f3cac6cd5040f16c9ab31b6cd68d64b9af",
+      "url": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/34"
+    }
+  },
+  "member1_report_supplements": [
+    "macro-baseline.json",
+    "mixed-baseline.json"
+  ],
+  "inner_commits": {
+    "direct": "27bb923eb89c6bdc625bd9b064a6b5a35ca6f2c0",
+    "macro": "a6deb3ed67e2d3f90b976a6a9f00618e38a013b3",
+    "mixed": "71d4d7617a16d9aa0db638c614a149718aeab981"
+  },
+  "evidence_paths": {
+    "final": "EVIDENCE/final/work",
+    "personal": "EVIDENCE/personal",
+    "ci": "EVIDENCE/ci",
+    "member1_supplement": "EVIDENCE/reviews/member1-baselines"
+  },
+  "ci_final_snapshot": "EVIDENCE/ci/final-main (exact packaged main SHA in run JSON)",
+  "archive": "B01-E8-E9-20261116.zip",
+  "e10_personal_acceptance": "NOT_STARTED",
+  "runtime_code_sha256": {
+    "classroom_helpers.sh": "f1ce2f6290dfd2df199fa19a51775dd1382a2747bd51fea93485fceb28b0ade7",
+    "labs/e8e10/environment/.dockerignore": "fe49249345cb96bbbd2c982a935cc707d673d33e59d8bacb24917d59ccf37fd2",
+    "labs/e8e10/environment/.env.example": "ce1d8c75e75bf50f1e5794d73ed87a8824e78d9f73ebe4f1f28afbf4108db3ee",
+    "labs/e8e10/environment/.github/workflows/e7-quality-gate.yml": "fb454545dbf885b56d2840a9854ca6cc0c62cdd2dab982b4aa8bc34dfeed1d33",
+    "labs/e8e10/environment/.gitignore": "7f4b21a7294d8319fc04ef5904f9735408d5577a6cd9e74446ca1adda15e39a2",
+    "labs/e8e10/environment/Makefile": "bf86bc7e1f62a7ace57c35261249ec263aea7c186879e9691c5267f463ad8d4a",
+    "labs/e8e10/environment/README.md": "7b8bbcd1fd690bff18fe9413e80c470f3b62d54ca31b1cf66c711de869a942bb",
+    "labs/e8e10/environment/compose.yaml": "cc9a1abf6135756e07d657232cbdb7255ae534003afccec62a5a84cafe671f80",
+    "labs/e8e10/environment/fixtures/md-rd/Makefile": "fd1dcd76a0bd9678351a1503941a5a875351455d4a6879e76af0af0b6c64772f",
+    "labs/e8e10/environment/fixtures/md-rd/config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+    "labs/e8e10/environment/fixtures/md-rd/main.c": "bfa1c2d1abeb70ba92e60c414923265296dafa0cc98bee068251b0301e6da197",
+    "labs/e8e10/environment/fixtures/md-rd/unused.h": "1e4315549ec63325a22265e33a27e3cff8940d3ceec9756d7d193e9e51b966c9",
+    "labs/e8e10/environment/requirements-dev.in": "40457296154aab4b3db2e2b9c25d2c6440ae9d9a0752b24f838450f64b1826ae",
+    "labs/e8e10/environment/requirements-dev.lock": "24f54d917487599d98e13c5733a75ca4a86652fa11cdccaf863c08e1cc66f5df",
+    "labs/e8e10/environment/scripts/doctor.py": "f2f545e66581cf4b860122941940a60d14daa9eccc628bdf58ad471ff406af47",
+    "labs/e8e10/environment/scripts/lab_cloud.py": "7b18458810390a9ec267c071e99c117b806eb9d80d2c7f519f310ecc127fd4d1",
+    "labs/e8e10/environment/scripts/run_e7_a_gate.py": "f18b2e60a8bf8f1eba0a957db9ec3a288e73bfbd956a782fe75223b0e340d455",
+    "labs/e8e10/environment/scripts/secret_scan.py": "e3aefad5e87201d684841b931b8586a3d81d2930968bfa02867eff41cfcfbc65",
+    "labs/e8e10/environment/scripts/verify_e6_evidence.py": "8583f3e077e5b1bfad399bee6d44d82c0ed03c97368a1413d2d34dca9dcaf948",
+    "labs/e8e10/environment/services/buildchecker/Dockerfile": "5901ef9a36ce8f8f64cc61971d11e048a91b9321a6ce0a4ff52184f4b32d5b3f",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/__init__.py": "3e7097b3bd96f87c4c6962afa8a4cb3a8c3be1b4df775b57828ebd48a9a9d05c",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/cli.py": "6c3663b1f39bf7ecfccebdc82a6235b317e71a6d1c1ce2aa9a9c8ac3e56114d9",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/fullcheck.py": "21a66422856be2d46a28db3569a9645864a83622d552841873e3c6a82fdea0e9",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/smoke.py": "782d355fbf9013825778dff771d18eac5e84b558b6eee73966608755da288d08",
+    "labs/e8e10/environment/services/buildchecker/pytest.ini": "f211820b112f706314629c1055868340301685733ea465af1151e0a92de620cc",
+    "labs/e8e10/environment/services/buildchecker/tests/test_cli.py": "c9c1912e463f6b5e7496f802cb40f9b0e67ddec1fac4ba5651950088ffa0bffb",
+    "labs/e8e10/environment/services/buildchecker/tests/test_fullcheck.py": "c143d2f7ab2608284a3f5a575f593a0f66531f668c8271590d37a799ead46bac",
+    "labs/e8e10/environment/tests/e7/test_e7_a_gate.py": "8a86c9467cebcc178de75c2ba8d76da6059fda54cab8264830141cf64e5bc76d",
+    "labs/e8e10/lab.py": "5b1505cfe131249ee64155f3b4c40718e402aef1a50f1c5ebb4433dae8b2b881",
+    "labs/e8e10/run_leader_241051006.py": "2133915b0a7fdcaf44cf9a05c4e165d3b07990e8ddbd60d739aa13d518bbba74",
+    "labs/e8e10/run_member2_241250096.py": "56e02325c72a4477c788005fee0121eb65294c7ee0b0f97e475077681de95be5",
+    "labs/e8e10/templates/ADR.md": "f46404ace1bd248f15691e586457b9b4979f5711396260120b3865d00bff9aa2",
+    "labs/e8e10/templates/AI_USAGE.md": "c7a3f193fe226fa947ba9e8ff97e800ae67227c2d79070daeb8cdf0e2b333354",
+    "labs/e8e10/templates/个人报告.md": "c68f51aa7754a70f48f633b26c9e3466beb1fd8ea511e5257654fca84bdfbba5",
+    "labs/e8e10/test_leader_241051006.py": "bb3120c905c2810e39cd9a93b52dd899aae38b48ab1221b2a0205e829a9bfadb",
+    "labs/e8e10/test_member1_e8e9.py": "e34bf38280ea275a369d083b431d96430c91f2b07e63be9d05aeed81742fcb86",
+    "labs/e8e10/test_member2_241250096.py": "d0be9d1a06a6ce0b90a2391c21610a8d52d1d70977a324754802e6e591b4a0dc",
+    "labs/e8e10/test_profile.py": "47a389acb9e7c09c40b2d63cb7a6369e6667922da9e7979cc81f8f922bc152df",
+    "run_lab.py": "e222ae531e46d1ec41d4b0186a3910f545fd1356c3a63a0cc2a95efa4e9e03bf"
+  }
+}
