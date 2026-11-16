@@ -4,11 +4,11 @@
 轨道：B  
 实验阶段：E9 mixed  
 输入项目：服务器 `work/241250099/e9-02/mixed/`  
-基线说明：mixed 使用独立生成的 mixed 项目；不引用 E9 顶层 `baseline.json` 作为本项目报告。该文件保留给 direct 风格。
+基线报告：`work/241250099/e9-02/mixed-baseline.json`（mixed 独立项目基线）。E9 顶层 `baseline.json` 仍只对应 direct。
 
 ## 基线与修补
 
-mixed 项目的 Makefile 保留共享变量 `HEADERS`：
+mixed 基线报告由 `work/241250099/e9-02/mixed/` 重新扫描生成，记录该独立项目的 commit、实际依赖、声明依赖和 findings。mixed 项目的 Makefile 保留共享变量 `HEADERS`：
 
 ```make
 HEADERS = unused.h
