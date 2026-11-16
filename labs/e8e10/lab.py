@@ -73,17 +73,39 @@ def scan(p, old=None):
             'resolved':[list(x) for x in sorted(previous-current)],'refreshed':refreshed,'reused':reused,
             'elapsed_s':time.perf_counter()-start}
 
+def _patch_dependencies(raw, text):
+    """Expand only the simple variable assignments supported by this profile."""
+    variables = dict(re.findall(r'^(\w+)\s*=\s*(.*)$', text, re.M))
+    for _ in range(8):
+        if '$' not in raw:
+            break
+        def expand(match):
+            if match[1] not in variables:
+                raise ValueError('UNSUPPORTED_MACRO')
+            return variables[match[1]]
+        raw = re.sub(r'\$\((\w+)\)', expand, raw)
+    if '$' in raw:
+        raise ValueError('UNSUPPORTED_MACRO')
+    if '%' in raw or '|' in raw:
+        raise ValueError('UNSUPPORTED_DECLARATION')
+    return {str(Path(dependency)) for dependency in raw.split()}
+
+
 def patch(p,report):
     if report['commit']!=run(['git','rev-parse','HEAD'],p).strip(): raise ValueError('STALE_REPORT')
+    if not (p/'Makefile').is_file(): raise ValueError('MISSING_INPUT')
     original=(p/'Makefile').read_text(); changed=original; edits=[]
     for f in report['findings']:
         if f['type']!='MISSING': continue
         t,d=f['target'],f['dependency']
         if not re.fullmatch(r'[\w./-]+',d) or '..' in Path(d).parts or Path(d).is_absolute(): raise ValueError('UNSAFE_PATH')
+        if not (p/d).resolve().is_relative_to(p.resolve()): raise ValueError('UNSAFE_PATH')
         if not (p/d).is_file(): raise ValueError('MISSING_INPUT')
         m=re.search(r'^'+re.escape(t)+r': (.*)$',changed,re.M)
         if not m: raise ValueError('UNSUPPORTED_TARGET')
-        raw=m[1]; macros=re.findall(r'\$\((\w+)\)',raw)
+        raw=m[1]
+        if str(Path(d)) in _patch_dependencies(raw, changed): continue
+        macros=re.findall(r'\$\((\w+)\)',raw)
         if raw.strip()==('$(%s)'%macros[0] if macros else ''):
             name=macros[0]; vm=re.search(r'^'+name+r' = (.*)$',changed,re.M)
             if not vm: raise ValueError('UNSUPPORTED_MACRO')
