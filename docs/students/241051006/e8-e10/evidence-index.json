@@ -60,8 +60,8 @@
   ],
   "final_pr_snapshot": "ci/final-pr/ (download latest head run.json and artifacts after documentation commit)",
   "pending": [
-    "member1 and member2 personal deliveries",
-    "merged final group rerun and group submission",
     "E10 personal acceptance"
-  ]
+  ],
+  "group_final_state": "E8_E9_B_FINAL_STATE.json",
+  "group_final_server_source": "fd89a1ccc4d92dd0d5de3775600167636c8c664d"
 }
