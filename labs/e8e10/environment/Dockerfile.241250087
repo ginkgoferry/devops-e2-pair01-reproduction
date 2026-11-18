@@ -1,0 +1,3 @@
+ARG BASE_IMAGE=e7-buildchecker:241250087
+FROM ${BASE_IMAGE}
+COPY --chown=app:app services/buildchecker/ /app/
