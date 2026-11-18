@@ -49,7 +49,15 @@ def scan(p, old=None):
     start=time.perf_counter(); declared,flags=declarations(p)
     if flags not in ['-O0','-O1','-O0 -DMODE=1']: raise ValueError('UNSUPPORTED_FLAGS')
     # Conservative invalidation: all local preprocessor lines, source set and recipes.
-    files={x.name:x.read_text() for x in sorted(p.glob('*')) if x.suffix in ['.c','.h']}
+    files={}
+    for x in sorted(p.rglob('*')):
+        relative=x.relative_to(p)
+        if '.git' in relative.parts or x.suffix not in ['.c','.h']:
+            continue
+        if x.is_symlink() or not x.resolve().is_relative_to(p.resolve()):
+            raise ValueError('UNSAFE_INPUT')
+        if x.is_file():
+            files[relative.as_posix()]=x.read_text()
     key={'directives':{n:[l for l in t.splitlines() if l.lstrip().startswith('#')] for n,t in files.items()},
          'recipes':[l for l in (p/'Makefile').read_text().splitlines() if l.startswith('\t')],
          'flags':flags,'compiler':run(['gcc','--version'],p).splitlines()[0]}
