@@ -54,7 +54,9 @@ def scan(p, old=None):
         relative=x.relative_to(p)
         if '.git' in relative.parts or x.suffix not in ['.c','.h']:
             continue
-        if x.is_symlink() or not x.resolve().is_relative_to(p.resolve()):
+        if x.is_symlink():
+            continue  # Do not read unrelated symlink targets while making the key.
+        if not x.resolve().is_relative_to(p.resolve()):
             raise ValueError('UNSAFE_INPUT')
         if x.is_file():
             files[relative.as_posix()]=x.read_text()
