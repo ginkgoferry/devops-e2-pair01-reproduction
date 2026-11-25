@@ -78,6 +78,26 @@ class LeaderRuntimeContracts(unittest.TestCase):
             self.assertTrue(runtime.records[0]['removed'])
             self.assertFalse(any(call.args[0][1:3] == ['start', '-a'] for call in commands.call_args_list))
 
+    def test_restart_reclaims_matching_owner_and_preserves_other_containers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            runtime = root / 'runtime'
+            for n, cid in enumerate(['a' * 64, 'b' * 64]):
+                folder = runtime / str(n)
+                folder.mkdir(parents=True)
+                pipeline.save(folder / 'container.json', {'Id': cid})
+            done = __import__('subprocess').CompletedProcess
+            own = [{'Config': {'Labels': {'e11e12.owner': str(runtime)}}}]
+            other = [{'Config': {'Labels': {'e11e12.owner': '/different/job/runtime'}}}]
+            with patch.object(image_runtime.subprocess, 'run', side_effect=[
+                    done([], 0, json.dumps(own), ''), done([], 0, '', ''),
+                    done([], 0, json.dumps(other), '')]) as commands:
+                rows = image_runtime.recover_job(root)
+            self.assertTrue(rows[0]['removed'])
+            self.assertEqual(rows[1]['reason'], 'OWNER_MISMATCH')
+            removals = [call.args[0] for call in commands.call_args_list if call.args[0][1:3] == ['rm', '-f']]
+            self.assertEqual(removals, [['docker', 'rm', '-f', 'a' * 64]])
+
 
 if __name__ == '__main__':
     unittest.main()

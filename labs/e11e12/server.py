@@ -19,6 +19,11 @@ class Store:
         for p in root.glob('job-*/state.json'):
             state=json.loads(p.read_text())
             if state['status'] in ('QUEUED','RUNNING'):
+                from image_runtime import recover_job
+                try:
+                    state['runtime_recovery'] = recover_job(p.parent/'evidence')
+                except (OSError, ValueError, __import__('subprocess').SubprocessError) as error:
+                    state['runtime_recovery_error'] = type(error).__name__
                 state.update(status='FAILED',error={'code':'SERVER_RESTARTED','message':'Resubmit with a new key'})
                 save(p,state)
             self.jobs[state['job_id']]=state

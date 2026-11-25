@@ -31,6 +31,30 @@ def host_root():
     raise Failure('HOST_ROOT_REQUIRED', 'Start through run_e11e12.py on the Linux host')
 
 
+def recover_job(evidence):
+    """Reclaim only recorded containers whose owner label matches this job."""
+    evidence = Path(evidence)
+    records = []
+    runtime = evidence / 'runtime'
+    for path in sorted(runtime.glob('*/container.json')):
+        cid = json.loads(path.read_text()).get('Id')
+        if not isinstance(cid, str) or not re.fullmatch(r'[0-9a-f]{64}', cid):
+            continue
+        inspected = subprocess.run(['docker', 'inspect', cid], capture_output=True, text=True, timeout=30)
+        if inspected.returncode:
+            records.append({'container_id': cid, 'already_absent': True})
+            continue
+        info = json.loads(inspected.stdout)[0]
+        if (info['Config'].get('Labels') or {}).get('e11e12.owner') != str(runtime):
+            records.append({'container_id': cid, 'removed': False, 'reason': 'OWNER_MISMATCH'})
+            continue
+        removed = subprocess.run(['docker', 'rm', '-f', cid], capture_output=True, text=True, timeout=30)
+        records.append({'container_id': cid, 'removed': removed.returncode == 0})
+    if runtime.exists():
+        save(evidence / 'runtime-recovery.json', {'reason': 'SERVER_RESTARTED', 'containers': records})
+    return records
+
+
 class ImageRuntime:
     def __init__(self, image_id, evidence):
         self.image_id = immutable_image(image_id)
@@ -49,6 +73,7 @@ class ImageRuntime:
         save(folder / 'input.json', data)
         result_file = folder / 'result.json'
         command = ['docker', 'create', '--network', 'none', '--read-only',
+                   '--label', 'e11e12.owner=' + str(self.evidence),
                    '--cpus', '1', '--memory', '512m', '--pids-limit', '256',
                    '--cap-add', 'SYS_PTRACE', '--security-opt', 'no-new-privileges',
                    '--user', f'{os.getuid()}:{os.getgid()}', '--tmpfs', '/tmp:rw,nosuid,size=64m',
