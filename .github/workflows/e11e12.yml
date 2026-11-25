@@ -1,0 +1,50 @@
+name: E11-E12 integration
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    name: e11e12-integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Configure CI identity and environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/ci-e11e12
+          git config --local user.name 999999999
+          git config --local user.email ci@example.invalid
+          git rev-parse HEAD > work/ci-e11e12/commit.txt
+          docker version > work/ci-e11e12/docker-version.txt
+          docker build --progress=plain --build-arg BASE_IMAGE=python:3.13-slim@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74 \
+            -f labs/e11e12/environment/services/buildchecker/Dockerfile \
+            -t course-e11e12:999999999 labs/e11e12/environment 2>&1 | tee work/ci-e11e12/build.log
+          docker image inspect course-e11e12:999999999 > work/ci-e11e12/image-inspect.json
+      - name: Contracts and integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/course" -w /course course-e11e12:999999999 \
+            python3 -m unittest discover -s labs/e8e10 -p 'test_*.py' -v \
+            2>&1 | tee work/ci-e11e12/e8e10-regression.log
+          python3 run_e11e12.py test 2>&1 | tee work/ci-e11e12/contract-tests.log
+          python3 run_e11e12.py prepare 2>&1 | tee work/ci-e11e12/prepare.log
+          for mode in e11-a e11-b e12; do
+            python3 run_e11e12.py run --request "data/integration-sample/$mode.json" --out "work/ci-$mode" \
+              2>&1 | tee "work/ci-e11e12/$mode.log"
+          done
+          cp data/integration-sample/dataset.json work/ci-e11e12/dataset.json
+          cp data/integration-sample/*.json work/ci-e11e12/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: e11e12-evidence-${{ github.run_id }}
+          path: work/
+          include-hidden-files: true
+          retention-days: 14
