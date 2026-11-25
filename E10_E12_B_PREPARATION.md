@@ -2,6 +2,8 @@
 
 公共起点由[准备PR #37](https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/37)发布。三人分工见B_GROUP_ASSIGNMENT.md；实际状态、版本及执行文件哈希见E10_E12_B_PREPARATION.json。
 
+本页保留准备阶段的版本和测试数量。组长后续实现与当前受控验收记录见 `docs/students/241051006/e11-e12/个人报告.md`，不改写本页历史测量。
+
 ## 已完成
 
 - 增量导入run_e11e12.py、labs/e11e12、接口及报告模板；原A/B实现、34项E8—E10测试和E7工作流保持。

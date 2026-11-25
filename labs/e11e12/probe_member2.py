@@ -43,7 +43,8 @@ def probe(url, request, out):
     for name in ('candidate.patch','incremental-check.json','incremental-report.json','repair.json','recheck.json','draft.json','full-check.json','target-full/findings.json'):
         raw,headers=call('download-'+name.replace('/','-'),'GET',path+'/files/'+name)
         ref=next(a for a in manifest['artifacts'] if a['uri']=='artifact://'+jid+'/'+name)
-        digest=hashlib.sha256(raw).hexdigest();assert digest==ref['sha256']==headers['X-Content-SHA256']
+        normalized_headers={key.lower():value for key,value in headers.items()}
+        digest=hashlib.sha256(raw).hexdigest();assert digest==ref['sha256']==normalized_headers['x-content-sha256']
         dest=out/'bundle'/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
     for label,name in (('traversal','%2e%2e/state.json'),('git-path','target-project/.git/config'),('missing-file','missing')):
         call(label,'GET',path+'/files/'+name,expected=404)
