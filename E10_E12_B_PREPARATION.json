@@ -1,0 +1,68 @@
+{
+  "scope": "PUBLIC_PREPARATION_ONLY",
+  "source_sha": "5dd9aae4fa24f0987624d3566b2ebdedd7dc543d",
+  "image_id": "sha256:c1ce84e4a74d14b596e457e198bc5964a7f25e241ea3d42e91233503e1d0fcd4",
+  "old_tests": 34,
+  "contract_tests": 10,
+  "e10_reference": "PASS",
+  "e11_a": "PASS",
+  "e11_b": "PASS",
+  "e12_cli": "PASS",
+  "e12_http": "PASS",
+  "dataset": {
+    "source": "course-generated controlled C/Make project",
+    "base_commit": "5bca7fb95e69c2374a738b0f604e085bf287148c",
+    "target_commit": "8c45fdcdec5ae09d94265aa1c11146e41af7cc27",
+    "candidate_source": "recorded dependency-install pattern adapted to the two-source-file project",
+    "expected_output": "1",
+    "purpose": "classroom baseline; replace request paths with your own project for real-data integration"
+  },
+  "personal_acceptance": "PENDING",
+  "real_project": "PENDING",
+  "draft_image_handoff": "PENDING",
+  "a_b_independent_consumption": "PENDING",
+  "status": "READY_FOR_MEMBER_DEVELOPMENT",
+  "prepared_on": "2026-11-25",
+  "source_parent": "d33996b4b8ac5f92ae93bcbd23a437553a48ece5",
+  "preparation_pr": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/37",
+  "server_root": "/home/s241051006/241051006/e10-e12-preparation-20261125",
+  "image_tags": [
+    "course-e11e12:241051006",
+    "course-e11e12:241250099",
+    "course-e11e12:241250096"
+  ],
+  "api_preflight": {
+    "scope": "course sample HTTP preflight; not independent A/B handoff",
+    "status": "SUCCEEDED",
+    "job_id": "job-5005c95665bd4c379e6f3da7cce81cb4",
+    "trace_id": "trace-ca1d660750eb4e7886e4f54d4ece002f",
+    "stages": [
+      "draft",
+      "full-check",
+      "incremental-check",
+      "repair",
+      "recheck"
+    ],
+    "patch_sha256": "88074f66c291dcad1344c48f6a2b9ddd42d235d9d0415c85fb33310c5b7cb2af"
+  },
+  "raw_evidence_archive": "e10-e12-preparation-work-20261125.tar.gz",
+  "raw_evidence_sha256": "5492622c15afecaa677b6a9d69bcfa47f33ea754b9775246877d99bbd270486b",
+  "resource": {
+    "visible_mem_mib": 1771,
+    "default_min_gib": 4,
+    "default_doctor_exit": 1,
+    "low_memory_profile": "existing user-approved small-fixture environment"
+  },
+  "a_b_confirmation": "PENDING; proposed contract available, no confirmation fabricated",
+  "runtime_code_sha256": {
+    "run_e11e12.py": "70645538da0cfcdf4e35b2629b5303b6ed951a300ff74ab05888b943bec66e0c",
+    "labs/e11e12/pipeline.py": "277ff226dce192ac5389a44e60c126f55ad2bba9d30f324be90018cb25350d3b",
+    "labs/e11e12/server.py": "719c89df41ad9624d290943a766498fc2dbc22c6843355fd0156bc4bf3b40a0c",
+    "labs/e11e12/prepare.py": "e7742783fe8b84246158d21cccbddb2deebd63417dc93bbed8d83afd21ba2c82",
+    "labs/e11e12/test_contract.py": "bbce560aba1ddabb66191652a3164e28d93c240b503344a3b28f4b2be69d72fe",
+    "labs/e11e12/vendor/draft/autobuild.py": "46afe8c9016f78f217372e6cdfef70ed495f9577677806ee87712e49160ff6fd",
+    "labs/e11e12/environment/services/buildchecker/Dockerfile": "68a32b4bff2612b57ebe8611507ca728da9bbd7205af40faff15f1b3399092af",
+    "labs/e8e10/lab.py": "cf4afba0be511f49455f591a0277adbb21954d5985b277c3241f7bfd0411ec39",
+    "run_lab.py": "e222ae531e46d1ec41d4b0186a3910f545fd1356c3a63a0cc2a95efa4e9e03bf"
+  }
+}
