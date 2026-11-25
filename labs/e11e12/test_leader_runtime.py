@@ -1,7 +1,7 @@
 """Contracts for immutable runtime handoff and failure propagation."""
-import copy
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -65,8 +65,8 @@ class LeaderRuntimeContracts(unittest.TestCase):
             runtime.evidence = Path(directory)
             runtime.host = Path('/host/checkout')
             runtime.records = []
-            created = __import__('subprocess').CompletedProcess([], 0, 'b' * 64, '')
-            removed = __import__('subprocess').CompletedProcess([], 0, '', '')
+            created = subprocess.CompletedProcess([], 0, 'b' * 64, '')
+            removed = subprocess.CompletedProcess([], 0, '', '')
             info = [{'Image': 'sha256:' + 'c' * 64, 'HostConfig': {'NetworkMode': 'none', 'ReadonlyRootfs': True},
                      'Config': {'User': '1000:1000'}}]
             with patch.object(image_runtime, 'ROOT', Path(directory)), \
@@ -86,7 +86,7 @@ class LeaderRuntimeContracts(unittest.TestCase):
                 folder = runtime / str(n)
                 folder.mkdir(parents=True)
                 pipeline.save(folder / 'container.json', {'Id': cid})
-            done = __import__('subprocess').CompletedProcess
+            done = subprocess.CompletedProcess
             own = [{'Config': {'Labels': {'e11e12.owner': str(runtime)}}}]
             other = [{'Config': {'Labels': {'e11e12.owner': '/different/job/runtime'}}}]
             with patch.object(image_runtime.subprocess, 'run', side_effect=[
