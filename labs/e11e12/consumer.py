@@ -8,8 +8,8 @@ from pipeline import Failure, check_envelope, load_artifact, save, snapshot
 from lab import patch, validate, run
 
 
-def consume(repo, target, report, sha256, bundle, out):
-    repo, report, bundle, out = (Path(p).resolve() for p in (repo, report, bundle, out))
+def verify_handoff(repo, target, report, sha256, bundle):
+    repo, report, bundle = (Path(p).resolve() for p in (repo, report, bundle))
     # No source checkout, patch, or output writes until the complete handoff passes.
     envelope = load_artifact(report, sha256)
     if not isinstance(envelope, dict):
@@ -50,19 +50,36 @@ def consume(repo, target, report, sha256, bundle, out):
         raise Failure('SCHEMA_MISMATCH', 'incremental-report.json required')
     if run(['git', 'rev-parse', '--verify', target+'^{commit}'], repo).strip() != target:
         raise Failure('STALE_REPORT', 'Use the complete target SHA')
+    return envelope, current
+
+
+def consume(repo, target, report, sha256, bundle, out, image_id=None):
+    repo, report, bundle, out = (Path(p).resolve() for p in (repo, report, bundle, out))
+    envelope, current = verify_handoff(repo, target, report, sha256, bundle)
+    if image_id is not None and envelope.get('execution_image_id') != image_id:
+        raise Failure('IMAGE_MISMATCH', 'Consumer image must match upstream execution_image_id')
     if out.exists():
         raise Failure('OUTPUT_EXISTS', 'Use a new output directory')
+    runtime = None
+    if image_id is not None:
+        from image_runtime import ImageRuntime
+        runtime = ImageRuntime(image_id, out / 'runtime')
     # Keep the original repository byte-for-byte unchanged, including accepted runs.
     project = out/'project'
     snapshot(repo, target, project, out/'logs')
     save(out/'input-envelope.json', envelope)
-    diff, edits = patch(project, current)
+    diff, edits = runtime.patch(project, current) if runtime else patch(project, current)
     (out/'candidate.patch').write_text(diff)
     save(out/'repair-plan.json', edits)
-    verdict = validate(project, out/'candidate.patch', out/'validation')
+    verdict = (runtime.validate if runtime else validate)(project, out/'candidate.patch', out/'validation')
+    final = runtime.full(project, out/'final-full') if runtime and verdict['accepted'] else None
+    if final and any(f['type'] == 'MISSING' for f in final['findings']):
+        raise Failure('RECHECK_FAILED', 'MD remains after independent same-image consumption')
     result = {'schema_version':'e11e12-1', 'kind':'b-consumption', 'job_id':envelope.get('job_id'),
               'trace_id':envelope.get('trace_id'), 'commit':target, 'input_sha256':sha256,
               'status':'SUCCEEDED' if verdict['accepted'] else 'FAILED', 'validation':verdict}
+    if runtime:
+        result.update(execution_image_id=runtime.image_id, final_findings=final['findings'] if final else None)
     save(out/'result.json', result)
     return result
 
@@ -71,6 +88,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('repo','target','report','sha256','bundle','out'):
         p.add_argument('--'+name, required=True)
+    p.add_argument('--image-id', help='Use the upstream immutable DRAFT image for patch/validation/recheck')
     a=p.parse_args()
     try:
         r=consume(**vars(a)); print(json.dumps(r,ensure_ascii=False)); return 0 if r['status']=='SUCCEEDED' else 1

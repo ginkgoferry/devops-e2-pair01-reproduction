@@ -76,14 +76,20 @@ def execute(request, out, job_id=None):
         raise Failure('OUTPUT_EXISTS', 'Use a fresh output directory')
     out.mkdir(parents=True, exist_ok=True)
     result = {'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,'status':'RUNNING','stages':[]}
+    runtime = None
     save(out/'request.json',request)
     def stage(name, commit, payload, files=()):
         envelope = {'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,'kind':name,
                     'commit':commit,'status':'SUCCEEDED','data':payload,
                     'artifacts':[artifact(p,out,job_id) for p in files]}
+        if runtime:
+            envelope['execution_image_id'] = runtime.image_id
+        elif name == 'draft':
+            envelope['execution_image_id'] = payload['attempts'][-1]['image_id']
         save(out/(name+'.json'),envelope)
         result['stages'].append({'name':name,'artifact':artifact(out/(name+'.json'),out,job_id)})
         return envelope
+    before = None
     try:
         mode=request['mode']
         if mode not in ('e11-a','e11-b','e12'):
@@ -96,15 +102,19 @@ def execute(request, out, job_id=None):
         target_sha=snapshot(repo,request['target'],target,out/'logs')
         result.update(base_commit=base_sha,target_commit=target_sha)
         if mode in ('e11-b','e12'):
-            from draft.autobuild import auto_build
+            from draft_adapter import build
             candidate=Path(request['candidate']).resolve()
-            draft=auto_build(target,candidate,out/'draft-build',request.get('expected_output','1'),timeout=request.get('build_timeout',600))
+            draft=build(target,candidate,out/'draft-build',request.get('expected_output','1'),request.get('build_timeout',600))
             if draft['status']!='SUCCEEDED':
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
+            from image_runtime import ImageRuntime
+            runtime = ImageRuntime(draft['attempts'][-1]['image_id'], out/'runtime')
+            result['execution_image_id'] = runtime.image_id
+            result['toolchain'] = runtime.toolchain
         if mode in ('e11-a','e12'):
-            base_full=full(base,out/'baseline-full')
-            old=scan(base)
+            base_full=(runtime.full if runtime else full)(base,out/'baseline-full')
+            old=(runtime.scan if runtime else scan)(base)
             edges=json.loads((out/'baseline-full/actual-graph.json').read_text())
             projected={t:sorted({e['dependency'] for e in edges if e['target']==t}) for t in ('main.o','helper.o')}
             if projected != old['actual']:
@@ -113,12 +123,18 @@ def execute(request, out, job_id=None):
             save(out/'baseline-cache.json',old)
             baseline=stage('full-check',base_sha,base_full,[out/'baseline-full/actual-graph.json',out/'baseline-full/findings.json',out/'baseline-cache.json'])
             check_envelope(baseline,base_sha,'full-check')
-            current=scan(target,old)
+            current=(runtime.scan if runtime else scan)(target,old)
             save(out/'incremental-report.json',current)
-            reference=full(target,out/'target-full')
+            reference=(runtime.full if runtime else full)(target,out/'target-full')
             if normalized(reference['findings']) != normalized(current['findings']):
                 raise Failure('FINDINGS_MISMATCH','Incremental/full object-target findings differ')
             md_envelope=stage('incremental-check',target_sha,current,[out/'incremental-report.json',out/'target-full/findings.json'])
+            from consumer import verify_handoff
+            verify_handoff(repo,target_sha,out/'incremental-check.json',
+                           result['stages'][-1]['artifact']['sha256'],out)
+            save(out/'input-handoff.json',{'verified':True,'producer_job_id':job_id,
+                 'trace_id':trace_id,'target_commit':target_sha,
+                 'report_sha256':result['stages'][-1]['artifact']['sha256']})
         else:
             # E11-B still consumes a fixed MD input, separately from A's live output.
             fixed=Path(request['fixed_report'])
@@ -135,22 +151,24 @@ def execute(request, out, job_id=None):
             check_envelope(md_envelope,target_sha)
             current=md_envelope['data']
             before=(target/'Makefile').read_bytes()
-            diff,edits=patch(target,current)
+            diff,edits=runtime.patch(target,current)
             if not diff:
                 raise Failure('NO_MISSING_DEPENDENCY','No MD to repair')
             patchfile=out/'candidate.patch';patchfile.write_text(diff,encoding='utf-8')
             save(out/'repair-plan.json',edits)
             stage('repair',target_sha,{'edits':edits,'input_report':artifact(out/(md_envelope['kind']+'.json'),out,job_id)},[patchfile,out/'repair-plan.json'])
-            verdict=validate(target,patchfile,out/'validation')
+            verdict=runtime.validate(target,patchfile,out/'validation')
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
-            final=full(target,out/'final-full')
+            final=runtime.full(target,out/'final-full')
             if any(f['type']=='MISSING' for f in final['findings']):
                 (target/'Makefile').write_bytes(before)
                 raise Failure('RECHECK_FAILED','MD remains; working-copy declaration restored')
             stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],'patched_makefile_sha256':hashlib.sha256((target/'Makefile').read_bytes()).hexdigest()},[out/'validation/validation.json',out/'final-full/findings.json'])
         result['status']='SUCCEEDED'
     except (Failure,ValueError,OSError,KeyError,subprocess.TimeoutExpired) as exc:
+        if before is not None:
+            (target/'Makefile').write_bytes(before)
         result.update(status='TIMED_OUT' if isinstance(exc,subprocess.TimeoutExpired) else 'FAILED',error={'code':getattr(exc,'code','EXECUTION_FAILED'),'message':str(exc)})
     result['artifacts']=[artifact(p,out,job_id) for p in sorted(out.rglob('*')) if p.is_file() and '.git' not in p.parts and not p.is_symlink()]
     save(out/'result.json',result)
