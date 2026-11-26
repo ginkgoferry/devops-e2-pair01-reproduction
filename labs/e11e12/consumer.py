@@ -55,9 +55,15 @@ def verify_handoff(repo, target, report, sha256, bundle):
     return envelope, current
 
 
-def consume(repo, target, report, sha256, bundle, out, image_id=None):
+def consume(repo, target, report, sha256, bundle, out, image_id=None, profile=None):
     repo, report, bundle, out = (Path(p).resolve() for p in (repo, report, bundle, out))
     envelope, current = verify_handoff(repo, target, report, sha256, bundle)
+    selected_profile = profile or current.get('profile')
+    clib = selected_profile == 'clib-e3-posix'
+    if clib and current.get('profile') != selected_profile:
+        raise Failure('SCHEMA_MISMATCH', 'Clib report must explicitly declare its profile')
+    if clib and not (image_id or envelope.get('execution_image_id')):
+        raise Failure('INVALID_IMAGE_ID', 'Clib consumption requires its DRAFT image')
     # An upstream image identity is a contract, including when --image-id is omitted.
     image_id = image_id or envelope.get('execution_image_id')
     if image_id is not None and envelope.get('execution_image_id') != image_id:
@@ -70,14 +76,27 @@ def consume(repo, target, report, sha256, bundle, out, image_id=None):
         runtime = ImageRuntime(image_id, out / 'runtime')
     # Keep the original repository byte-for-byte unchanged, including accepted runs.
     project = out/'project'
-    snapshot(repo, target, project, out/'logs')
+    if clib:
+        from clib_consumer import clone
+        clone(repo, target, project, out/'logs')
+    else:
+        snapshot(repo, target, project, out/'logs')
     before = (project/'Makefile').read_bytes()
     save(out/'input-envelope.json', envelope)
-    diff, edits = runtime.patch(project, current) if runtime else patch(project, current)
+    if clib:
+        response=runtime.run('clib-patch', {'project':str(project),'report':current})
+        diff,edits=response['diff'],response['edits']
+    else:
+        diff, edits = runtime.patch(project, current) if runtime else patch(project, current)
+    if not diff:raise Failure('NO_MISSING_DEPENDENCY','No candidate edits; do not count an empty patch as repair')
     (out/'candidate.patch').write_text(diff)
     save(out/'repair-plan.json', edits)
-    verdict = (runtime.validate if runtime else validate)(project, out/'candidate.patch', out/'validation')
-    final = runtime.full(project, out/'final-full') if runtime and verdict['accepted'] else None
+    if clib:
+        verdict=runtime.run('clib-validate', {'project':str(project),'patch':str(out/'candidate.patch'),'out':str(out/'validation')})
+        final=runtime.run('clib-full', {'project':str(project),'out':str(out/'final-full')}) if verdict['accepted'] else None
+    else:
+        verdict = (runtime.validate if runtime else validate)(project, out/'candidate.patch', out/'validation')
+        final = runtime.full(project, out/'final-full') if runtime and verdict['accepted'] else None
     if final and any(f['type'] == 'MISSING' for f in final['findings']):
         (project/'Makefile').write_bytes(before)
         save(out/'recheck-failure.json', {'error':'RECHECK_FAILED','source_unchanged':True,'findings':final['findings']})
@@ -95,6 +114,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('repo','target','report','sha256','bundle','out'):
         p.add_argument('--'+name, required=True)
+    p.add_argument('--profile', choices=['clib-e3-posix'], help='Original clib E3 shared BINS adapter')
     p.add_argument('--image-id', help='Use the upstream immutable DRAFT image for patch/validation/recheck')
     a=p.parse_args()
     try:

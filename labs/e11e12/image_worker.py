@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / 'labs/e8e10'),
+sys.path[:0] = [str(ROOT / 'labs/e11e12'), str(ROOT / 'labs/e8e10'),
                str(ROOT / 'labs/e11e12/environment/services/buildchecker')]
 from lab import patch, scan, validate
 from buildchecker.fullcheck import full_check
@@ -24,6 +24,13 @@ def execute(operation, data):
                 'tools': {name: subprocess.check_output([name, '--version'], text=True).splitlines()[0]
                           for name in names}}
     project = Path(data['project'])
+    if operation.startswith('clib-'):
+        import clib_consumer
+        if operation=='clib-patch':
+            diff,edits=clib_consumer.patch(project,data['report']);return {'diff':diff,'edits':edits}
+        if operation=='clib-validate':return clib_consumer.validate(project,Path(data['patch']),Path(data['out']))
+        if operation=='clib-full':return clib_consumer.full(project,Path(data['out']))
+        raise ValueError('Unknown clib operation')
     if operation == 'full':
         result = full_check(project, Path(data['out']))
         if result['status'] != 'SUCCEEDED':
@@ -43,7 +50,7 @@ def execute(operation, data):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('operation', choices=['probe', 'full', 'scan', 'patch', 'validate'])
+    p.add_argument('operation', choices=['probe', 'full', 'scan', 'patch', 'validate', 'clib-patch', 'clib-validate', 'clib-full'])
     p.add_argument('--input', type=Path, required=True)
     p.add_argument('--result', type=Path, required=True)
     a = p.parse_args()
