@@ -33,7 +33,8 @@ class Store:
         if not isinstance(request,dict):raise ValueError('input must be a JSON object')
         if not isinstance(key,str) or not key or len(key)>128:raise ValueError('idempotency_key required, max 128 characters')
         if request.get('mode') not in ('e11-a','e11-b','e12'):raise ValueError('Unknown mode')
-        for field in ('repo','candidate','fixed_report'):
+        if request.get('profile','classroom') not in ('classroom','clib-e3-posix'):raise ValueError('Unknown project profile')
+        for field in ('repo','candidate','fixed_report','broken_dockerfile'):
             if field in request:
                 if not isinstance(request[field],str) or not request[field]:raise ValueError(field+' must be a nonempty path')
                 path=Path(request[field]).resolve()
@@ -43,6 +44,7 @@ class Store:
             if not isinstance(request[field],str) or not request[field].strip():raise ValueError(field+' must be a nonempty revision')
         if request['mode'] in ('e11-b','e12') and not request.get('candidate'):raise ValueError('candidate required')
         if request['mode']=='e11-b' and not request.get('fixed_report'):raise ValueError('fixed_report required')
+        if request.get('profile')=='clib-e3-posix' and request['mode']=='e11-b' and not request.get('broken_dockerfile'):raise ValueError('broken_dockerfile required for clib')
         if not isinstance(request.get('expected_output','1'),str):raise ValueError('expected_output must be a string')
         timeout=request.get('build_timeout',600)
         if isinstance(timeout,bool) or not isinstance(timeout,(int,float)) or not math.isfinite(timeout) or not 0<timeout<=3600:raise ValueError('build_timeout must be in (0,3600]')

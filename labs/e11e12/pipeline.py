@@ -94,17 +94,27 @@ def execute(request, out, job_id=None):
         mode=request['mode']
         if mode not in ('e11-a','e11-b','e12'):
             raise Failure('INVALID_REQUEST','Unknown mode')
+        profile = request.get('profile', 'classroom')
+        if profile not in ('classroom', 'clib-e3-posix'):
+            raise Failure('INVALID_REQUEST', 'Unknown project profile')
+        clib = profile == 'clib-e3-posix'
+        if clib:
+            import clib_pipeline
+            clib_pipeline.check_request(request)
+            result.update(profile=profile, verification_scope='B_TARGET_RECHECK_NOT_A_FULL_CLEAN_GRAPH')
         repo=Path(request['repo']).resolve()
         if not repo.is_dir():
             raise Failure('INVALID_REQUEST','Repository missing')
         base=out/'base-project'; target=out/'target-project'
-        base_sha=snapshot(repo,request['base'],base,out/'logs')
-        target_sha=snapshot(repo,request['target'],target,out/'logs')
+        take_snapshot = clib_pipeline.snapshot if clib else snapshot
+        base_sha=take_snapshot(repo,request['base'],base,out/'logs')
+        target_sha=take_snapshot(repo,request['target'],target,out/'logs')
         result.update(base_commit=base_sha,target_commit=target_sha)
         if mode in ('e11-b','e12'):
             from draft_adapter import build
             candidate=Path(request['candidate']).resolve()
-            draft=build(target,candidate,out/'draft-build',request.get('expected_output','1'),request.get('build_timeout',600))
+            context = clib_pipeline.build_context(target, request['broken_dockerfile'], out/'draft-context') if clib else target
+            draft=build(context,candidate,out/'draft-build',request.get('expected_output','2.8.5' if clib else '1'),request.get('build_timeout',600))
             if draft['status']!='SUCCEEDED':
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
@@ -151,20 +161,27 @@ def execute(request, out, job_id=None):
             check_envelope(md_envelope,target_sha)
             current=md_envelope['data']
             before=(target/'Makefile').read_bytes()
-            diff,edits=runtime.patch(target,current)
+            if clib:
+                response=runtime.run('clib-patch', {'project':str(target), 'report':current})
+                diff,edits=response['diff'],response['edits']
+            else:
+                diff,edits=runtime.patch(target,current)
             if not diff:
                 raise Failure('NO_MISSING_DEPENDENCY','No MD to repair')
             patchfile=out/'candidate.patch';patchfile.write_text(diff,encoding='utf-8')
             save(out/'repair-plan.json',edits)
             stage('repair',target_sha,{'edits':edits,'input_report':artifact(out/(md_envelope['kind']+'.json'),out,job_id)},[patchfile,out/'repair-plan.json'])
-            verdict=runtime.validate(target,patchfile,out/'validation')
+            verdict=runtime.run('clib-validate', {'project':str(target), 'patch':str(patchfile), 'out':str(out/'validation')}) if clib else runtime.validate(target,patchfile,out/'validation')
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
-            final=runtime.full(target,out/'final-full')
+            final=runtime.run('clib-full', {'project':str(target), 'out':str(out/'final-full')}) if clib else runtime.full(target,out/'final-full')
             if any(f['type']=='MISSING' for f in final['findings']):
                 (target/'Makefile').write_bytes(before)
                 raise Failure('RECHECK_FAILED','MD remains; working-copy declaration restored')
-            stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],'patched_makefile_sha256':hashlib.sha256((target/'Makefile').read_bytes()).hexdigest()},[out/'validation/validation.json',out/'final-full/findings.json'])
+            files=[out/'validation/validation.json',out/'final-full/findings.json']
+            if clib:
+                files.append(out/'final-full/target-findings.json')
+            stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],'recheck_scope':final.get('recheck_scope','full'), 'patched_makefile_sha256':hashlib.sha256((target/'Makefile').read_bytes()).hexdigest()},files)
         result['status']='SUCCEEDED'
     except (Failure,ValueError,OSError,KeyError,subprocess.TimeoutExpired) as exc:
         if before is not None:
