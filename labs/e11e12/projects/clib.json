@@ -13,29 +13,84 @@
     "declaration_rule": "$(BINS)",
     "compiler": "cc",
     "make_variables": {},
-    "clean": ["make", "clean"],
-    "build": ["make", "clib-configure"],
-    "regression_build": ["make", "all"],
-    "system_dependencies": ["gcc", "make", "git", "strace", "libc6-dev", "libcurl4-openssl-dev"],
+    "clean": [
+      "make",
+      "clean"
+    ],
+    "build": [
+      "make",
+      "clib-configure"
+    ],
+    "regression_build": [
+      "make",
+      "all"
+    ],
+    "system_dependencies": [
+      "gcc",
+      "make",
+      "git",
+      "strace",
+      "libc6-dev",
+      "libcurl4-openssl-dev"
+    ],
     "verify": {
-      "command": ["clib-configure"],
+      "command": [
+        "clib-configure"
+      ],
       "working_directory": "isolated directory containing only clib.json with name=probe version=1.0.0",
       "exit_code": 0,
       "stdout_contains": "configured 0 packages"
+    },
+    "b_dynamic_recheck": {
+      "prepare": "python3 labs/e11e12/clib_recheck_prepare.py",
+      "trace_build": "make clib-configure",
+      "scope": "original dependency objects prebuilt outside trace; configured target recipe under strace, not A full clean-build graph",
+      "reason": "reference BuildChecker requires one final output per recipe; GCC dependency rules emit both .o and .d"
     }
   },
   "expectations": {
     "C0": "COMMON_SRC missing from shared BINS prerequisites; source changes miss incremental relink",
     "C1": "upstream macro fix declares COMMON_SRC; source changes relink; version header still needs separate verification",
     "C2": "successor pthread_cancel feature-test change; keep original Makefile and compiler configuration",
-    "source_change": {"path": "src/common/clib-settings.c", "before": "{\"clib.json\", \"package.json\", 0}", "after": "{\"custom-manifest.json\", 0}", "old_manifest_exit_after_rebuild": 244},
-    "header_change": {"path": "src/version.h", "reference": "e3/verification/patches/clib-implicit.patch", "new_versions": ["9.9.2", "9.9.3"]}
+    "source_change": {
+      "path": "src/common/clib-settings.c",
+      "before": "{\"clib.json\", \"package.json\", 0}",
+      "after": "{\"custom-manifest.json\", 0}",
+      "old_manifest_exit_after_rebuild": 244
+    },
+    "header_change": {
+      "path": "src/version.h",
+      "reference": "e3/verification/patches/clib-implicit.patch",
+      "new_versions": [
+        "9.9.2",
+        "9.9.3"
+      ]
+    }
   },
-  "candidate_sources": ["e3/draft/Dockerfile.reference", "e5/B-draft/docs/241051006/final-inputs/selected.Dockerfile"],
+  "candidate_sources": [
+    "e3/draft/Dockerfile.reference",
+    "e5/B-draft/docs/241051006/final-inputs/selected.Dockerfile"
+  ],
   "handoff": {
-    "required": ["base label and full SHA", "target label and full SHA", "compiler flags", "A incremental-check envelope and independent SHA256", "all referenced artifacts", "DRAFT execution_image_id"],
+    "required": [
+      "base label and full SHA",
+      "target label and full SHA",
+      "compiler flags",
+      "A incremental-check envelope and independent SHA256",
+      "all referenced artifacts",
+      "DRAFT execution_image_id"
+    ],
     "repair_reproduction_target": "C0",
-    "incremental_comparison_pairs": [["C0", "C1"], ["C1", "C2"]],
+    "incremental_comparison_pairs": [
+      [
+        "C0",
+        "C1"
+      ],
+      [
+        "C1",
+        "C2"
+      ]
+    ],
     "note": "C1 already repairs COMMON_SRC; do not relabel it as the original C0 missing-source bug. Final base/target choice must match A's actual report."
   }
 }

@@ -52,10 +52,12 @@ def patch(project, report):
 
 def full(project, out):
     from buildchecker.fullcheck import full_check
-    result=full_check(project,out,build_command='make clib-configure',timeout=180)
+    preparation=Path(__file__).resolve().with_name('clib_recheck_prepare.py')
+    result=full_check(project,out,clean_command='python3 '+str(preparation),build_command='make clib-configure',timeout=180)
     if result['status']!='SUCCEEDED':raise ValueError('CLIB_RECHECK_FAILED '+str(result.get('error')))
     result['findings']=[f for f in result['findings'] if f['target']==TARGET]
     result['configured_target']=TARGET
+    result['recheck_scope']='clib-configure target recipe, original prerequisite objects prebuilt; not an A full clean-build graph'
     save(out/'target-findings.json',result)
     return result
 
