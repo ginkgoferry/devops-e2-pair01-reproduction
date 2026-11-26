@@ -23,4 +23,21 @@ python3 run_e11e12.py serve --port 8081
 
 成员2独立交接下载：`python3 labs/e11e12/fetch_handoff.py --url http://127.0.0.1:18083 --job job-实际编号 --target 完整SHA --out work/a-handoff-新目录`，通过清单、文件及响应头哈希校验后交给consumer。报告指定镜像时自动使用该镜像，不能因漏传参数回退编排器。
 
-真实项目沿用E3 clib C0/C1/C2，配置见projects/clib.json；prepare_clib.py从已有完整上游克隆校验原SHA/祖先关系及旧哈希。B独立消费支持`--profile clib-e3-posix`，报告需声明相同profile和执行镜像。B目标动态复检的预处理及范围见clib_recheck_prepare.py；共享pipeline仍需A/组长接入clib检测，当前固定预跑不代表正式clib五阶段验收。
+真实项目沿用E3 clib C0/C1/C2，配置见projects/clib.json；prepare_clib.py从已有完整上游克隆校验原SHA/祖先关系及旧哈希。B独立消费支持`--profile clib-e3-posix`，报告需声明相同profile和执行镜像。B目标动态复检的预处理及范围见clib_recheck_prepare.py。
+
+## clib公共E11-B入口
+
+组长已接入公共pipeline/API。准备已有上游历史到data/clib-source，成员2已交付的B固定输入到data/recorded-b-input.json；在本人Linux克隆执行：
+
+```sh
+docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e PYTHONPATH=/course/labs/e11e12:/course/labs/e8e10:/app \
+  -v "$PWD:/course" -w /course "course-e11e12:$(git config --local user.name)" \
+  python3 labs/e11e12/prepare_clib_leader.py --source /course/data/clib-source \
+  --fixed-input /course/data/recorded-b-input.json --out /course/data/clib-leader
+python3 run_e11e12.py run --request data/clib-leader/e11-b.json --out work/clib-e11-b-01
+```
+
+请求增加`profile=clib-e3-posix`和`broken_dockerfile`。准备脚本固定C0修复输入，保存来源及哈希；原Git提交不增加Dockerfile，环境故障文件只叠加到独立构建上下文。CLI/API使用同一调度，四阶段为draft→fixed-md→repair→recheck。原recipe、RD和上游源文件保留。
+
+该profile的E11-A/E12明确返回A_ADAPTER_REQUIRED，不把B目标复检当作A整项目clean-build检测。A侧clib全量/增量适配、实际报告及正式五阶段验收仍待交接；data/clib-leader/e12-pending.json仅记录原C0→C1比较约定，不能作为成功验收。已有classroom五阶段路线保留。

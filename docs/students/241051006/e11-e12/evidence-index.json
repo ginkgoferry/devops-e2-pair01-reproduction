@@ -105,5 +105,107 @@
     "member1 real project and configuration",
     "formal A-group report and artefacts",
     "formal A/B joint acceptance and protected merge"
-  ]
+  ],
+  "historical_entry_date": "2026-11-25",
+  "update_20261126": {
+    "source_sha": "4532bc7ad99e4e54ef34283e6b76e46fe6fcea87",
+    "counts": {
+      "directed": 6,
+      "regression": 37,
+      "contracts": 44
+    },
+    "total_full_tests": 81,
+    "leader_new_this_round": 6,
+    "clib_public_cli": "PASS",
+    "clib_public_http": "PASS",
+    "clib_source_unchanged": true,
+    "classroom_e12_http": "PASS",
+    "downloaded_report_independent_consumption": "PASS",
+    "clib_formal_e12": "A_ADAPTER_REQUIRED",
+    "formal_a_handoff": false,
+    "runtime_checks": [
+      {
+        "path": "work/leader/clib-cli",
+        "image_id": "sha256:4e4cf84134123cd9e10f239bf6bebbfd5a144eb4f9c7d9c6a1b1994432ddcb7e",
+        "executions": 4
+      },
+      {
+        "path": "work/api-jobs/job-5cb08802fde34035a71b2827d7d8fbec/evidence",
+        "image_id": "sha256:2382533e4b7c619b5884201cf5ca15b64da6aa281b1166ced9ec04d3616c176d",
+        "executions": 4
+      },
+      {
+        "path": "work/leader/consume-downloaded",
+        "image_id": "sha256:a15660c5f40dafe2b59db9b96eac2a08f84d4e657dd56a315990f16b81e8e1e7",
+        "executions": 4
+      }
+    ],
+    "api_job_id": "job-5cb08802fde34035a71b2827d7d8fbec",
+    "api_trace_id": "trace-723a369277d1490a99621a4b9dee21b3",
+    "http_clib_checks": 34,
+    "doctor_required_problem": [
+      "mem_gib=1.7 低于最低要求 4"
+    ],
+    "collector_recovery": "Request.get_method() on Python 3.10; previous failed collector retained",
+    "doctor_recovery": "original run_lab.py doctor was an invalid command; direct environment/scripts/doctor.py invoked with separate logs",
+    "pending": [
+      "A clib full/incremental detection integration and actual report",
+      "member1 personal delivery",
+      "formal A/B joint acceptance and protected merge"
+    ],
+    "server_clone": "/home/s241051006/241051006/e10-e12-leader-4532bc7",
+    "member2_dependency": "fbc0237360eda26990ea88e86db5af1beb24e473",
+    "leader_cumulative_new_tests": 14,
+    "member2_cumulative_new_tests": 23,
+    "raw_archive": {
+      "name": "e10-e12-leader-work-4532bc7.tar.gz",
+      "sha256": "ee14335c38aa387948a2f58689e3bee9a4f958db473ed740a392b236e0f6d622"
+    },
+    "clib_cli": {
+      "job_id": "job-67f71d2ebeb64826a8eace49b3d37c30",
+      "trace_id": "trace-a1bbd2b9aec647cda52b4a23ce0c341f"
+    },
+    "clib_http": {
+      "job_id": "job-5cb08802fde34035a71b2827d7d8fbec",
+      "trace_id": "trace-723a369277d1490a99621a4b9dee21b3",
+      "status": "SUCCEEDED",
+      "checks": 34,
+      "profile": "clib-e3-posix",
+      "source": "RECORDED_B_FIXED_INPUT_NOT_A_GROUP_REPORT"
+    },
+    "classroom_http": {
+      "job_id": "job-1df5fb22b4a2467b9c198fbfecbbea87",
+      "trace_id": "trace-c19b27183d5248bf98302ac02947d0cc",
+      "source": "CLASSROOM_NOT_A_GROUP"
+    },
+    "classroom_dataset": {
+      "source": "course-generated controlled C/Make project",
+      "base_commit": "5fa2aa7cab5cbbbca009695b58e027a91d87c141",
+      "target_commit": "fc79474eae51f4fe178cb77430b0ccbd346a9da2",
+      "candidate_source": "recorded dependency-install pattern adapted to the two-source-file project; leader explicitly added git/strace for same-image detection, no new model call",
+      "expected_output": "1",
+      "runtime_tools": [
+        "gcc",
+        "make",
+        "git",
+        "strace"
+      ],
+      "purpose": "classroom baseline; replace request paths with your own project for real-data integration"
+    },
+    "runtime_code_sha256": {
+      "run_e11e12.py": "f6c14d52bbdf0e4af28082d29cf5ef475c1d2db8bf3384888b8335677b41d029",
+      "labs/e11e12/pipeline.py": "9d8e6129cfc8d7e58df50ff0896d0881bdd8cdf92b0b3a8fcd8baf42190bbc35",
+      "labs/e11e12/server.py": "926218aaf73aa348dccb2336fc9db9fce0b6dd97356e1a04eff1bb7352045b1e",
+      "labs/e11e12/clib_pipeline.py": "6d2fb2c1b7a6dfebf27bf6b301f6a8df5392b6a294ff9fea33a49841545aaaf7",
+      "labs/e11e12/prepare_clib_leader.py": "90ccfc2ffadad11e8c1770f8e657e55e22ae1fd8547120b005ad878c3e5c4259",
+      "labs/e11e12/consumer.py": "0c1cd9178c295169a4644dd661a0a577b93a950839668084fa7008f3fb143a8e",
+      "labs/e11e12/clib_consumer.py": "3dd7098c104fb46f10805eb4b3c69b6a913cf28f5b43f5c1fa98318b080f08a6",
+      "labs/e11e12/clib_recheck_prepare.py": "d81b9c42b3ee68ac298f6e97de5d45f5b3fd143490072ce1784d9eccd0f20cf1",
+      "labs/e11e12/fetch_handoff.py": "441a144fd933ecdb818d3ee70bc279aae6b8d52941147311bdba7f9b995ededc",
+      "labs/e11e12/image_runtime.py": "93c88331b2c41abc5c7c6af4e58652036577a658dc5fb9c02da3887e6e6f7e92",
+      "labs/e11e12/image_worker.py": "25592d3ead5ee60845a1b895877709dc4bfb22781d2834c068b1a68e84350c8e",
+      "labs/e11e12/prepare_clib.py": "c8d970a88d8b5545719f70d79cbe7da6cf07cd3cde357eef5b509009b63312b0"
+    },
+    "final_ci_location": "e10-e12-leader-20261126/ci/final-pr/index.json"
+  }
 }
