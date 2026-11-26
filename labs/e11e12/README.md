@@ -20,3 +20,7 @@ python3 run_e11e12.py serve --port 8081
 新样例候选明确安装git/strace；旧样例缺少检测工具时会失败，须保留旧证据并在新克隆prepare，或另存有来源记录的适配候选。独立消费正式同镜像报告时显式传入 `consumer.py --image-id`，参数与报告字段必须匹配。重启回收仅处理本任务CID及owner标签均匹配的容器。
 
 个人命令、样例与实际版本见 `docs/students/241051006/e11-e12/个人报告.md`。真实项目配置、A组实际报告与正式组间验收仍需交接；参考样例不计为外部真实项目通过。
+
+成员2独立交接下载：`python3 labs/e11e12/fetch_handoff.py --url http://127.0.0.1:18083 --job job-实际编号 --target 完整SHA --out work/a-handoff-新目录`，通过清单、文件及响应头哈希校验后交给consumer。报告指定镜像时自动使用该镜像，不能因漏传参数回退编排器。
+
+真实项目沿用E3 clib C0/C1/C2，配置见projects/clib.json；prepare_clib.py从已有完整上游克隆校验原SHA/祖先关系及旧哈希。B独立消费支持`--profile clib-e3-posix`，报告需声明相同profile和执行镜像。B目标动态复检的预处理及范围见clib_recheck_prepare.py；共享pipeline仍需A/组长接入clib检测，当前固定预跑不代表正式clib五阶段验收。

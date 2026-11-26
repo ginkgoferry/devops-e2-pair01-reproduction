@@ -60,5 +60,31 @@
     "组长同DRAFT image_id执行交接",
     "正式A/B双机SSH联调",
     "最终合并SHA由受保护PR合并后记录"
-  ]
+  ],
+  "continuation_20261126": {
+    "pulled_leader_sha": "2cb77ed0b93a416741f7e505e1fbec7ff0971b12",
+    "tested_source_sha": "c1b3800fb5026b6d33f0eb072e4815ed607cad26",
+    "cloud_directory": "/home/s241250096/241250096/e10-e12-member2-12a640c",
+    "selected_project": "clibs/clib, original E3 C0/C1/C2",
+    "config": "labs/e11e12/projects/clib.json",
+    "tests": {
+      "directed_member2": 23,
+      "e8e10_full": 37,
+      "e11e12_full": 38
+    },
+    "reference_clib_checks": 91,
+    "clib_image_id": "sha256:73f95de599058562b02a213e566ca5d9468aae8b0c817f088ecf81a5000e2baf",
+    "clib_fixed_validation": "SUCCEEDED, six checks true; not A report",
+    "clib_recheck_scope": "target recipe only, prerequisite objects prebuilt using original rules",
+    "evidence_archive": {
+      "name": "member2-20261126-runtime-c1b3800.tar.gz",
+      "sha256": "b167e47da6288e4d80ee3b7050a5b4273852bf46dba33d2ff66feb1841ad2b50"
+    },
+    "pending": [
+      "actual A report and final project/commit/config agreement",
+      "A and leader clib full/incremental pipeline integration",
+      "formal A/B dual-client acceptance",
+      "protected merge and final merged SHA"
+    ]
+  }
 }
