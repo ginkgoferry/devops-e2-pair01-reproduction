@@ -40,6 +40,12 @@ class HandoffDownloadTests(unittest.TestCase):
         with self.assertRaises(pipeline.Failure) as ctx:
             fetch_handoff.fetch('http://%s:%s'%self.http.server_address,job,'c'*40,out)
         self.assertEqual(ctx.exception.code,'STALE_REPORT');self.assertFalse((out/'incremental-check.json').exists())
+    def test_failed_producer_rejected_even_with_successful_stage(self):
+        job,producer=self.producer();manifest=json.loads((producer/'result.json').read_text());manifest['status']='FAILED';pipeline.save(producer/'result.json',manifest)
+        out=Path(self.tmp.name)/'failed-upstream'
+        with self.assertRaises(pipeline.Failure) as ctx:
+            fetch_handoff.fetch('http://%s:%s'%self.http.server_address,job,self.req['target'],out)
+        self.assertEqual(ctx.exception.code,'UPSTREAM_FAILED');self.assertFalse((out/'incremental-check.json').exists())
     def test_reject_cross_job_traversal_and_invalid_hash_references(self):
         for uri in ('artifact://job-other/x','artifact://job-a/../x','artifact://job-a/x?q=1'):
             with self.assertRaises(pipeline.Failure):fetch_handoff.relative_ref({'uri':uri,'sha256':'a'*64,'bytes':1},'job-a')

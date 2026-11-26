@@ -40,9 +40,8 @@ def fetch(url, job, target, out):
     manifest=json.loads(manifest_raw)
     if manifest.get('job_id')!=job or manifest.get('target_commit')!=target:
         raise Failure('STALE_REPORT','Producer job/target differs from requested handoff')
-    # e12 can fail after detection; only its successful incremental stage is consumed.
-    if manifest.get('status') not in ('SUCCEEDED','FAILED','TIMED_OUT'):
-        raise Failure('UPSTREAM_FAILED','Producer has no terminal result')
+    if manifest.get('status') != 'SUCCEEDED':
+        raise Failure('UPSTREAM_FAILED','Producer job must have succeeded')
     stage=next((s for s in manifest.get('stages',[]) if s.get('name')=='incremental-check'),None)
     if stage is None:raise Failure('UPSTREAM_FAILED','No successful incremental-check stage')
     if relative_ref(stage.get('artifact'),job) != 'incremental-check.json':
