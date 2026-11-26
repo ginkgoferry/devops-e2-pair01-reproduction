@@ -37,6 +37,8 @@ def verify_handoff(repo, target, report, sha256, bundle):
         uri = urlsplit(ref['uri']); name = unquote(uri.path).lstrip('/')
         rel = PurePosixPath(name)
         path = (bundle / name).resolve()
+        if uri.query or uri.fragment or '\\' in name or uri.path.startswith('//'):
+            raise Failure('UNSAFE_ARTIFACT', 'Artifact URI must be canonical and relative')
         if uri.scheme != 'artifact' or uri.netloc != envelope.get('job_id') or not name or '..' in rel.parts or '.git' in rel.parts or not path.is_relative_to(bundle) or not path.is_file():
             raise Failure('UNSAFE_ARTIFACT', 'Artifact URI must name a file in this job bundle')
         raw = path.read_bytes()
@@ -56,6 +58,8 @@ def verify_handoff(repo, target, report, sha256, bundle):
 def consume(repo, target, report, sha256, bundle, out, image_id=None):
     repo, report, bundle, out = (Path(p).resolve() for p in (repo, report, bundle, out))
     envelope, current = verify_handoff(repo, target, report, sha256, bundle)
+    # An upstream image identity is a contract, including when --image-id is omitted.
+    image_id = image_id or envelope.get('execution_image_id')
     if image_id is not None and envelope.get('execution_image_id') != image_id:
         raise Failure('IMAGE_MISMATCH', 'Consumer image must match upstream execution_image_id')
     if out.exists():
@@ -67,6 +71,7 @@ def consume(repo, target, report, sha256, bundle, out, image_id=None):
     # Keep the original repository byte-for-byte unchanged, including accepted runs.
     project = out/'project'
     snapshot(repo, target, project, out/'logs')
+    before = (project/'Makefile').read_bytes()
     save(out/'input-envelope.json', envelope)
     diff, edits = runtime.patch(project, current) if runtime else patch(project, current)
     (out/'candidate.patch').write_text(diff)
@@ -74,6 +79,8 @@ def consume(repo, target, report, sha256, bundle, out, image_id=None):
     verdict = (runtime.validate if runtime else validate)(project, out/'candidate.patch', out/'validation')
     final = runtime.full(project, out/'final-full') if runtime and verdict['accepted'] else None
     if final and any(f['type'] == 'MISSING' for f in final['findings']):
+        (project/'Makefile').write_bytes(before)
+        save(out/'recheck-failure.json', {'error':'RECHECK_FAILED','source_unchanged':True,'findings':final['findings']})
         raise Failure('RECHECK_FAILED', 'MD remains after independent same-image consumption')
     result = {'schema_version':'e11e12-1', 'kind':'b-consumption', 'job_id':envelope.get('job_id'),
               'trace_id':envelope.get('trace_id'), 'commit':target, 'input_sha256':sha256,

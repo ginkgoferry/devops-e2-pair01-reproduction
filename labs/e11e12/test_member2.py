@@ -106,3 +106,20 @@ class HTTPTests(unittest.TestCase):
         finally:restored.pool.shutdown()
 
 if __name__=='__main__':unittest.main()
+
+class ContinuedConsumerTests(unittest.TestCase):
+    setUp = ConsumerTests.setUp
+    consume = ConsumerTests.consume
+    def test_reject_uri_query_fragment_and_double_slash(self):
+        for uri in ('artifact://job-a/incremental-report.json?x=1','artifact://job-a/incremental-report.json#x','artifact://job-a//incremental-report.json'):
+            env=copy.deepcopy(self.env);env['artifacts'][0]['uri']=uri
+            with self.assertRaises(pipeline.Failure) as ctx:self.consume(env)
+            self.assertEqual(ctx.exception.code,'UNSAFE_ARTIFACT')
+        self.assertFalse((self.root/'out').exists())
+    def test_declared_image_cannot_silently_use_host_validation(self):
+        env=copy.deepcopy(self.env);env['execution_image_id']='sha256:'+'a'*64
+        with patch('image_runtime.ImageRuntime',side_effect=pipeline.Failure('PROBE_STOP','runtime selected')) as runtime:
+            with self.assertRaises(pipeline.Failure) as ctx:self.consume(env)
+        self.assertEqual(ctx.exception.code,'PROBE_STOP')
+        self.assertEqual(runtime.call_args.args[0],env['execution_image_id'])
+        self.assertFalse((self.root/'out').exists())
