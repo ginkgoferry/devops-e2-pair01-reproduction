@@ -1,0 +1,9 @@
+item,status,evidence
+E10_matrix,PASSED,work/241250099/e10-matrix-01
+E10_independent_cases,PASSED,work/241250099/e10-evidence-01
+E11_B_direct,SAMPLE_PASSED,work/241250099/e11-b-direct-01
+E11_B_mixed,SAMPLE_PASSED,work/241250099/e11-b-mixed-02
+real_project,PENDING,await project and base-target confirmation
+same_image_handoff,PENDING,leader integration
+A_report_handoff,PENDING,no actual A report received
+PR_CI_artifact,PENDING,not yet verified
