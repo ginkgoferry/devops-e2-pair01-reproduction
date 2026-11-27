@@ -223,5 +223,16 @@
     "E11-B candidates adapted by course prepare.py; full E5 provenance reconciliation pending",
     "PR, CI and artifact pending"
   ],
-  "test_environment_image": "sha256:c1ce84e4a74d14b596e457e198bc5964a7f25e241ea3d42e91233503e1d0fcd4"
+  "test_environment_image": "sha256:c1ce84e4a74d14b596e457e198bc5964a7f25e241ea3d42e91233503e1d0fcd4",
+  "clib": {
+    "result": "clib-result.json",
+    "server_root": "/home/s241250099/241250099/member1-clib-verify-20261127",
+    "project": "clib-project.json",
+    "archive_sha256": "8707ea229f5cb7cc8d09cd5cc95e87c3643604745efeb12b86af3ea11cf822fb",
+    "archive": "member1-clib-evidence-20261127.tar.gz",
+    "out": "work/241250099/clib-e11-b-01",
+    "runner_sha": "c39d265c607c0260de1904097223672e6379f2c6"
+  },
+  "test_extension_archive_sha256": "068e8fbd12faa2b44f30242d602a23c9eeef12983ef3df8fc601d84e9c778258",
+  "pull_request": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/40"
 }
