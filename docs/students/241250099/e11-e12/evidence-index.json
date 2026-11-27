@@ -1,0 +1,238 @@
+{
+  "student_id": "241250099",
+  "baseline_sha": "59df7d0adfed3a1590925ca09eaa8d61d94b6195",
+  "server_root": "/home/s241250099/241250099/e10-e12-member1-20261127",
+  "archive": "member1-e10-e11-evidence-20261127.tar.gz",
+  "archive_sha256": "68149c51f79a58a33354eee1365b342c9d2a82b0cbff1b5c4aa76873cd8e32b0",
+  "tests": {
+    "targeted": 3,
+    "e8e10_full": 37,
+    "e11e12_contract": 11,
+    "e11e12_targeted": 1,
+    "e11e12_log_root": "work/241250099/e11-tests-04"
+  },
+  "runs": {
+    "direct": {
+      "status": "SUCCEEDED",
+      "base_commit": "ace37c046967bf062daac90b8f69f2a3be90180e",
+      "target_commit": "da42fd6d11efd9e0997ca7b14a593edfdadd24ea",
+      "job_id": "job-1794b1b6c94f41c387a0846fbcf40dec",
+      "trace_id": "trace-f15ca39c792849a19a5889708d419479",
+      "validation": {
+        "accepted": true,
+        "checks": {
+          "patch_applies": true,
+          "build": true,
+          "test": true,
+          "header_change": true,
+          "no_missing": true
+        },
+        "error": null,
+        "source_unchanged": false,
+        "rollback": false
+      },
+      "plan": [
+        {
+          "target": "main.o",
+          "dependency": "config.h",
+          "style": "direct"
+        },
+        {
+          "target": "main.o",
+          "dependency": "extra.h",
+          "style": "direct"
+        }
+      ],
+      "findings": {
+        "status": "SUCCEEDED",
+        "detector": "BUILDCHECKER_TEACHING",
+        "detector_version": "0.2.0-teaching",
+        "trace_id": "e6-a4288cf543e3474ba4b29e6a2b5e4303",
+        "findings": [
+          {
+            "type": "REDUNDANT",
+            "target": "main.o",
+            "dependency": "unused.h",
+            "evidence": [
+              {
+                "source": "make_database",
+                "artifact": "make-db.txt",
+                "line": 1052,
+                "declaration": "main.o: main.c unused.h config.h extra.h"
+              }
+            ],
+            "scope": "Not observed in this recipe job under this build configuration"
+          }
+        ],
+        "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+        "build_command": [
+          "make",
+          "app"
+        ],
+        "clean_command": [
+          "make",
+          "clean"
+        ],
+        "input_sha256": {
+          ".gitignore": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+          "Dockerfile.broken": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+          "Makefile": "0f81bca34c5eba59329155cda11ac564ea0d05abc646badbb8ce831814805db0",
+          "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+          "extra.h": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+          "helper.c": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+          "main.c": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+          "unused.h": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37"
+        },
+        "clean_exit_code": 0,
+        "trace_command": [
+          "strace",
+          "-ff",
+          "-s",
+          "4096",
+          "-o",
+          "/course/work/241250099/e11-b-direct-01/final-full/trace/t",
+          "-e",
+          "trace=%file,%process",
+          "make",
+          "-p",
+          "app"
+        ],
+        "build_exit_code": 0,
+        "observed_targets": [
+          "app",
+          "helper.o",
+          "main.o"
+        ],
+        "artifacts": {
+          "actual_graph": "actual-graph.json",
+          "declared_graph": "declared-graph.json",
+          "processes": "processes.json",
+          "make_database": "make-db.txt",
+          "trace_directory": "trace"
+        },
+        "elapsed_ms": 232
+      },
+      "evidence_dir": "work/241250099/e11-b-direct-01/"
+    },
+    "mixed": {
+      "status": "SUCCEEDED",
+      "base_commit": "c1cd16bdb50de61c013657ac311bda6519c4ebed",
+      "target_commit": "38cfbb18cd77daa8350b718d8e77b085a5081d72",
+      "job_id": "job-e5600fa1f08d49a790ae571bff185f27",
+      "trace_id": "trace-3490113e5c1b42ecb304ba0338e60806",
+      "validation": {
+        "accepted": true,
+        "checks": {
+          "patch_applies": true,
+          "build": true,
+          "test": true,
+          "header_change": true,
+          "no_missing": true
+        },
+        "error": null,
+        "source_unchanged": false,
+        "rollback": false
+      },
+      "plan": [
+        {
+          "target": "main.o",
+          "dependency": "config.h",
+          "style": "mixed"
+        },
+        {
+          "target": "main.o",
+          "dependency": "extra.h",
+          "style": "mixed"
+        }
+      ],
+      "findings": {
+        "status": "SUCCEEDED",
+        "detector": "BUILDCHECKER_TEACHING",
+        "detector_version": "0.2.0-teaching",
+        "trace_id": "e6-b441cf89bcfb4037abf00f489e10be2a",
+        "findings": [
+          {
+            "type": "REDUNDANT",
+            "target": "main.o",
+            "dependency": "unused.h",
+            "evidence": [
+              {
+                "source": "make_database",
+                "artifact": "make-db.txt",
+                "line": 1054,
+                "declaration": "main.o: main.c unused.h config.h extra.h"
+              }
+            ],
+            "scope": "Not observed in this recipe job under this build configuration"
+          }
+        ],
+        "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+        "build_command": [
+          "make",
+          "app"
+        ],
+        "clean_command": [
+          "make",
+          "clean"
+        ],
+        "input_sha256": {
+          ".gitignore": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+          "Dockerfile.broken": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+          "Makefile": "3cb27c668274a64a4eee4ded350a0debd7eaa5250fe85a19e3f4a590c0024009",
+          "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+          "extra.h": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+          "helper.c": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+          "main.c": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+          "unused.h": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37"
+        },
+        "clean_exit_code": 0,
+        "trace_command": [
+          "strace",
+          "-ff",
+          "-s",
+          "4096",
+          "-o",
+          "/course/work/241250099/e11-b-mixed-02/final-full/trace/t",
+          "-e",
+          "trace=%file,%process",
+          "make",
+          "-p",
+          "app"
+        ],
+        "build_exit_code": 0,
+        "observed_targets": [
+          "app",
+          "helper.o",
+          "main.o"
+        ],
+        "artifacts": {
+          "actual_graph": "actual-graph.json",
+          "declared_graph": "declared-graph.json",
+          "processes": "processes.json",
+          "make_database": "make-db.txt",
+          "trace_directory": "trace"
+        },
+        "elapsed_ms": 232
+      },
+      "evidence_dir": "work/241250099/e11-b-mixed-02/"
+    }
+  },
+  "limitations": [
+    "Real project and A-group confirmation pending",
+    "Current pipeline uses orchestrator environment for detection/repair; same-image handoff pending leader implementation",
+    "E11-B candidates adapted by course prepare.py; full E5 provenance reconciliation pending",
+    "PR, CI and artifact pending"
+  ],
+  "test_environment_image": "sha256:c1ce84e4a74d14b596e457e198bc5964a7f25e241ea3d42e91233503e1d0fcd4",
+  "clib": {
+    "result": "clib-result.json",
+    "server_root": "/home/s241250099/241250099/member1-clib-verify-20261127",
+    "project": "clib-project.json",
+    "archive_sha256": "8707ea229f5cb7cc8d09cd5cc95e87c3643604745efeb12b86af3ea11cf822fb",
+    "archive": "member1-clib-evidence-20261127.tar.gz",
+    "out": "work/241250099/clib-e11-b-01",
+    "runner_sha": "c39d265c607c0260de1904097223672e6379f2c6"
+  },
+  "test_extension_archive_sha256": "068e8fbd12faa2b44f30242d602a23c9eeef12983ef3df8fc601d84e9c778258",
+  "pull_request": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/40"
+}
