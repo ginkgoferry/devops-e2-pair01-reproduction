@@ -218,10 +218,7 @@
     }
   },
   "limitations": [
-    "Real project and A-group confirmation pending",
-    "Current pipeline uses orchestrator environment for detection/repair; same-image handoff pending leader implementation",
-    "E11-B candidates adapted by course prepare.py; full E5 provenance reconciliation pending",
-    "PR, CI and artifact pending"
+    "Formal A clib detection adapter/report and E12 joint acceptance pending"
   ],
   "test_environment_image": "sha256:c1ce84e4a74d14b596e457e198bc5964a7f25e241ea3d42e91233503e1d0fcd4",
   "clib": {
@@ -234,5 +231,19 @@
     "runner_sha": "c39d265c607c0260de1904097223672e6379f2c6"
   },
   "test_extension_archive_sha256": "068e8fbd12faa2b44f30242d602a23c9eeef12983ef3df8fc601d84e9c778258",
-  "pull_request": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/40"
+  "pull_request": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/40",
+  "initial_run_limitations": [
+    "Real project and A-group confirmation pending",
+    "Current pipeline uses orchestrator environment for detection/repair; same-image handoff pending leader implementation",
+    "E11-B candidates adapted by course prepare.py; full E5 provenance reconciliation pending",
+    "PR, CI and artifact pending"
+  ],
+  "leader_integration_20261127": {
+    "source_sha": "12341b0ae4bb1eab64b4059c8b1b833bde6a5203",
+    "new_tests_attributed_to_member1": 4,
+    "group_full_tests": 85,
+    "status": "REVIEWED_AND_INTEGRATED_IN_PR39",
+    "main_merged": false,
+    "report": "../../241051006/e11-e12/个人报告.md"
+  }
 }

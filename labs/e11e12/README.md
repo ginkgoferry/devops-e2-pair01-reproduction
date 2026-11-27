@@ -41,3 +41,5 @@ python3 run_e11e12.py run --request data/clib-leader/e11-b.json --out work/clib-
 请求增加`profile=clib-e3-posix`和`broken_dockerfile`。准备脚本固定C0修复输入，保存来源及哈希；原Git提交不增加Dockerfile，环境故障文件只叠加到独立构建上下文。CLI/API使用同一调度，四阶段为draft→fixed-md→repair→recheck。原recipe、RD和上游源文件保留。
 
 该profile的E11-A/E12明确返回A_ADAPTER_REQUIRED，不把B目标复检当作A整项目clean-build检测。A侧clib全量/增量适配、实际报告及正式五阶段验收仍待交接；data/clib-leader/e12-pending.json仅记录原C0→C1比较约定，不能作为成功验收。已有classroom五阶段路线保留。
+
+11月27日三人整合后完整测试为40项E8—E10与45项E11/E12，当前B侧阶段结果见组长个人报告及evidence-index.json的b_group_integration_20261127。成员1的mixed输入可用prepare_member1.py生成；原三人个人记录保留，正式clib E12仍待A。
