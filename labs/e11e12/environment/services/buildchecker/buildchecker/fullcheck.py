@@ -258,6 +258,10 @@ def declaration_graph(database, root):
         if len(parts) != 2:
             continue
         names, right = parts[0], parts[1].lstrip(":")
+        # GNU Make prints target-specific variables inside the Files section.
+        # They are configuration assignments, never prerequisite filenames.
+        if re.match(r'\s*(?:(?:override|private|export)\s+)*[\w.]+\s*(?:::?=|[+?!]?=)', right):
+            continue
         skip, not_target = not_target, False
         if "%" in names or "$(" in names or "${" in names:
             continue
@@ -366,6 +370,8 @@ def full_check(fixture, output, clean_command="make clean", build_command="make 
               "trace_id": "e6-" + uuid.uuid4().hex, "findings": [],
               "scope": "Single Make process; one final output per recipe job; successful read-open observations",
               "build_command": build, "clean_command": clean}
+    if allow_gcc_depfiles:
+        report['scope'] = 'Single Make process; one final output or a matching .o/.d pair per job; successful read-open observations'
     start = time.monotonic()
     try:
         project, traces = output / "project", output / "trace"

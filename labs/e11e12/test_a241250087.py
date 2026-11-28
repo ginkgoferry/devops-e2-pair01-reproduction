@@ -11,6 +11,14 @@ import json
 
 
 class AContracts(unittest.TestCase):
+    def test_make_target_specific_assignment_is_not_a_dependency(self):
+        path=a_clib.ROOT/'labs/e11e12/environment/services/buildchecker/buildchecker/fullcheck.py'
+        spec=importlib.util.spec_from_file_location('a_declarations_test',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'make-db.txt';p.write_text('# Files\nclib-configure: .SHELLSTATUS := 0\nclib-configure: src/clib-configure.c src/common/clib-settings.c\n# files hash-table stats:\n')
+            graph=m.declaration_graph(p,'/p')
+            self.assertEqual(set(graph['clib-configure']['dependencies']),{'src/clib-configure.c','src/common/clib-settings.c'})
+
     def test_handoff_rejects_image_payload_commit_and_corruption(self):
         r=dict(schema_version='e11e12-1',commit='a'*40,kind='incremental-check',status='SUCCEEDED',execution_image_id='sha256:one',
                data=dict(commit='a'*40,profile='clib-e3-posix',schema_version='e8e10-1',configuration_id='clib-posix-default',execution_image_id='sha256:one'))
