@@ -5,9 +5,23 @@ from pathlib import Path
 from unittest.mock import patch
 import pipeline
 import a_clib
+import a_handoff
+import hashlib
+import json
 
 
 class AContracts(unittest.TestCase):
+    def test_handoff_rejects_image_payload_commit_and_corruption(self):
+        r=dict(schema_version='e11e12-1',commit='a'*40,kind='incremental-check',status='SUCCEEDED',execution_image_id='sha256:one',
+               data=dict(commit='a'*40,profile='clib-e3-posix',schema_version='e8e10-1',configuration_id='clib-posix-default',execution_image_id='sha256:one'))
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'r.json';p.write_text(json.dumps(r));sha=hashlib.sha256(p.read_bytes()).hexdigest()
+            a_handoff.verify(p,sha,'a'*40,'sha256:one')
+            with self.assertRaisesRegex(pipeline.Failure,'execution image'):a_handoff.verify(p,sha,'a'*40,'sha256:two')
+            r['data']['commit']='b'*40;p.write_text(json.dumps(r));changed=hashlib.sha256(p.read_bytes()).hexdigest()
+            with self.assertRaisesRegex(pipeline.Failure,'Payload'):a_handoff.verify(p,changed,'a'*40,'sha256:one')
+            with self.assertRaisesRegex(pipeline.Failure,'changed'):a_handoff.verify(p,sha,'a'*40,'sha256:one')
+
     def test_projection_retains_all_target_evidence_but_only_repairs_clib(self):
         original={'actual':{'clib-configure':['src/common/clib-settings.c'],'x.o':['x.c']},
                   'declared':{'clib-configure':['src/clib-configure.c']},

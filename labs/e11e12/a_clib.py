@@ -108,6 +108,8 @@ def execute(repo, out):
                     'artifacts':[artifact(folder/'incremental-report.json',out,job)]}
         check_envelope(envelope,sha,'incremental-check')
         save(folder/'incremental-check.json',envelope)
+        save(folder/'full-check.json',dict(envelope,kind='full-check',data=projected(ref),
+             artifacts=[artifact(folder/'reference/all-target-report.json',out,job)]))
         digest = hashlib.sha256((folder/'incremental-check.json').read_bytes()).hexdigest()
         (folder/'incremental-check.sha256').write_text(digest+'\n')
         save(folder/'comparison.json',{'passed':True,'all_targets_equal':True,
