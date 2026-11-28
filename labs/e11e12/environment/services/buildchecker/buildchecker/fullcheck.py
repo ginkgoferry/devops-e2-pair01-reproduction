@@ -121,7 +121,7 @@ def load_processes(trace_dir):
     return processes, parent, make_pids
 
 
-def execution_graph(trace_dir, root):
+def execution_graph(trace_dir, root, allow_gcc_depfiles=False):
     processes, parent, make_pids = load_processes(trace_dir)
     if not root.startswith("/"):
         raise ValueError("Project root must be an absolute Linux path")
@@ -217,9 +217,14 @@ def execution_graph(trace_dir, root):
     for job_id, job in jobs.items():
         if not job["writes"]:
             continue
-        if len(job["writes"]) > 1:
+        outputs = dict(job["writes"])
+        if allow_gcc_depfiles and len(outputs) == 2:
+            objects = [name for name in outputs if name.endswith('.o')]
+            if len(objects) == 1 and objects[0][:-2] + '.d' in outputs:
+                outputs.pop(objects[0][:-2] + '.d')
+        if len(outputs) > 1:
             raise Unsupported(f"Recipe job {job_id} has multiple final outputs; needs a richer attribution model")
-        target, output_evidence = next(iter(job["writes"].items()))
+        target, output_evidence = next(iter(outputs.items()))
         if target in targets:
             raise Unsupported(f"Multiple jobs write the same target: {target}")
         deps = {path: evidence for path, evidence in job["reads"].items()
@@ -301,8 +306,8 @@ def declaration_graph(database, root):
     return {target: entry for target, entry in targets.items() if target not in normalized_phony}
 
 
-def analyze(trace_dir, database, root):
-    actual, processes = execution_graph(trace_dir, root)
+def analyze(trace_dir, database, root, allow_gcc_depfiles=False):
+    actual, processes = execution_graph(trace_dir, root, allow_gcc_depfiles)
     declared = declaration_graph(database, root)
     findings = []
     for target, item in sorted(actual.items()):
@@ -340,7 +345,7 @@ def execute(argv, cwd, stdout_path, stderr_path, timeout):
             raise TimeoutError(f"Command exceeded {timeout}s; process group was killed")
 
 
-def full_check(fixture, output, clean_command="make clean", build_command="make app", timeout=120):
+def full_check(fixture, output, clean_command="make clean", build_command="make app", timeout=120, allow_gcc_depfiles=False):
     if os.name != "posix":
         raise ValueError("Full collection requires Linux; offline analyze is portable")
     fixture, output = Path(fixture).resolve(), Path(output).resolve()
@@ -378,7 +383,8 @@ def full_check(fixture, output, clean_command="make clean", build_command="make 
         report["build_exit_code"] = execute(traced, project, database, output / "build-stderr.log", timeout)
         if report["build_exit_code"] != 0:
             raise ValueError("Traced build failed; partial traces are not a successful dependency check")
-        result = analyze(traces, database, project.as_posix())
+        result = analyze(traces, database, project.as_posix(), allow_gcc_depfiles)
+        report['gcc_depfile_sidecars'] = allow_gcc_depfiles
         report.update({"status": "SUCCEEDED", "findings": result["findings"],
                        "observed_targets": result["observed_targets"]})
         for name, key in [("actual-graph.json", "actual_graph"), ("declared-graph.json", "declared_graph"), ("processes.json", "processes")]:
