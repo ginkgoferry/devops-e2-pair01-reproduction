@@ -208,7 +208,7 @@
     },
     "final_ci_location": "e10-e12-leader-20261126/ci/final-pr/index.json"
   },
-  "latest_stage": "b_group_integration_20261127",
+  "latest_stage": "leader_a_integration_20261129",
   "b_group_integration_20261127": {
     "source_sha": "12341b0ae4bb1eab64b4059c8b1b833bde6a5203",
     "counts": {
@@ -318,5 +318,138 @@
     },
     "final_ci_location": "e10-e12-b-integration-20261127/ci/final-pr/index.json",
     "backup_scope": "B independent stage, not final A/B submission"
-  }
+  },
+  "leader_a_integration_20261129": {
+    "source_sha": "011c3a1007a48f6fa33262be2f25b161e2373cfa",
+    "operator": "241051006; leader technical integration, not member/A signoff",
+    "source_unchanged": true,
+    "cases": [
+      {
+        "path": "work/leader/clib-e12-c0",
+        "status": "SUCCEEDED",
+        "job_id": "job-c5141712dd394b4aa7fbd71c94125546",
+        "trace_id": "trace-b91c5b4138894eebaf41d9651b9dd1fe",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "image_id": "sha256:b0e0f97079d532e90edd560c4a81507cfad4ac7075a8b3df37bd2ffa358b0a9f",
+        "verified_artifacts": 4354,
+        "runtime_operations": 7,
+        "missing_before": 30,
+        "missing_after": 0,
+        "redundant_after": 8,
+        "other_target_missing": 138
+      },
+      {
+        "path": "work/leader/clib-e12-c0-c1",
+        "status": "SUCCEEDED",
+        "job_id": "job-736be7dfdd76497595fcd25ffa4a7aca",
+        "trace_id": "trace-c79efcf096124fcc91611d75f30f7fe7",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+        "image_id": "sha256:9b9f2da5056ebc85eedf6db331cccda822c7aa106618ce4aae5e53872b08262c",
+        "verified_artifacts": 5274,
+        "runtime_operations": 7,
+        "missing_before": 25,
+        "missing_after": 0,
+        "redundant_after": 8,
+        "other_target_missing": 138
+      },
+      {
+        "path": "work/leader/clib-e11-a-c1-c2",
+        "status": "SUCCEEDED",
+        "job_id": "job-030aeafd9849483e9557dd9ce21a955f",
+        "trace_id": "trace-fb3c20b07ab84cff95fd483449e8760a",
+        "base": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+        "target": "99a5d33a1b597267b22374edd5b0eef9ce3d1275",
+        "image_id": "sha256:9b9f2da5056ebc85eedf6db331cccda822c7aa106618ce4aae5e53872b08262c",
+        "verified_artifacts": 3237,
+        "runtime_operations": 4
+      },
+      {
+        "path": "work/api-jobs/job-1fc1dc298f714f278d0e781aae7664fc/evidence",
+        "status": "SUCCEEDED",
+        "job_id": "job-1fc1dc298f714f278d0e781aae7664fc",
+        "trace_id": "trace-d84fcc2fc3a845dd827677c7d6ed2f96",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "image_id": "sha256:8df8d63ff313edabadd6e25bfcdc213af0a4352023cce0fd6986fe68a9d812ff",
+        "verified_artifacts": 4354,
+        "runtime_operations": 7,
+        "missing_before": 30,
+        "missing_after": 0,
+        "redundant_after": 8,
+        "other_target_missing": 138
+      }
+    ],
+    "date": "2026-11-29",
+    "server_clone": "/home/s241051006/241051006/e10-e12-a-integration-011c3a1",
+    "tests": {
+      "e8e10": 40,
+      "e11e12": 58,
+      "total": 98,
+      "leader_new": 7,
+      "a_new_kept_separate": 6
+    },
+    "completion": {
+      "source_sha": "011c3a1007a48f6fa33262be2f25b161e2373cfa",
+      "student": "241051006",
+      "api_stopped": true,
+      "image_ids": [
+        "sha256:8df8d63ff313edabadd6e25bfcdc213af0a4352023cce0fd6986fe68a9d812ff",
+        "sha256:9b9f2da5056ebc85eedf6db331cccda822c7aa106618ce4aae5e53872b08262c",
+        "sha256:b0e0f97079d532e90edd560c4a81507cfad4ac7075a8b3df37bd2ffa358b0a9f"
+      ],
+      "runtime_log_files": 8883,
+      "independent_consumption": {
+        "status": "SUCCEEDED",
+        "image_id": "sha256:8df8d63ff313edabadd6e25bfcdc213af0a4352023cce0fd6986fe68a9d812ff",
+        "checks": {
+          "patch_applies": true,
+          "build": true,
+          "test": true,
+          "source_change": true,
+          "header_change": true,
+          "no_missing": true
+        },
+        "runtime_operations": 4
+      },
+      "cpu_count": 2,
+      "memory": "MemTotal:        1814084 kB",
+      "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+      "resource_note": "existing low-memory configuration; default threshold not changed",
+      "pending": [
+        "member1 personal validation record/signoff",
+        "member2 current-report handoff validation/signoff",
+        "A/B joint signoff and protected merge"
+      ],
+      "archived_handoff_compatibility": "Optional if retaining the old C0/C1/C2-subdirectory interface; current same-image root-path report already consumes successfully"
+    },
+    "mac_http": {
+      "status": "DOWNLOADED",
+      "producer_job_id": "job-1fc1dc298f714f278d0e781aae7664fc",
+      "trace_id": "trace-d84fcc2fc3a845dd827677c7d6ed2f96",
+      "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "report_sha256": "7cec45ca9295d5bbb83eea64bc68185f97f80ab1e3eaff05310ea6ba777bbf8e",
+      "execution_image_id": "sha256:8df8d63ff313edabadd6e25bfcdc213af0a4352023cce0fd6986fe68a9d812ff",
+      "source_url": "http://127.0.0.1:18139",
+      "producer_status": "SUCCEEDED"
+    },
+    "archive": {
+      "name": "e10-e12-leader-a-integration-011c3a1-verified.tar.gz",
+      "sha256": "107711e4ad1c6be9628d09fac656fdf8cec50050dddbba77eb19852892d4f7c0"
+    },
+    "code_ci_runs": [
+      46234957453,
+      46234957456,
+      46234957516,
+      46234957518
+    ],
+    "local_evidence": "server-access/preparation-evidence/e10-e12-leader-a-integration-20261129",
+    "scope": "Leader technical integration; not member personal reruns or A/B signoff"
+  },
+  "pending_current": [
+    "member1 personal validation record/signoff",
+    "member2 current-report handoff validation/signoff",
+    "A/B joint signoff and protected merge"
+  ]
 }

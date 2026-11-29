@@ -40,6 +40,23 @@ python3 run_e11e12.py run --request data/clib-leader/e11-b.json --out work/clib-
 
 请求增加`profile=clib-e3-posix`和`broken_dockerfile`。准备脚本固定C0修复输入，保存来源及哈希；原Git提交不增加Dockerfile，环境故障文件只叠加到独立构建上下文。CLI/API使用同一调度，四阶段为draft→fixed-md→repair→recheck。原recipe、RD和上游源文件保留。
 
-该profile的E11-A/E12明确返回A_ADAPTER_REQUIRED，不把B目标复检当作A整项目clean-build检测。A侧clib全量/增量适配、实际报告及正式五阶段验收仍待交接；data/clib-leader/e12-pending.json仅记录原C0→C1比较约定，不能作为成功验收。已有classroom五阶段路线保留。
+在A侧接入前，该profile的E11-A/E12返回A_ADAPTER_REQUIRED，不把B目标复检当作A整项目clean-build检测。旧data/clib-leader/e12-pending.json是当时的待办记录，不作为成功验收；当前接入见下节。已有classroom五阶段路线保留。
 
 11月27日三人整合后完整测试为40项E8—E10与45项E11/E12，当前B侧阶段结果见组长个人报告及evidence-index.json的b_group_integration_20261127。成员1的mixed输入可用prepare_member1.py生成；原三人个人记录保留，正式clib E12仍待A。
+
+## clib同镜像E12接入（11月29日）
+
+组长分支已整合A组PR #41，调用其a_clib.collect取得完整clean-build图、保守增量缓存及独立全量对照；各阶段实际运行于DRAFT返回的image_id。完整图先比较，再按双方约定向B投影clib-configure。最终也由A完整clean-build复验，其他目标未修复的MD单独记录，不声称全项目MD归零。
+
+复用本人已准备的clib历史和已验证候选，生成新请求；准备命令可在Linux宿主机执行，脚本统一输出/course容器路径：
+
+```sh
+python3 labs/e11e12/prepare_clib_integration.py --source data/clib-leader/repo \
+  --candidate-input data/clib-leader --out data/clib-e12-01
+python3 run_e11e12.py run --request data/clib-e12-01/e12-c0-repair.json --out work/clib-e12-c0-01
+python3 run_e11e12.py run --request data/clib-e12-01/e12-c0-c1.json --out work/clib-e12-c0-c1-01
+```
+
+C0→C0复现原始COMMON_SRC缺失；C0→C1保留跨版本比较含义，不能将C1标成原始缺失。clib独立E11-A请求还需execution_image_id，取自已完成DRAFT的不可变ID；可验证C1→C2。缺少A模块仍明确拒绝，不回退B目标预构建方案。
+
+本轮公共编排将当次A报告保存为根目录incremental-report.json，兼容现有consumer/fetch_handoff；其包络、字节哈希、配置和执行镜像仍严格校验。可直接用本轮报告继续联调；若仍保留A旧归档包C0/C1/C2子目录接口，再由成员2补对应兼容。组长技术预验收不代替成员个人复跑或A组签收。
