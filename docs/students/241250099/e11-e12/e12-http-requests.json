@@ -1,0 +1,536 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:47 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "ee377c2fbf2b1e1ea03666441ba1117fe8312e947e41a8c25af7895da5393a8d"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/jobs",
+    "request": {
+      "idempotency_key": "member1-e12-real-clib-20261129-01",
+      "input": {
+        "mode": "e12",
+        "profile": "clib-e3-posix",
+        "repo": "/course/data/clib-member1-01/repo",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "candidate": "/course/data/clib-member1-01/candidate.Dockerfile",
+        "broken_dockerfile": "/course/data/clib-member1-01/Dockerfile.broken",
+        "expected_output": "2.8.5",
+        "build_timeout": 600,
+        "configuration_id": "clib-posix-default",
+        "a_handoff": "/course/data/a-handoff/A_B_HANDOFF.json"
+      }
+    },
+    "status": 202,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:48 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "d7f507ee8ed7465fd7de2db526a6b02276781c0a2d036122c743ac156e26eef1"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/jobs",
+    "request": {
+      "idempotency_key": "member1-e12-real-clib-20261129-01",
+      "input": {
+        "mode": "e12",
+        "profile": "clib-e3-posix",
+        "repo": "/course/data/clib-member1-01/repo",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "candidate": "/course/data/clib-member1-01/candidate.Dockerfile",
+        "broken_dockerfile": "/course/data/clib-member1-01/Dockerfile.broken",
+        "expected_output": "2.8.5",
+        "build_timeout": 600,
+        "configuration_id": "clib-posix-default",
+        "a_handoff": "/course/data/a-handoff/A_B_HANDOFF.json"
+      }
+    },
+    "status": 202,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:48 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/jobs",
+    "request": {
+      "idempotency_key": "member1-e12-real-clib-20261129-01",
+      "input": {
+        "mode": "e12",
+        "profile": "clib-e3-posix",
+        "repo": "/course/data/clib-member1-01/repo",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "candidate": "/course/data/clib-member1-01/candidate.Dockerfile",
+        "broken_dockerfile": "/course/data/clib-member1-01/Dockerfile.broken",
+        "expected_output": "wrong",
+        "build_timeout": 600,
+        "configuration_id": "clib-posix-default",
+        "a_handoff": "/course/data/a-handoff/A_B_HANDOFF.json"
+      }
+    },
+    "status": 409,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:48 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "7da8acf1f3027c1457c61858754d746c36e180b837688c467e348a447bf2fbe8"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/jobs",
+    "request": {
+      "input": {},
+      "idempotency_key": "bad"
+    },
+    "status": 400,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:48 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "aef7b237689c6023b6e96deddafe3e5288aa17fb74feee3bd27df69980cda03e"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/no-such-job",
+    "request": null,
+    "status": 404,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:48 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7e46f5882cfe0a7dceb9d4ab10f5684044d563a1f9f93e77284f2c7fdf91296"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/files/%2e%2e/request.json",
+    "request": null,
+    "status": 404,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:49 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7e46f5882cfe0a7dceb9d4ab10f5684044d563a1f9f93e77284f2c7fdf91296"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/artifacts",
+    "request": null,
+    "status": 409,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:49 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "1c5fb952d2c4169b464aebbcf9ff4a08d4e9ce8f4b1515442b2d8bde93d17ec6"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:49 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:51 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:53 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:55 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:54:58 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:00 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:02 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:04 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:06 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:08 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:11 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:13 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:15 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:17 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:19 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:21 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:23 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:26 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:28 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:30 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:32 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:34 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:36 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:39 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "b7f14e7cba1dcf899cd072a407abcc8956b3d40009742927bbbb03bdafd88b16"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:41 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "bb4048a3d1f65cf74759257248f6491e0f08c192eefa8d4903a94b3b79717097"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/artifacts",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:41 GMT",
+      "Content-Type": "application/json; charset=utf-8"
+    },
+    "response_sha256": "cf5675635c61e72bd57a881b39ccc1cf2f340ed0725b273c03a06bb7082ce87c"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/files/draft.json",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:43 GMT",
+      "Content-Type": "application/octet-stream",
+      "X-Content-SHA256": "7bfca1fe93ad033be1c09fc053a6e5a808a8e001dfee97185b8a37535f56be06"
+    },
+    "response_sha256": "7bfca1fe93ad033be1c09fc053a6e5a808a8e001dfee97185b8a37535f56be06"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/files/full-check.json",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:43 GMT",
+      "Content-Type": "application/octet-stream",
+      "X-Content-SHA256": "744cc6da72f2b290c816d3d012b32bccc40907cddad7e56c52395c0de2f5841c"
+    },
+    "response_sha256": "744cc6da72f2b290c816d3d012b32bccc40907cddad7e56c52395c0de2f5841c"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/files/incremental-check.json",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:43 GMT",
+      "Content-Type": "application/octet-stream",
+      "X-Content-SHA256": "82e8c292ecff22a588cf9948ec69b6086b4666bde6134bc94857f18ed566165e"
+    },
+    "response_sha256": "82e8c292ecff22a588cf9948ec69b6086b4666bde6134bc94857f18ed566165e"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/files/repair.json",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:44 GMT",
+      "Content-Type": "application/octet-stream",
+      "X-Content-SHA256": "db3fcd3ed6df8cd9f77dbf78cd7d77b56b89d6db7a9980774d7621d30fb9cf69"
+    },
+    "response_sha256": "db3fcd3ed6df8cd9f77dbf78cd7d77b56b89d6db7a9980774d7621d30fb9cf69"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/files/recheck.json",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:44 GMT",
+      "Content-Type": "application/octet-stream",
+      "X-Content-SHA256": "a974eeb2d9d91b6cf4be59f8b39da65c7976685f79a7b631400805a797285e1f"
+    },
+    "response_sha256": "a974eeb2d9d91b6cf4be59f8b39da65c7976685f79a7b631400805a797285e1f"
+  },
+  {
+    "method": "GET",
+    "path": "/v1/jobs/job-2cf532271d7a403b9e99e6040e70c60e/files/candidate.patch",
+    "request": null,
+    "status": 200,
+    "headers": {
+      "Server": "BaseHTTP/0.6 Python/3.13.14",
+      "Date": "Sun, 29 Nov 2026 13:55:44 GMT",
+      "Content-Type": "application/octet-stream",
+      "X-Content-SHA256": "966218c606d9da8673ede425ab30b2c851804b536b76eb3c05ccf50e78651179"
+    },
+    "response_sha256": "966218c606d9da8673ede425ab30b2c851804b536b76eb3c05ccf50e78651179"
+  }
+]

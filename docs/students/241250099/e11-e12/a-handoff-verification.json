@@ -1,0 +1,46 @@
+{
+  "status": "REPORTS_VERIFIED",
+  "execution_image_id": "sha256:f4076132adf634001f24539518cb6ce31adb854d8aa073ac82f8a0e95967b336",
+  "image_archive_present": false,
+  "reports": [
+    {
+      "label": "C0",
+      "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "report_sha256": "e7527f9a74f2f0a99c0b8dfe3b878fd391979fca9fc7e80828193a4c2cf6ac71",
+      "verified": true,
+      "artifacts": [
+        {
+          "uri": "artifact://job-2a0c81eb40804023a66a3f8e63979bc8/C0/incremental-report.json",
+          "sha256": "8f00d7fcbbb16c672890ba4a761d8c95c063e7c27022af2ce5cebe60480e4c4b",
+          "bytes": 136022
+        }
+      ]
+    },
+    {
+      "label": "C1",
+      "commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+      "report_sha256": "477e7d84b8d5edae0ce8a983ce00fd08c7e45e10d992d7725c547138061e4d73",
+      "verified": true,
+      "artifacts": [
+        {
+          "uri": "artifact://job-2a0c81eb40804023a66a3f8e63979bc8/C1/incremental-report.json",
+          "sha256": "6dc0fa179c6eb034124199a0eb3d0e0b6471dd56973a41b63fffa2d1e043027c",
+          "bytes": 112576
+        }
+      ]
+    },
+    {
+      "label": "C2",
+      "commit": "99a5d33a1b597267b22374edd5b0eef9ce3d1275",
+      "report_sha256": "bd346aeadf078b3382f9c71e027389cb6e729d060137d76e42a136793d137c7a",
+      "verified": true,
+      "artifacts": [
+        {
+          "uri": "artifact://job-2a0c81eb40804023a66a3f8e63979bc8/C2/incremental-report.json",
+          "sha256": "512b77242796fc64c9d6ab746951c557d434473284c3e94c67ec93cff8ed7f05",
+          "bytes": 112130
+        }
+      ]
+    }
+  ]
+}
