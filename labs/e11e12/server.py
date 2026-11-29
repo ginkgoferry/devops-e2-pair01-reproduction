@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import threading
 import uuid
+import math
+import subprocess
 from urllib.parse import unquote
 from pipeline import ROOT,execute,save
 
@@ -18,6 +20,11 @@ class Store:
         for p in root.glob('job-*/state.json'):
             state=json.loads(p.read_text())
             if state['status'] in ('QUEUED','RUNNING'):
+                from image_runtime import recover_job
+                try:
+                    state['runtime_recovery'] = recover_job(p.parent/'evidence')
+                except (OSError, ValueError, subprocess.SubprocessError) as error:
+                    state['runtime_recovery_error'] = type(error).__name__
                 state.update(status='FAILED',error={'code':'SERVER_RESTARTED','message':'Resubmit with a new key'})
                 save(p,state)
             self.jobs[state['job_id']]=state
@@ -26,11 +33,21 @@ class Store:
         if not isinstance(request,dict):raise ValueError('input must be a JSON object')
         if not isinstance(key,str) or not key or len(key)>128:raise ValueError('idempotency_key required, max 128 characters')
         if request.get('mode') not in ('e11-a','e11-b','e12'):raise ValueError('Unknown mode')
-        for field in ('repo','candidate','fixed_report'):
+        if request.get('profile','classroom') not in ('classroom','clib-e3-posix'):raise ValueError('Unknown project profile')
+        for field in ('repo','candidate','fixed_report','broken_dockerfile'):
             if field in request:
+                if not isinstance(request[field],str) or not request[field]:raise ValueError(field+' must be a nonempty path')
                 path=Path(request[field]).resolve()
                 if not path.is_relative_to((ROOT/'data').resolve()):raise ValueError(field+' must be under /course/data')
         if not all(request.get(k) for k in ('repo','base','target')):raise ValueError('repo/base/target required')
+        for field in ('base','target'):
+            if not isinstance(request[field],str) or not request[field].strip():raise ValueError(field+' must be a nonempty revision')
+        if request['mode'] in ('e11-b','e12') and not request.get('candidate'):raise ValueError('candidate required')
+        if request['mode']=='e11-b' and not request.get('fixed_report'):raise ValueError('fixed_report required')
+        if request.get('profile')=='clib-e3-posix' and request['mode']=='e11-b' and not request.get('broken_dockerfile'):raise ValueError('broken_dockerfile required for clib')
+        if not isinstance(request.get('expected_output','1'),str):raise ValueError('expected_output must be a string')
+        timeout=request.get('build_timeout',600)
+        if isinstance(timeout,bool) or not isinstance(timeout,(int,float)) or not math.isfinite(timeout) or not 0<timeout<=3600:raise ValueError('build_timeout must be in (0,3600]')
         digest=hashlib.sha256(json.dumps(request,sort_keys=True).encode()).hexdigest()
         with self.lock:
             if key in self.keys:
@@ -50,8 +67,8 @@ class Store:
         with self.lock:
             state.update({k:r[k] for k in ('status','trace_id','error') if k in r});save(self.root/jid/'state.json',state)
 
-def serve(host='127.0.0.1',port=8080):
-    store=Store(ROOT/'work/api-jobs')
+def create_server(host='127.0.0.1',port=8080,store=None):
+    store=store if store is not None else Store(ROOT/'work/api-jobs')
     class Handler(BaseHTTPRequestHandler):
         def reply(self,code,obj):
             data=json.dumps(obj,ensure_ascii=False).encode();self.send_response(code);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(data)
@@ -60,8 +77,10 @@ def serve(host='127.0.0.1',port=8080):
             try:
                 size=int(self.headers.get('Content-Length','0'))
                 if not 0<size<=65536:raise ValueError('Request size must be 1..65536')
-                body=json.loads(self.rfile.read(size));state=store.submit(body['input'],body['idempotency_key']);self.reply(202,state)
-            except (ValueError,KeyError,TypeError) as ex:self.reply(409 if str(ex)=='IDEMPOTENCY_CONFLICT' else 400,{'error':str(ex)})
+                body=json.loads(self.rfile.read(size))
+                if not isinstance(body,dict):raise ValueError('body must be an object')
+                state=store.submit(body['input'],body['idempotency_key']);self.reply(202,state)
+            except (ValueError,KeyError,TypeError,UnicodeError) as ex:self.reply(409 if str(ex)=='IDEMPOTENCY_CONFLICT' else 400,{'error':str(ex)})
         def do_GET(self):
             if self.path=='/health':return self.reply(200,{'status':'ok','schema_version':'e11e12-1'})
             parts=self.path.split('?')[0].strip('/').split('/')
@@ -74,9 +93,22 @@ def serve(host='127.0.0.1',port=8080):
             if len(parts)>=5 and parts[3]=='files':
                 name=unquote('/'.join(parts[4:]));path=(out/name).resolve()
                 if not path.is_relative_to(out.resolve()) or '.git' in path.parts or not path.is_file():return self.reply(404,{'error':'NOT_FOUND'})
-                data=path.read_bytes();self.send_response(200);self.send_header('Content-Type','application/octet-stream');self.send_header('X-Content-SHA256',hashlib.sha256(data).hexdigest());self.end_headers();self.wfile.write(data);return
+                if not (out/'result.json').is_file():return self.reply(409,{'error':'RESULT_NOT_READY'})
+                manifest=json.loads((out/'result.json').read_text())
+                ref=next((a for a in manifest.get('artifacts',[]) if a['uri']==f'artifact://{jid}/{name}'),None)
+                if ref is None:return self.reply(404,{'error':'NOT_FOUND'})
+                data=path.read_bytes()
+                if hashlib.sha256(data).hexdigest()!=ref['sha256']:return self.reply(409,{'error':'ARTIFACT_HASH_MISMATCH'})
+                self.send_response(200);self.send_header('Content-Type','application/octet-stream');self.send_header('X-Content-SHA256',hashlib.sha256(data).hexdigest());self.end_headers();self.wfile.write(data);return
             self.reply(404,{'error':'NOT_FOUND'})
-    ThreadingHTTPServer((host,port),Handler).serve_forever()
+    httpd=ThreadingHTTPServer((host,port),Handler)
+    httpd.store=store
+    return httpd
+
+def serve(host='127.0.0.1',port=8080):
+    httpd=create_server(host,port)
+    try:httpd.serve_forever()
+    finally:httpd.server_close();httpd.store.pool.shutdown(wait=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=8080);a=p.parse_args();serve(a.host,a.port)

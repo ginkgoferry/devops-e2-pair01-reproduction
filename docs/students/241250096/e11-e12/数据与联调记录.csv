@@ -1,0 +1,16 @@
+任务,输入来源,执行位置,结果,证据路径,限制
+E10拒绝与编译失败,本人生成同版本报告Patch及plan,本人云端禁网容器,passed=True rows=3,work/member2/e10,组级其他新增用例由对应成员负责
+E11-B,prepare固定样例及保存候选,本人云端,SUCCEEDED,work/member2/e11-b,非真实项目
+E12 CLI,本人本轮实际incremental-check,本人云端,SUCCEEDED,work/member2/e12-cli,参考编排器检测环境
+E12 HTTP,mode=e12真实异步HTTP,127.0.0.1:8083,SUCCEEDED八份产物三处SHA一致,work/member2/http-e12,非A组正式报告
+B独立消费,本人HTTP下载的封装与产物,本人云端禁网容器,成功及六类拒绝符合预期,work/member2/consumer-matrix.json,A组实际报告尚未交接
+API重启,真实QUEUED任务及已完成任务,docker restart本人服务,SERVER_RESTARTED且完成任务可查,work/member2/restart-after.json,原失败记录保留
+API新键恢复,member2-http-e12-recovery,本人云端HTTP,SUCCEEDED,work/member2/http-e12-recovery,使用新键新证据目录
+SSH转发,本人Mac至本人云端,18083至8083,health状态Patch均200,work/member2-e10-e12-delivery/ssh-forward.json,非A组双机联调
+真实项目与正式A报告,成员1及A组,待交接,尚未交接,用户本轮确认,不冒记验收完成
+20261126项目准备,原clibs/clib C0/C1/C2完整SHA及旧PINNED,本机及本人云端,哈希祖先关系及三版本构建通过,data/clib-e3及clib-preflight/original-versions,原历史无新增项目提交
+20261126同镜像API,组长2cb77ed实现及本人本轮HTTP任务,本人8083和Mac转发18083,五阶段及独立下载消费通过,work/member2/http-e12及consume-same-image,非A组确认
+20261126clib固定修复,B固定GCC预跑明确NOT_A_GROUP_REPORT,DRAFT返回clib镜像,六checks全True及动态无MD保留RD,work/member2/clib-independent-consume,A正式报告待交接
+20261126clib拒绝,macro-only和编译失败候选,同clib镜像,拒绝且原文件不变rollback=True,work/member2/clib-reject-matrix,B目标复检范围
+20261126clib参考回归,原E3真实项目及已审核补丁,同clib镜像,91项参考检查通过,work/member2/clib-preflight/reference-regression-recovery,非自动MDFixer全链
+20261126失败恢复,挂载路径错误及多输出collector限制,本人云端,保留失败后新OUT恢复,work/member2/clib-preflight及clib-fixed-validation,非A整项目clean-build图

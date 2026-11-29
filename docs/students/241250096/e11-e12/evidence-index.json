@@ -1,0 +1,90 @@
+{
+  "student": "241250096",
+  "date_beijing": "2026-11-25",
+  "tested_source_sha": "93fa149bdf6c963c14c26cfa400c0818af3d375e",
+  "common_import_sha": "cd78ed3",
+  "base": "f2d784955904dc2767be916ad15683695bb6961f",
+  "target": "361a3ed173a2a2b97e25bb5a7303c34db4bb585f",
+  "orchestrator_image_id": "sha256:c1ce84e4a74d14b596e457e198bc5964a7f25e241ea3d42e91233503e1d0fcd4",
+  "server_clone": "/home/s241250096/241250096/e10-e12-member2-93fa149",
+  "local_evidence": "work/member2-e10-e12-delivery/",
+  "tests": {
+    "e8e10": 36,
+    "e11e12": 20,
+    "member2_new": 12
+  },
+  "e10_gate": {
+    "passed": true,
+    "rows": 3
+  },
+  "jobs": {
+    "api": {
+      "job_id": "job-ba40f5d2adbe46e6b26b09cfced4279d",
+      "trace_id": "trace-cd8121006f784f7880762bf820ac5599"
+    },
+    "api_recovery": {
+      "job_id": "job-d9332c3e4297471a8ec7bb51c3d96803",
+      "trace_id": "trace-900931555e5a4020a75f280324911ba4"
+    },
+    "e11-b": {
+      "job_id": "job-cd7156b75cf648f09dd87782a68436c8",
+      "trace_id": "trace-99968d4a6364481da25683c24860d6a4",
+      "status": "SUCCEEDED",
+      "draft_image_id": "sha256:f1b2b5ef50f6bfdf9de4b00fb43ecd1d7747009b257e0824b8bddc939cc96d56"
+    },
+    "e12-cli": {
+      "job_id": "job-4b2e1c2c9e5549eda6d21c3365458dda",
+      "trace_id": "trace-e88b8e0b8a9949e4bbd18f368f336e3b",
+      "status": "SUCCEEDED",
+      "draft_image_id": "sha256:c5e39ee37ec621df1ce6ffa3ce423daf093ed3e692a62d5dc88b7fe9f1757ef5"
+    }
+  },
+  "ci_initial": {
+    "headSha": "93fa149bdf6c963c14c26cfa400c0818af3d375e",
+    "runs": [
+      45577383890,
+      45577383985,
+      45577383874,
+      45577383837
+    ],
+    "conclusion": "success",
+    "downloaded_artifact": 15004923034
+  },
+  "archive": {
+    "name": "member2-e10-e12-evidence-93fa149.tar.gz",
+    "sha256": "9ab123b00a8efa9edbd4321938bf30e38ae4d01bc6f2d1f4dcb65af460ad63ce"
+  },
+  "pending": [
+    "A组实际报告及全部产物尚未交接（用户确认）",
+    "成员1 B-07真实项目及配置尚未交接（用户确认）",
+    "组长同DRAFT image_id执行交接",
+    "正式A/B双机SSH联调",
+    "最终合并SHA由受保护PR合并后记录"
+  ],
+  "continuation_20261126": {
+    "pulled_leader_sha": "2cb77ed0b93a416741f7e505e1fbec7ff0971b12",
+    "tested_source_sha": "c1b3800fb5026b6d33f0eb072e4815ed607cad26",
+    "cloud_directory": "/home/s241250096/241250096/e10-e12-member2-12a640c",
+    "selected_project": "clibs/clib, original E3 C0/C1/C2",
+    "config": "labs/e11e12/projects/clib.json",
+    "tests": {
+      "directed_member2": 23,
+      "e8e10_full": 37,
+      "e11e12_full": 38
+    },
+    "reference_clib_checks": 91,
+    "clib_image_id": "sha256:73f95de599058562b02a213e566ca5d9468aae8b0c817f088ecf81a5000e2baf",
+    "clib_fixed_validation": "SUCCEEDED, six checks true; not A report",
+    "clib_recheck_scope": "target recipe only, prerequisite objects prebuilt using original rules",
+    "evidence_archive": {
+      "name": "member2-20261126-runtime-c1b3800.tar.gz",
+      "sha256": "b167e47da6288e4d80ee3b7050a5b4273852bf46dba33d2ff66feb1841ad2b50"
+    },
+    "pending": [
+      "actual A report and final project/commit/config agreement",
+      "A and leader clib full/incremental pipeline integration",
+      "formal A/B dual-client acceptance",
+      "protected merge and final merged SHA"
+    ]
+  }
+}

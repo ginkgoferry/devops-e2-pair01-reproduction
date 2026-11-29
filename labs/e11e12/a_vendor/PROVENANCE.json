@@ -1,0 +1,16 @@
+{
+  "source_commit": "e90983a4acff802161145ad48f5219796f95c8ec",
+  "source": "A-group handoff 20261128; no changes to copied detection code",
+  "files": [
+    {
+      "path": "labs/e11e12/a_clib.py",
+      "destination": "labs/e11e12/a_vendor/a_clib.py",
+      "sha256": "3dc2d2281e7fc7da355d2f56e35c15516c263369e398a9c09808ef789d876051"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/buildchecker/fullcheck.py",
+      "destination": "labs/e11e12/a_vendor/fullcheck.py",
+      "sha256": "35a00eb89e6d4d574f8e03d2817ca75347411c0f139888e07594fefb77109aa2"
+    }
+  ]
+}
