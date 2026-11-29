@@ -42,12 +42,12 @@ class Member1AHandoff(unittest.TestCase):
                 target='2e8f12fe76f21fb5f0fb09338f06743a17a7592e', broken_dockerfile=str(broken))
             with self.assertRaises(Failure) as rejected:
                 check_request(request)
-            self.assertEqual(rejected.exception.code,'CONFIGURATION_MISMATCH')
-            request['configuration_id']='clib-posix-default'
+            self.assertEqual(rejected.exception.code,'A_ADAPTER_REQUIRED')
+            request['a_handoff']='data/a/A_B_HANDOFF.json'
             with self.assertRaises(Failure) as rejected:
                 check_request(request)
-            self.assertEqual(rejected.exception.code,'MISSING_INPUT')
-            request['a_handoff']='data/a/A_B_HANDOFF.json'
+            self.assertEqual(rejected.exception.code,'CONFIGURATION_MISMATCH')
+            request['configuration_id']='clib-posix-default'
             check_request(request)
 
 

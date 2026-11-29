@@ -22,10 +22,10 @@ def check_request(request):
     if not request.get('broken_dockerfile') or not Path(request['broken_dockerfile']).is_file():
         raise Failure('MISSING_INPUT', 'Clib requires a separate broken_dockerfile build-context input')
     if request['mode'] == 'e12':
+        if not request.get('a_handoff'):
+            raise Failure('A_ADAPTER_REQUIRED', 'Original A handoff manifest required for E12')
         if request.get('configuration_id') != 'clib-posix-default':
             raise Failure('CONFIGURATION_MISMATCH', 'Use the A-group clib-posix-default configuration')
-        if not request.get('a_handoff'):
-            raise Failure('MISSING_INPUT', 'Original A handoff manifest required')
         return
     envelope = json.loads(Path(request['fixed_report']).read_text())
     from pipeline import check_envelope
