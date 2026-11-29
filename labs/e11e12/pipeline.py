@@ -101,7 +101,9 @@ def execute(request, out, job_id=None):
         if clib:
             import clib_pipeline
             clib_pipeline.check_request(request)
-            result.update(profile=profile, verification_scope='B_TARGET_RECHECK_NOT_A_FULL_CLEAN_GRAPH')
+            result.update(profile=profile, verification_scope=(
+                'B_TARGET_RECHECK_NOT_A_FULL_CLEAN_GRAPH' if mode == 'e11-b' else
+                'A full clean-build detection; B repairs clib-configure; all-target findings retained'))
         repo=Path(request['repo']).resolve()
         if not repo.is_dir():
             raise Failure('INVALID_REQUEST','Repository missing')
@@ -122,23 +124,52 @@ def execute(request, out, job_id=None):
             runtime = ImageRuntime(draft['attempts'][-1]['image_id'], out/'runtime')
             result['execution_image_id'] = runtime.image_id
             result['toolchain'] = runtime.toolchain
+        elif clib and mode == 'e11-a':
+            from image_runtime import ImageRuntime
+            runtime = ImageRuntime(request['execution_image_id'], out/'runtime')
+            result.update(execution_image_id=runtime.image_id, toolchain=runtime.toolchain)
         if mode in ('e11-a','e12'):
-            base_full=(runtime.full if runtime else full)(base,out/'baseline-full')
-            old=(runtime.scan if runtime else scan)(base)
-            edges=json.loads((out/'baseline-full/actual-graph.json').read_text())
-            projected={t:sorted({e['dependency'] for e in edges if e['target']==t}) for t in ('main.o','helper.o')}
-            if projected != old['actual']:
-                raise Failure('GRAPH_MISMATCH','BuildChecker baseline differs from GCC observations')
-            old['actual']=projected
-            save(out/'baseline-cache.json',old)
-            baseline=stage('full-check',base_sha,base_full,[out/'baseline-full/actual-graph.json',out/'baseline-full/findings.json',out/'baseline-cache.json'])
-            check_envelope(baseline,base_sha,'full-check')
-            current=(runtime.scan if runtime else scan)(target,old)
-            save(out/'incremental-report.json',current)
-            reference=(runtime.full if runtime else full)(target,out/'target-full')
-            if normalized(reference['findings']) != normalized(current['findings']):
-                raise Failure('FINDINGS_MISMATCH','Incremental/full object-target findings differ')
-            md_envelope=stage('incremental-check',target_sha,current,[out/'incremental-report.json',out/'target-full/findings.json'])
+            if clib:
+                old = clib_pipeline.collect(runtime, base, out/'baseline-a')
+                clib_pipeline.check_detection(old, base_sha, runtime.image_id)
+                save(out/'baseline-cache.json', old)
+                baseline = stage('full-check', base_sha, old, [out/'baseline-cache.json',
+                    out/'baseline-a/full/actual-graph.json', out/'baseline-a/full/findings.json'])
+                check_envelope(baseline, base_sha, 'full-check')
+                detected = clib_pipeline.collect(runtime, target, out/'incremental-a', old)
+                reference = clib_pipeline.collect(runtime, target, out/'target-a-reference')
+                for report in (detected, reference):
+                    clib_pipeline.check_detection(report, target_sha, runtime.image_id)
+                clib_pipeline.compare_detection(detected, reference)
+                current = clib_pipeline.project_report(detected)
+                save(out/'incremental-report.json', current)
+                # Preserve the existing E12 download contract with the actual A reference bytes.
+                reference_file = out/'target-full/findings.json'
+                reference_file.parent.mkdir(parents=True)
+                reference_file.write_bytes((out/'target-a-reference/full/findings.json').read_bytes())
+                save(out/'a-comparison.json', {'all_targets_equal': True,
+                    'reused': detected['reused'], 'refreshed': detected['refreshed'],
+                    'execution_image_id': runtime.image_id})
+                md_envelope = stage('incremental-check', target_sha, current,
+                    [out/'incremental-report.json', reference_file, out/'a-comparison.json',
+                     out/'incremental-a/all-target-report.json', out/'target-a-reference/all-target-report.json'])
+            else:
+                base_full=(runtime.full if runtime else full)(base,out/'baseline-full')
+                old=(runtime.scan if runtime else scan)(base)
+                edges=json.loads((out/'baseline-full/actual-graph.json').read_text())
+                projected={t:sorted({e['dependency'] for e in edges if e['target']==t}) for t in ('main.o','helper.o')}
+                if projected != old['actual']:
+                    raise Failure('GRAPH_MISMATCH','BuildChecker baseline differs from GCC observations')
+                old['actual']=projected
+                save(out/'baseline-cache.json',old)
+                baseline=stage('full-check',base_sha,base_full,[out/'baseline-full/actual-graph.json',out/'baseline-full/findings.json',out/'baseline-cache.json'])
+                check_envelope(baseline,base_sha,'full-check')
+                current=(runtime.scan if runtime else scan)(target,old)
+                save(out/'incremental-report.json',current)
+                reference=(runtime.full if runtime else full)(target,out/'target-full')
+                if normalized(reference['findings']) != normalized(current['findings']):
+                    raise Failure('FINDINGS_MISMATCH','Incremental/full object-target findings differ')
+                md_envelope=stage('incremental-check',target_sha,current,[out/'incremental-report.json',out/'target-full/findings.json'])
             from consumer import verify_handoff
             verify_handoff(repo,target_sha,out/'incremental-check.json',
                            result['stages'][-1]['artifact']['sha256'],out)
@@ -174,14 +205,19 @@ def execute(request, out, job_id=None):
             verdict=runtime.run('clib-validate', {'project':str(target), 'patch':str(patchfile), 'out':str(out/'validation')}) if clib else runtime.validate(target,patchfile,out/'validation')
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
-            final=runtime.run('clib-full', {'project':str(target), 'out':str(out/'final-full')}) if clib else runtime.full(target,out/'final-full')
+            if clib and mode == 'e12':
+                final = clib_pipeline.final_detection(runtime, target, out/'final-full', target_sha)
+            else:
+                final=runtime.run('clib-full', {'project':str(target), 'out':str(out/'final-full')}) if clib else runtime.full(target,out/'final-full')
             if any(f['type']=='MISSING' for f in final['findings']):
                 (target/'Makefile').write_bytes(before)
                 raise Failure('RECHECK_FAILED','MD remains; working-copy declaration restored')
-            files=[out/'validation/validation.json',out/'final-full/findings.json']
+            files=[out/'validation/validation.json',out/('final-full/full/findings.json' if clib and mode == 'e12' else 'final-full/findings.json')]
             if clib:
                 files.append(out/'final-full/target-findings.json')
-            stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],'recheck_scope':final.get('recheck_scope','full'), 'patched_makefile_sha256':hashlib.sha256((target/'Makefile').read_bytes()).hexdigest()},files)
+            stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],
+                'other_target_missing':final.get('other_target_missing',0),
+                'recheck_scope':final.get('recheck_scope','full'), 'patched_makefile_sha256':hashlib.sha256((target/'Makefile').read_bytes()).hexdigest()},files)
         result['status']='SUCCEEDED'
     except (Failure,ValueError,OSError,KeyError,subprocess.TimeoutExpired) as exc:
         if before is not None:

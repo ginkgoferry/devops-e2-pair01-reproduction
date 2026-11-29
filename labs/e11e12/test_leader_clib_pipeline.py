@@ -28,7 +28,7 @@ class LeaderClibPipelineTests(unittest.TestCase):
 
     def test_clib_e12_cannot_substitute_b_target_recheck_for_a_detection(self):
         req=dict(self.req,mode='e12')
-        with patch('draft_adapter.build') as build:
+        with patch.object(clib_pipeline, 'A_DETECTOR', self.root/'missing-a.py'), patch('draft_adapter.build') as build:
             result=pipeline.execute(req,self.root/'out')
         self.assertEqual(result['error']['code'],'A_ADAPTER_REQUIRED')
         self.assertEqual(result['stages'],[]);build.assert_not_called()
