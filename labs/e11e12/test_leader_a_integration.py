@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import clib_pipeline
 import pipeline
+import prepare_clib_integration
 
 C0 = '29b81162e796c6efa45d2ad42db8b191a04f771f'
 IMAGE = 'sha256:' + 'a' * 64
@@ -26,6 +27,12 @@ def report(commit=C0):
 
 
 class LeaderAIntegrationTests(unittest.TestCase):
+    def test_host_preparation_emits_container_paths_without_host_directory_leakage(self):
+        with patch.object(prepare_clib_integration, 'ROOT', Path('/home/student/research')):
+            self.assertEqual(prepare_clib_integration.container_path(Path('/home/student/research/data/c0/repo')),
+                             '/course/data/c0/repo')
+            with self.assertRaises(ValueError): prepare_clib_integration.container_path(Path('/other/repo'))
+
     def test_full_graph_comparison_rejects_difference_outside_repair_target(self):
         before = report()
         for field in ('actual', 'declared', 'findings'):

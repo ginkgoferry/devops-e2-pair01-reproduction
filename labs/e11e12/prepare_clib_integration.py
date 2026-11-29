@@ -7,6 +7,11 @@ from pipeline import ROOT, Failure, save
 from prepare_clib import prepare
 
 
+def container_path(path):
+    """Requests always target /course, even when preparation runs on the host."""
+    return str(Path('/course') / Path(path).resolve().relative_to(ROOT.resolve()))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--source', type=Path, required=True)
@@ -22,9 +27,9 @@ def main():
     config = prepare(a.source, out)
     for name, raw in contents.items(): (out/name).write_bytes(raw)
     c0, c1 = (config['commits'][name] for name in ('C0', 'C1'))
-    base = {'mode': 'e12', 'profile': 'clib-e3-posix', 'repo': str(out/'repo'),
-            'candidate': str(out/'candidate.Dockerfile'),
-            'broken_dockerfile': str(out/'Dockerfile.broken'),
+    base = {'mode': 'e12', 'profile': 'clib-e3-posix', 'repo': container_path(out/'repo'),
+            'candidate': container_path(out/'candidate.Dockerfile'),
+            'broken_dockerfile': container_path(out/'Dockerfile.broken'),
             'expected_output': '2.8.5', 'build_timeout': 600}
     save(out/'e12-c0-repair.json', dict(base, base=c0, target=c0))
     save(out/'e12-c0-c1.json', dict(base, base=c0, target=c1))
