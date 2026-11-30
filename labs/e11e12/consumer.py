@@ -31,9 +31,9 @@ def verify_handoff(repo, target, report, sha256, bundle):
     if not isinstance(refs, list) or not refs:
         raise Failure('SCHEMA_MISMATCH', 'Transferred artifacts required')
     # Bind the raw payload beside this envelope, preserving A's C0/C1/C2 layout.
-    if not report.is_relative_to(bundle):
-        raise Failure('UNSAFE_ARTIFACT', 'Envelope must be inside its bundle')
-    expected_payload = (report.relative_to(bundle).parent / 'incremental-report.json').as_posix()
+    # Original CLI also allows an envelope received separately from its root bundle.
+    parent = report.relative_to(bundle).parent if report.is_relative_to(bundle) else Path('.')
+    expected_payload = (parent / 'incremental-report.json').as_posix()
     bound = False
     names = set()
     for ref in refs:

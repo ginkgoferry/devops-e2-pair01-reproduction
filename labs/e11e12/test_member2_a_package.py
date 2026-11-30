@@ -15,6 +15,7 @@ class ArchivedReportTests(unittest.TestCase):
     setUp=test_member2.ConsumerTests.setUp
     def archived(self):
         env=copy.deepcopy(self.env)
+        (self.bundle/'incremental-report.json').unlink(missing_ok=True)
         folder=self.bundle/'C0';folder.mkdir(exist_ok=True)
         raw=self.data.copy();raw.update(profile='clib-e3-posix',configuration_id='clib-posix-default',execution_image_id='sha256:'+'a'*64)
         pipeline.save(folder/'incremental-report.json',raw)
