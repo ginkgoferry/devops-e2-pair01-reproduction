@@ -30,7 +30,12 @@ def verify_handoff(repo, target, report, sha256, bundle):
     refs = envelope.get('artifacts')
     if not isinstance(refs, list) or not refs:
         raise Failure('SCHEMA_MISMATCH', 'Transferred artifacts required')
+    # Bind the raw payload beside this envelope, preserving A's C0/C1/C2 layout.
+    if not report.is_relative_to(bundle):
+        raise Failure('UNSAFE_ARTIFACT', 'Envelope must be inside its bundle')
+    expected_payload = (report.relative_to(bundle).parent / 'incremental-report.json').as_posix()
     bound = False
+    names = set()
     for ref in refs:
         if not isinstance(ref, dict) or not isinstance(ref.get('uri'), str):
             raise Failure('SCHEMA_MISMATCH', 'Invalid artifact')
@@ -41,15 +46,26 @@ def verify_handoff(repo, target, report, sha256, bundle):
             raise Failure('UNSAFE_ARTIFACT', 'Artifact URI must be canonical and relative')
         if uri.scheme != 'artifact' or uri.netloc != envelope.get('job_id') or not name or '..' in rel.parts or '.git' in rel.parts or not path.is_relative_to(bundle) or not path.is_file():
             raise Failure('UNSAFE_ARTIFACT', 'Artifact URI must name a file in this job bundle')
+        if name in names:
+            raise Failure('SCHEMA_MISMATCH', 'Duplicate artifact URI')
+        names.add(name)
+        if type(ref.get('bytes')) is not int or ref['bytes'] < 0:
+            raise Failure('SCHEMA_MISMATCH', 'Nonnegative integer bytes required')
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != ref.get('sha256') or len(raw) != ref.get('bytes'):
             raise Failure('ARTIFACT_HASH_MISMATCH', ref['uri'])
-        if name == 'incremental-report.json':
+        if name == expected_payload:
             if json.loads(raw) != current:
                 raise Failure('ARTIFACT_HASH_MISMATCH', 'Envelope data differs from transferred report')
             bound = True
     if not bound:
-        raise Failure('SCHEMA_MISMATCH', 'incremental-report.json required')
+        raise Failure('SCHEMA_MISMATCH', 'Sibling incremental-report.json required')
+    if current.get('profile') == 'clib-e3-posix':
+        if current.get('configuration_id') != 'clib-posix-default':
+            raise Failure('CONFIGURATION_MISMATCH', 'Expected clib-posix-default')
+        image = envelope.get('execution_image_id')
+        if not isinstance(image, str) or not __import__('re').fullmatch(r'sha256:[0-9a-f]{64}', image) or current.get('execution_image_id') != image:
+            raise Failure('IMAGE_MISMATCH', 'Clib inner/outer image identity mismatch')
     if run(['git', 'rev-parse', '--verify', target+'^{commit}'], repo).strip() != target:
         raise Failure('STALE_REPORT', 'Use the complete target SHA')
     return envelope, current
@@ -112,13 +128,20 @@ def consume(repo, target, report, sha256, bundle, out, image_id=None, profile=No
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ('repo','target','report','sha256','bundle','out'):
+    for name in ('repo','target','report','sha256','bundle'):
         p.add_argument('--'+name, required=True)
+    p.add_argument('--out', help='Fresh output directory, required except with --verify-only')
+    p.add_argument('--verify-only', action='store_true', help='Verify original bytes and identities without creating output or starting runtime')
     p.add_argument('--profile', choices=['clib-e3-posix'], help='Original clib E3 shared BINS adapter')
     p.add_argument('--image-id', help='Use the upstream immutable DRAFT image for patch/validation/recheck')
     a=p.parse_args()
     try:
-        r=consume(**vars(a)); print(json.dumps(r,ensure_ascii=False)); return 0 if r['status']=='SUCCEEDED' else 1
+        if a.verify_only:
+            envelope,_ = verify_handoff(a.repo,a.target,a.report,a.sha256,a.bundle)
+            print(json.dumps({'status':'VERIFIED','commit':a.target,'job_id':envelope['job_id'],'execution_image_id':envelope.get('execution_image_id'),'runtime_executed':False})); return 0
+        if not a.out:p.error('--out required without --verify-only')
+        args=vars(a).copy();args.pop('verify_only')
+        r=consume(**args); print(json.dumps(r,ensure_ascii=False)); return 0 if r['status']=='SUCCEEDED' else 1
     except (ValueError,OSError,KeyError,TypeError) as ex:
         print(json.dumps({'status':'FAILED','error':{'code':getattr(ex,'code','INVALID_HANDOFF'),'message':str(ex)}})); return 1
 

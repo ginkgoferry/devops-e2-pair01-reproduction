@@ -44,7 +44,8 @@ def fetch(url, job, target, out):
         raise Failure('UPSTREAM_FAILED','Producer job must have succeeded')
     stage=next((s for s in manifest.get('stages',[]) if s.get('name')=='incremental-check'),None)
     if stage is None:raise Failure('UPSTREAM_FAILED','No successful incremental-check stage')
-    if relative_ref(stage.get('artifact'),job) != 'incremental-check.json':
+    envelope_name=relative_ref(stage.get('artifact'),job)
+    if PurePosixPath(envelope_name).name != 'incremental-check.json':
         raise Failure('ARTIFACT_TYPE_MISMATCH','Expected incremental-check.json')
     def download(ref):
         name=relative_ref(ref,job)
@@ -63,16 +64,17 @@ def fetch(url, job, target, out):
     refs=envelope.get('artifacts')
     if not isinstance(refs,list) or not refs:raise Failure('SCHEMA_MISMATCH','Referenced artifacts required')
     names=[relative_ref(ref,job) for ref in refs]
-    if len(names)!=len(set(names)) or 'incremental-report.json' not in names:
+    payload_name=(PurePosixPath(envelope_name).parent/'incremental-report.json').as_posix()
+    if len(names)!=len(set(names)) or payload_name not in names:
         raise Failure('SCHEMA_MISMATCH','Unique incremental-report.json reference required')
-    if 'incremental-check.json' in names:raise Failure('UNSAFE_ARTIFACT','Envelope cannot overwrite itself')
+    if envelope_name in names:raise Failure('UNSAFE_ARTIFACT','Envelope cannot overwrite itself')
     for ref in refs:download(ref)
-    if json.loads((out/'incremental-report.json').read_bytes()) != envelope.get('data'):
+    if json.loads((out/payload_name).read_bytes()) != envelope.get('data'):
         raise Failure('ARTIFACT_HASH_MISMATCH','Report data differs from transferred bytes')
     result={'status':'DOWNLOADED','producer_job_id':job,'trace_id':envelope['trace_id'],
             'target':target,'report_sha256':hashlib.sha256(envelope_raw).hexdigest(),
             'execution_image_id':envelope.get('execution_image_id'),'source_url':url,
-            'producer_status':manifest['status']}
+            'producer_status':manifest['status'],'report_path':envelope_name,'payload_path':payload_name}
     save(out/'handoff.json',result);print(json.dumps(result));return result
 
 
