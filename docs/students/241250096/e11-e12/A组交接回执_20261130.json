@@ -1,0 +1,138 @@
+{
+  "date_beijing": "2026-11-30",
+  "consumer_student": "241250096",
+  "status": "B_TECHNICAL_HANDOFF_VERIFIED",
+  "a_source_commit": "e90983a4acff802161145ad48f5219796f95c8ec",
+  "a_main_merge": "c6919a9",
+  "integrated_leader_commit": "3dd4ce2",
+  "measured_b_source_commit": "e03f0a63ef5fade3cd50af2a212ffd5b11674181",
+  "original_reports": [
+    {
+      "label": "C0",
+      "report_sha256": "e7527f9a74f2f0a99c0b8dfe3b878fd391979fca9fc7e80828193a4c2cf6ac71",
+      "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "job_id": "job-2a0c81eb40804023a66a3f8e63979bc8",
+      "trace_id": "trace-9bba78baa8834996b16f1184fdbeaf85",
+      "image_id": "sha256:f4076132adf634001f24539518cb6ce31adb854d8aa073ac82f8a0e95967b336",
+      "MD": 30,
+      "RD": 8,
+      "verified": true,
+      "patch_apply_check": 0,
+      "runtime_executed_in_old_image": false,
+      "source_unchanged": true
+    },
+    {
+      "label": "C1",
+      "report_sha256": "477e7d84b8d5edae0ce8a983ce00fd08c7e45e10d992d7725c547138061e4d73",
+      "commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+      "job_id": "job-2a0c81eb40804023a66a3f8e63979bc8",
+      "trace_id": "trace-9bba78baa8834996b16f1184fdbeaf85",
+      "image_id": "sha256:f4076132adf634001f24539518cb6ce31adb854d8aa073ac82f8a0e95967b336",
+      "MD": 25,
+      "RD": 8,
+      "verified": true,
+      "patch_apply_check": 0,
+      "runtime_executed_in_old_image": false,
+      "source_unchanged": true
+    },
+    {
+      "label": "C2",
+      "report_sha256": "bd346aeadf078b3382f9c71e027389cb6e729d060137d76e42a136793d137c7a",
+      "commit": "99a5d33a1b597267b22374edd5b0eef9ce3d1275",
+      "job_id": "job-2a0c81eb40804023a66a3f8e63979bc8",
+      "trace_id": "trace-9bba78baa8834996b16f1184fdbeaf85",
+      "image_id": "sha256:f4076132adf634001f24539518cb6ce31adb854d8aa073ac82f8a0e95967b336",
+      "MD": 25,
+      "RD": 8,
+      "verified": true,
+      "patch_apply_check": 0,
+      "runtime_executed_in_old_image": false,
+      "source_unchanged": true
+    }
+  ],
+  "original_image_archive": "not delivered; exact original image runtime not claimed",
+  "current_runtime_consumption": {
+    "status": "SUCCEEDED",
+    "producer_job_id": "job-03324adb400d4b98a7323ac324a8786f",
+    "trace_id": "trace-62e8e8648e724991ae5d7ae6f8857d97",
+    "image_id": "sha256:28e11c153aa18d8a5dc56cf0647ccb8e02cabf2b5229fe0e55cfc12ffa5ea292",
+    "input_sha256": "b29ab252f8b456d2a27e72289ed59b737cd099b53d07e07054c8b12f4724dd22",
+    "report_source": "actual A collect inside this HTTP job DRAFT image",
+    "validation": {
+      "accepted": true,
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "source_change": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "error": null,
+      "source_unchanged": false,
+      "rollback": false,
+      "profile": "clib-e3-posix",
+      "target": "clib-configure"
+    },
+    "target_MD": 0,
+    "target_RD": 8,
+    "other_target_MD": 138,
+    "original_source_unchanged": true,
+    "original_source_files": 209,
+    "A_full_clean_recheck": true
+  },
+  "production_jobs": [
+    {
+      "job_id": "job-413685d4f0a248549cd85c78de32bd4c",
+      "trace_id": "trace-8b1569354fb64cb49521bef1848ed3da",
+      "folder": "work/member2/e12-clib-c0",
+      "image_id": "sha256:bc43372e2923895285e670e487c2a5ba162178e8c55060d68a8e8871ee419549",
+      "artifact_verified": 4354,
+      "runtime_operations": 7,
+      "MD_before": 30,
+      "MD_after": 0,
+      "RD_preserved": 8
+    },
+    {
+      "job_id": "job-8303af30c94847b294d9c21f039cb56e",
+      "trace_id": "trace-d147b6eee5f94666aca795748770a8cd",
+      "folder": "work/member2/e12-clib-c0-c1",
+      "image_id": "sha256:8482a8835afe2d3c7d3401bd74808b8f1beec74c0343be46b3d7a971c79664ae",
+      "artifact_verified": 5274,
+      "runtime_operations": 7,
+      "MD_before": 25,
+      "MD_after": 0,
+      "RD_preserved": 8
+    },
+    {
+      "job_id": "job-03324adb400d4b98a7323ac324a8786f",
+      "trace_id": "trace-62e8e8648e724991ae5d7ae6f8857d97",
+      "folder": "work/api-jobs/job-03324adb400d4b98a7323ac324a8786f/evidence",
+      "image_id": "sha256:28e11c153aa18d8a5dc56cf0647ccb8e02cabf2b5229fe0e55cfc12ffa5ea292",
+      "artifact_verified": 4354,
+      "runtime_operations": 7,
+      "MD_before": 30,
+      "MD_after": 0,
+      "RD_preserved": 8
+    },
+    {
+      "job_id": "job-db2044f838bb4f2cbd59e1a6e57c50ce",
+      "trace_id": "trace-9236653b7af9412a84edf10ec05fa450",
+      "folder": "work/api-jobs/job-db2044f838bb4f2cbd59e1a6e57c50ce/evidence",
+      "image_id": "sha256:5d45286667e415ad9f451dd0191c511c6675722e45f306a749863ebb21ad9626",
+      "artifact_verified": 4354,
+      "runtime_operations": 7,
+      "MD_before": 30,
+      "MD_after": 0,
+      "RD_preserved": 8
+    }
+  ],
+  "artifact_count_verified": 18336,
+  "tests": {
+    "e8e10_full": 40,
+    "e11e12_full": 64,
+    "member2_directed": 29,
+    "member2_new_this_round": 6
+  },
+  "formal_signoff": "A-side separate operator confirmation and protected merge still pending; B result is measured technical acceptance"
+}

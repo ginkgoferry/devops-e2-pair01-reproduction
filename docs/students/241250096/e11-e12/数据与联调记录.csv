@@ -14,3 +14,11 @@ SSH转发,本人Mac至本人云端,18083至8083,health状态Patch均200,work/mem
 20261126clib拒绝,macro-only和编译失败候选,同clib镜像,拒绝且原文件不变rollback=True,work/member2/clib-reject-matrix,B目标复检范围
 20261126clib参考回归,原E3真实项目及已审核补丁,同clib镜像,91项参考检查通过,work/member2/clib-preflight/reference-regression-recovery,非自动MDFixer全链
 20261126失败恢复,挂载路径错误及多输出collector限制,本人云端,保留失败后新OUT恢复,work/member2/clib-preflight及clib-fixed-validation,非A整项目clean-build图
+20261130原A包校验,241250087阶段包a-clib-02,本机及本人云端,12799项包哈希及三报告通过,package-verification.json及original-a-verification,原精确A镜像归档未提供不冒记运行
+20261130原A错误矩阵,真实C0报告10种衍生异常,本人云端禁网容器,全部按错误码拒绝且原包字节不变,a-real-rejection-matrix,不开始修复
+20261130clib C0 CLI,A原实现在本轮DRAFT镜像实际报告,本人云端,五阶段成功MD30至0且RD8保留,e12-clib-c0,其他目标仍138项MD
+20261130clib C0至C1 CLI,A原实现本轮实际报告,本人云端,五阶段成功MD25至0且RD8保留,e12-clib-c0-c1,C1已有COMMON_SRC修复
+20261130真实clib API,本机SSH转发提交mode=e12,18083至本人8083,五阶段及8文件三处SHA一致,http-clib,非A独立操作者签收
+20261130下载后B消费,本轮API实际A报告及全部引用产物,本人云端同DRAFT镜像,六checks全True并额外A完整clean-build复核,independent-consume及independent-a-full,原209文件不变
+20261130真实重启,未完成任务及原完成任务,本人API docker restart,SERVER_RESTARTED且旧任务仍查新键复跑成功,restart-after.json及http-clib-recovery,原失败和新OUT均保留
+20261130完整与定向,整合源码e03f0a6,本人云端,Linux104项完整及29项本人定向通过,contracts-recovery.log及regression.log及directed.log,定向为完整子集
