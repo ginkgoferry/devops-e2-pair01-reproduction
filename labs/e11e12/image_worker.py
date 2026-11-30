@@ -1,6 +1,8 @@
 """Run detection and validation inside the immutable DRAFT image."""
 import argparse
 import json
+import hashlib
+import os
 from pathlib import Path
 import platform
 import shutil
@@ -24,6 +26,17 @@ def execute(operation, data):
                 'tools': {name: subprocess.check_output([name, '--version'], text=True).splitlines()[0]
                           for name in names}}
     project = Path(data['project'])
+    if operation == 'a-clib-collect':
+        import a_clib
+        old = json.loads(Path(data['old']).read_text()) if data.get('old') else None
+        report = a_clib.collect(project, Path(data['out']), old)
+        source = Path(a_clib.__file__)
+        provenance = {'implementation': str(source.relative_to(ROOT)),
+                      'sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                      'execution_image_id': os.environ['A_EXECUTION_IMAGE_ID'],
+                      'scope': 'A full clean-build graph; no B prebuilt-prerequisite shortcut'}
+        (Path(data['out']) / 'a-source.json').write_text(json.dumps(provenance, indent=2) + '\n')
+        return report
     if operation.startswith('clib-'):
         import clib_consumer
         if operation=='clib-patch':
@@ -50,7 +63,7 @@ def execute(operation, data):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('operation', choices=['probe', 'full', 'scan', 'patch', 'validate', 'clib-patch', 'clib-validate', 'clib-full'])
+    p.add_argument('operation', choices=['probe', 'full', 'scan', 'patch', 'validate', 'clib-patch', 'clib-validate', 'clib-full', 'a-clib-collect'])
     p.add_argument('--input', type=Path, required=True)
     p.add_argument('--result', type=Path, required=True)
     a = p.parse_args()

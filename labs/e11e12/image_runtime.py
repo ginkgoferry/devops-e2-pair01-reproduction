@@ -78,6 +78,7 @@ class ImageRuntime:
                    '--cap-add', 'SYS_PTRACE', '--security-opt', 'no-new-privileges',
                    '--user', f'{os.getuid()}:{os.getgid()}', '--tmpfs', '/tmp:rw,nosuid,size=64m',
                    '-e', 'HOME=/tmp', '-e', 'PYTHONDONTWRITEBYTECODE=1',
+                   '-e', 'A_EXECUTION_IMAGE_ID=' + self.image_id,
                    '--mount', f'type=bind,src={self.host},dst={ROOT},readonly',
                    '--mount', f'type=bind,src={self.host / "work"},dst={ROOT / "work"}',
                    '-w', str(ROOT), '--entrypoint', 'python3', self.image_id,
