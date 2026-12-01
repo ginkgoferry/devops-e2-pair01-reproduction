@@ -1,0 +1,13 @@
+{
+  "source": "DevOps_E13_E14/03_实验包",
+  "baseline_commit": "d94d69f810cdce5488982b4d3b8a044a095bf90f",
+  "teacher_files_sha256": {
+    "service.py": "6f5a7847fd4f2b138eb5ecbe5b52694fa448bb46937add3e346ce1e3b7df8c63",
+    "orchestrate.py": "d55433611a2d4467f3b6fa74cf5b964bd94dadf8c975bad340ae9350d2655a17",
+    "handoff_a_to_b.py": "42c3dae65cd22bd4cdd66617bf31050a694ed0b76c12ab9206ef9f3d32a02f6c",
+    "scan_runtime_logs.py": "8b1d76e24b3e49ef927ead21edb9b844e679ef8c736bc2ec5409cfb85a4099fe",
+    "compose.yaml": "78dc33830933a6ae8727b6631453a079450c5d097fe30dd748562971fac620a9",
+    "tests/test_handoff.py": "040c4779fe8e00cbe6031a64bb5eb618333e5bb211bac6f77e8ee9a7e1716067"
+  },
+  "scope": "Teacher reference import; student adaptations are later commits"
+}

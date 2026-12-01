@@ -1,0 +1,74 @@
+name: E13-E14 integration gate
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    name: e13e14-integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build environment and record identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/ci-e13e14
+          git config --local user.name 999999999
+          git config --local user.email ci@example.invalid
+          git rev-parse HEAD > work/ci-e13e14/commit.txt
+          docker build --progress=plain --build-arg BASE_IMAGE=python:3.13-slim@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74 -f labs/e11e12/environment/services/buildchecker/Dockerfile -t course-e11e12:999999999 labs/e11e12/environment 2>&1 | tee work/ci-e13e14/build.log
+          python3 run_e11e12.py prepare
+      - name: Complete regressions and handoff contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/course" -w /course course-e11e12:999999999 python3 -m unittest discover -s labs/e8e10 -p 'test_*.py' -v 2>&1 | tee work/ci-e13e14/e8e10.log
+          python3 run_e11e12.py test 2>&1 | tee work/ci-e13e14/e11e12.log
+          PYTHONPATH=labs/e11e12:labs/e13e14:labs/e8e10:labs/e11e12/vendor python3 -m unittest discover -s labs/e13e14/tests -v 2>&1 | tee work/ci-e13e14/e13e14.log
+      - name: Four HTTP roles and same-image sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          export E14_ROOT="$PWD" E14_IMAGE=course-e11e12:999999999 E14_UID="$(id -u)" E14_GID="$(id -g)" E14_DOCKER_GID="$(stat -c %g /var/run/docker.sock)"
+          docker compose -f labs/e13e14/compose.yaml -p e14-ci config > work/ci-e13e14/compose-config.yaml
+          docker compose -f labs/e13e14/compose.yaml -p e14-ci up -d --wait
+          python3 labs/e13e14/orchestrate.py --request data/integration-sample/e12.json --out work/ci-e14-sample
+      - name: Capture service evidence before cleanup
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p work/ci-e13e14
+          export E14_ROOT="$PWD" E14_IMAGE=course-e11e12:999999999 E14_UID="$(id -u)" E14_GID="$(id -g)" E14_DOCKER_GID="$(stat -c %g /var/run/docker.sock)"
+          docker compose -f labs/e13e14/compose.yaml -p e14-ci ps -a --format json > work/ci-e13e14/compose-ps.json
+          docker compose -f labs/e13e14/compose.yaml -p e14-ci logs --no-color > work/ci-e13e14/services.log
+          docker compose -f labs/e13e14/compose.yaml -p e14-ci down
+      - name: Scan source, history, images and runtime logs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYSCAN'
+          import json, re, subprocess
+          from pathlib import Path
+          images={'course-e11e12:999999999'}
+          for path in Path('work/ci-e14-sample').rglob('result.json'):
+              value=json.loads(path.read_text()).get('execution_image_id')
+              if isinstance(value,str) and re.fullmatch(r'sha256:[0-9a-f]{64}',value):
+                  images.add(value)
+          Path('work/ci-e13e14/scanned-images.json').write_text(json.dumps(sorted(images),indent=2)+'\n')
+          for i,image in enumerate(sorted(images)):
+              with Path(f'work/ci-e13e14/image-scan-{i}.log').open('w') as output:
+                  subprocess.run(['python3','labs/e11e12/environment/scripts/secret_scan.py','.','--history','--image',image],stdout=output,stderr=subprocess.STDOUT,check=True)
+          PYSCAN
+          python3 labs/e13e14/scan_runtime_logs.py work/ci-e13e14 work/ci-e14-sample
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: e13e14-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: work/
+          include-hidden-files: true
+          retention-days: 14
