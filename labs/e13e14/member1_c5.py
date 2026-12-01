@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import uuid
 
 from runtime_http import Dispatch
 
@@ -41,6 +42,8 @@ def execute(repo, baseline, out):
     if git(repo, 'rev-parse', '--verify', target+'^{commit}') != target:
         raise Failure('STALE_REPORT', 'Original clib commit missing')
     original_status = git(repo, 'status', '--porcelain')
+    original_head = git(repo, 'rev-parse', 'HEAD')
+    original_files = {name: sha(repo/name) for name in git(repo, 'ls-files').splitlines()}
     original_makefile = sha(repo/'Makefile')
     out.mkdir(parents=True)
     project = out/'target-project'
@@ -52,18 +55,30 @@ def execute(repo, baseline, out):
         raise Failure('INVALID_FIXTURE', 'Incomplete source-only patch was not generated')
     patch_file = out/'incomplete.patch'
     patch_file.write_text(diff)
-    save(out/'identity.json', {'job_id':'job-member1-c5', 'trace_id':'trace-member1-c5'})
+    identity = {'job_id':'job-'+uuid.uuid4().hex, 'trace_id':'trace-'+uuid.uuid4().hex}
+    save(out/'identity.json', identity)
     save(out/'draft.json', {'status':'SUCCEEDED',
          'execution_image_id':record['execution_image_id']})
     runtime = Dispatch(out).runtime(record['execution_image_id'], out/'runtime')
     verdict = runtime.run('clib-validate', {'project':str(project),
                                             'patch':str(patch_file), 'out':str(out/'validation')})
     after = sha(project/'Makefile')
+    expected_checks = {'patch_applies':True, 'build':True, 'test':True,
+                       'source_change':True, 'header_change':False, 'no_missing':False}
+    preserved = (original_head == git(repo, 'rev-parse', 'HEAD') and
+                 original_files == {name: sha(repo/name) for name in git(repo, 'ls-files').splitlines()})
     result = {'status':'PASSED' if verdict.get('accepted') is False and
+              verdict.get('rollback') is True and verdict.get('error') is None and
+              verdict.get('checks') == expected_checks and preserved and
               verdict.get('source_unchanged') is True and before == after and
               original_makefile == sha(repo/'Makefile') and
               original_status == git(repo,'status','--porcelain') else 'FAILED',
               'target_commit':target, 'baseline_job_id':record['job_id'],
+              **identity, 'expected_checks':expected_checks,
+              'original_head_before':original_head,
+              'original_head_after':git(repo, 'rev-parse', 'HEAD'),
+              'original_tracked_files':len(original_files),
+              'all_original_tracked_files_unchanged':preserved,
               'baseline_trace_id':record['trace_id'],
               'execution_image_id':record['execution_image_id'],
               'patch_sha256':sha(patch_file), 'injected_fault':'omit all missing headers',
