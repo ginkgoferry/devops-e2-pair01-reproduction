@@ -12,6 +12,8 @@ A_DETECTOR = ROOT / 'labs/e11e12/a_clib.py'
 
 def check_request(request):
     mode = request['mode']
+    if request.get('configuration_id', 'clib-posix-default') != 'clib-posix-default':
+        raise Failure('CONFIGURATION_MISMATCH', 'Clib profile requires clib-posix-default')
     if mode not in ('e11-a', 'e11-b', 'e12'):
         raise Failure('INVALID_REQUEST', 'Unknown clib mode')
     if mode in ('e11-a', 'e12') and not A_DETECTOR.is_file():

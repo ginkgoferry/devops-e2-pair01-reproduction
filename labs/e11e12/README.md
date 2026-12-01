@@ -60,3 +60,7 @@ python3 run_e11e12.py run --request data/clib-e12-01/e12-c0-c1.json --out work/c
 C0→C0复现原始COMMON_SRC缺失；C0→C1保留跨版本比较含义，不能将C1标成原始缺失。clib独立E11-A请求还需execution_image_id，取自已完成DRAFT的不可变ID；可验证C1→C2。缺少A模块仍明确拒绝，不回退B目标预构建方案。
 
 本轮公共编排将当次A报告保存为根目录incremental-report.json，兼容现有consumer/fetch_handoff；其包络、字节哈希、配置和执行镜像仍严格校验。可直接用本轮报告继续联调；若仍保留A旧归档包C0/C1/C2子目录接口，再由成员2补对应兼容。组长技术预验收不代替成员个人复跑或A组签收。
+
+## 12月1日最终整合
+
+三人交付及A现场联调已齐，最新实测108项测试、共享API/独立消费和技术确认见E10_E12_B_FINAL.md。本文前面的“待A”仅描述对应日期。生产入口统一为pipeline.execute；clib_e12.execute兼容转发。configuration_id可省略，显式提供时必须为clib-posix-default；嵌套报告仍与绑定payload同目录。最终main/CI及原始证据见提交ZIP的TRACEABILITY。

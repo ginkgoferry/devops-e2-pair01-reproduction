@@ -1,0 +1,23 @@
+{
+  "status": "A_B_TECHNICAL_CONFIRMED",
+  "source_commit": "d94d69f810cdce5488982b4d3b8a044a095bf90f",
+  "job_id": "job-ad1068d7ca6a4ac1a4d4a8314f558039",
+  "trace_id": "trace-6112369f919a4b66b18405a2bc5aab84",
+  "target_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "incremental_report_sha256": "be7c233251b817cdd25fb096f1655866a39b903a941d7bb7a116292213ecaa31",
+  "execution_image_id": "sha256:dad9db02f43e5cdac245e9269d6452cc28362a854a090068e9040840f901363d",
+  "a_reviewer": "241250087",
+  "a_confirmed": true,
+  "a_evidence": "e12-live-20261201/a-live-01",
+  "b_reviewer": "241051006",
+  "b_confirmed": true,
+  "b_evidence": "b-live-verification.json",
+  "a_confirmation_scope": "A client technical execution and integrity checks",
+  "a_confirmed_at": "2026-12-01T14:53:33.887428+00:00",
+  "joint_signoff": true,
+  "signoff_type": "technical verification; no teacher acceptance or handwritten signature asserted",
+  "b_confirmation_scope": "Server originals, returned bytes, complete graphs, same-image execution and target repair",
+  "b_executor": "Codex, authorized technical verification for B leader 241051006",
+  "b_confirmed_at": "2026-12-01T15:11:56.513613+00:00",
+  "a_original_confirmation_sha256": "e44437aa5ba11985438a9d6d89a6937e812b23f0c3029455c281c7a0311b22b5"
+}

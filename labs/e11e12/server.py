@@ -34,7 +34,7 @@ class Store:
         if not isinstance(key,str) or not key or len(key)>128:raise ValueError('idempotency_key required, max 128 characters')
         if request.get('mode') not in ('e11-a','e11-b','e12'):raise ValueError('Unknown mode')
         if request.get('profile','classroom') not in ('classroom','clib-e3-posix'):raise ValueError('Unknown project profile')
-        for field in ('repo','candidate','fixed_report','broken_dockerfile'):
+        for field in ('repo','candidate','fixed_report','broken_dockerfile','a_handoff'):
             if field in request:
                 if not isinstance(request[field],str) or not request[field]:raise ValueError(field+' must be a nonempty path')
                 path=Path(request[field]).resolve()

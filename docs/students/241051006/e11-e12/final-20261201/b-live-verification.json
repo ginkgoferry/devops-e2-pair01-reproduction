@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source_commit": "d94d69f810cdce5488982b4d3b8a044a095bf90f",
+  "job_id": "job-ad1068d7ca6a4ac1a4d4a8314f558039",
+  "trace_id": "trace-6112369f919a4b66b18405a2bc5aab84",
+  "target_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "execution_image_id": "sha256:dad9db02f43e5cdac245e9269d6452cc28362a854a090068e9040840f901363d",
+  "incremental_report_sha256": "be7c233251b817cdd25fb096f1655866a39b903a941d7bb7a116292213ecaa31",
+  "artifacts_verified": 4354,
+  "a_downloaded_files_compared": 27,
+  "all_targets_equal": true,
+  "observed_targets": 46,
+  "runtime_operations": 7,
+  "original_tracked_files_unchanged": 209,
+  "target_missing_before": 30,
+  "target_missing_after": 0,
+  "target_redundant_after": 8,
+  "other_target_missing": 138,
+  "executor": "Codex, authorized technical verification for B leader 241051006",
+  "verified_at": "2026-12-01T15:11:56.513613+00:00"
+}

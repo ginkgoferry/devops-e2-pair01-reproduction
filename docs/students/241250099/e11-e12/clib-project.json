@@ -115,7 +115,7 @@
   ],
   "origin": "https://github.com/clibs/clib.git",
   "status": "PREPARED",
-  "formal_a_handoff": "PENDING",
+  "formal_a_handoff": "REPORTS_VERIFIED_B_SAME_IMAGE_REEXECUTION_PASSED",
   "member1_draft_expected_output": "2.8.5",
   "member1_e11_b_pair": [
     "C0",
@@ -124,5 +124,10 @@
   "member1_e12_comparison_pair": [
     "C0",
     "C1"
-  ]
+  ],
+  "member1_e12_repair_pair": [
+    "C0",
+    "C0"
+  ],
+  "cross_group_acceptance": "PENDING_A_OPERATOR_CONFIRMATION"
 }
