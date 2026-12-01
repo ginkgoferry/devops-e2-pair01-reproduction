@@ -1,0 +1,267 @@
+{
+  "status": "LEADER_FOLLOWUP_TECHNICAL_PASS_EXTERNAL_INPUTS_PENDING",
+  "source_commit": "652969633848f73654d42b7a36862825183a152b",
+  "tests": {
+    "e8e10": 40,
+    "e11e12": 68,
+    "e13e14": 14
+  },
+  "total_tests": 122,
+  "successes": [
+    {
+      "path": "work/followup/sample-current/normal",
+      "job_id": "job-790754d3b3ea4b9f9e33784f9aed9e95",
+      "trace_id": "trace-32de0954184849cf9c2c05e879b26a8d",
+      "image_id": "sha256:1e5efe2ffa31400909b1294028d6f629267306bd8fdb8d87f915f1db0c99a989",
+      "artifacts": 235
+    },
+    {
+      "path": "work/followup/sample-current/recovery",
+      "job_id": "job-7691b07af53744529534d8c8444c2420",
+      "trace_id": "trace-762e960104c54ddaaf2dfa4cf6259dbb",
+      "image_id": "sha256:2c52ca5c64946df75be85386f1c4a53412d60c551a7cef9f5d30763ec43849bc",
+      "artifacts": 235
+    },
+    {
+      "path": "work/followup/clib-self-preflight-current/normal",
+      "job_id": "job-3c1fa46b7af840afa4018c7e094dd9fe",
+      "trace_id": "trace-850e7fc26688408ba8240fa85a1e5e35",
+      "image_id": "sha256:22092bdc43563a6778258e0e7d0f43aebc765274fe123db3957fd31ab021b3e5",
+      "artifacts": 4356
+    },
+    {
+      "path": "work/followup/clib-self-preflight-current/recovery",
+      "job_id": "job-f6ac0bb3475842769790df5daf76dc8d",
+      "trace_id": "trace-373dde95ce28496e9876f9cead82fcba",
+      "image_id": "sha256:c9ef42fbaf062f8e0aa287358c61b2eb6489714786bd71e41a702e5d7849a283",
+      "artifacts": 4356
+    },
+    {
+      "path": "work/followup/service-recovery/recovered",
+      "job_id": "job-0ba6290b44eb4fecb4884578d7271ee7",
+      "trace_id": "trace-ff020cbdece046cabfe37c3bd44ce524",
+      "image_id": "sha256:1c5431c129ab22908074c2c8641066d40f13023dab56a57e42baa77413e3a441",
+      "artifacts": 4356
+    }
+  ],
+  "production_artifact_hashes_verified": 13538,
+  "runtime_checks": [
+    {
+      "path": "work/followup/sample-current/normal/runtime/executions.json",
+      "image_id": "sha256:1e5efe2ffa31400909b1294028d6f629267306bd8fdb8d87f915f1db0c99a989",
+      "operations": 8
+    },
+    {
+      "path": "work/followup/sample-current/recovery/runtime/executions.json",
+      "image_id": "sha256:2c52ca5c64946df75be85386f1c4a53412d60c551a7cef9f5d30763ec43849bc",
+      "operations": 8
+    },
+    {
+      "path": "work/followup/service-recovery/unavailable/runtime/executions.json",
+      "image_id": "sha256:7e384ebf7d08931e76f7bdc64f689a0496479dfa21c57a8109230276cc648853",
+      "operations": 2
+    },
+    {
+      "path": "work/followup/service-recovery/recovered/runtime/executions.json",
+      "image_id": "sha256:1c5431c129ab22908074c2c8641066d40f13023dab56a57e42baa77413e3a441",
+      "operations": 7
+    },
+    {
+      "path": "work/followup/member1-c5-current/runtime/executions.json",
+      "image_id": "sha256:22092bdc43563a6778258e0e7d0f43aebc765274fe123db3957fd31ab021b3e5",
+      "operations": 2
+    },
+    {
+      "path": "work/followup/clib-self-preflight-current/normal/runtime/executions.json",
+      "image_id": "sha256:22092bdc43563a6778258e0e7d0f43aebc765274fe123db3957fd31ab021b3e5",
+      "operations": 7
+    },
+    {
+      "path": "work/followup/clib-self-preflight-current/recovery/runtime/executions.json",
+      "image_id": "sha256:c9ef42fbaf062f8e0aa287358c61b2eb6489714786bd71e41a702e5d7849a283",
+      "operations": 7
+    }
+  ],
+  "native_operations": 41,
+  "service_fault": {
+    "status": "TECHNICAL_FAULT_RECOVERY_PASS_NOT_E13_EXIT",
+    "compose_project": "e14-241051006-followup-20261202",
+    "source_commit": "652969633848f73654d42b7a36862825183a152b",
+    "failed_job": "job-dcfb458980894e5c88ab022cec18c0cd",
+    "failed_trace": "trace-8898d9873ba34bfb9ac6f9784daea987",
+    "failure": {
+      "code": "EXECUTION_FAILED",
+      "message": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "recovery": {
+      "status": "PASS",
+      "job_id": "job-0ba6290b44eb4fecb4884578d7271ee7",
+      "trace_id": "trace-ff020cbdece046cabfe37c3bd44ce524",
+      "execution_image_id": "sha256:1c5431c129ab22908074c2c8641066d40f13023dab56a57e42baa77413e3a441",
+      "artifact_count": 4356,
+      "worker_executions": 7,
+      "target_md_before": 30,
+      "target_md_after": 0,
+      "rd_after": 8,
+      "other_target_missing": 138
+    },
+    "health_samples": 214,
+    "all_roles_ready_during_recovery": true,
+    "original_head": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "original_tracked_files_unchanged": 209,
+    "started_epoch": 1796141297.312072,
+    "finished_epoch": 1796141381.0639977,
+    "partner_signoff": false,
+    "teacher_hidden_tests": "PENDING"
+  },
+  "member1_c5": {
+    "status": "PASSED",
+    "target_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "baseline_job_id": "job-3c1fa46b7af840afa4018c7e094dd9fe",
+    "job_id": "job-feb3beb8bbbd430891f92b6cc93d7bee",
+    "trace_id": "trace-0266d334c1474682bf91d512e314b750",
+    "expected_checks": {
+      "patch_applies": true,
+      "build": true,
+      "test": true,
+      "source_change": true,
+      "header_change": false,
+      "no_missing": false
+    },
+    "original_head_before": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "original_head_after": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "original_tracked_files": 209,
+    "all_original_tracked_files_unchanged": true,
+    "baseline_trace_id": "trace-850e7fc26688408ba8240fa85a1e5e35",
+    "execution_image_id": "sha256:22092bdc43563a6778258e0e7d0f43aebc765274fe123db3957fd31ab021b3e5",
+    "patch_sha256": "20ba7adb516c46da7ee3343b74013a80f45a790f0b96a7b93284d00184fe4419",
+    "injected_fault": "omit all missing headers",
+    "original_makefile_sha256_before": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+    "original_makefile_sha256_after": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+    "clone_makefile_sha256_before": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+    "clone_makefile_sha256_after": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+    "original_git_status_before": "",
+    "original_git_status_after": "",
+    "validation": {
+      "accepted": false,
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "source_change": true,
+        "header_change": false,
+        "no_missing": false
+      },
+      "error": null,
+      "source_unchanged": true,
+      "rollback": true,
+      "profile": "clib-e3-posix",
+      "target": "clib-configure"
+    }
+  },
+  "fallback": [
+    {
+      "source_commit": "e4fb741c312eb1f4bfef1b3295f8f3cd03c980aa",
+      "profile": "sample",
+      "job_id": "job-c083e64805424ae1ad5a07a6e21d322f",
+      "trace_id": "trace-19d37cce7b91407b92f7fa082cf9cb1d",
+      "image_id": "sha256:a5a5337fecd9d2aeac723a22cf18c17b161fa427d137b2616cab786df894f7a4"
+    },
+    {
+      "source_commit": "e4fb741c312eb1f4bfef1b3295f8f3cd03c980aa",
+      "profile": "clib",
+      "job_id": "job-947d4f5c589043d3b7cf36d3e09dad3e",
+      "trace_id": "trace-1a572d8411c747d898ade2693bcaa32c",
+      "image_id": "sha256:2df20bb94ba8a3b0ebe32b367e3df6d27a1df256436c2915def3656690cb658e"
+    }
+  ],
+  "scanned_images": [
+    "course-e11e12:241051006",
+    "sha256:1c5431c129ab22908074c2c8641066d40f13023dab56a57e42baa77413e3a441",
+    "sha256:1e5efe2ffa31400909b1294028d6f629267306bd8fdb8d87f915f1db0c99a989",
+    "sha256:22092bdc43563a6778258e0e7d0f43aebc765274fe123db3957fd31ab021b3e5",
+    "sha256:2c52ca5c64946df75be85386f1c4a53412d60c551a7cef9f5d30763ec43849bc",
+    "sha256:2df20bb94ba8a3b0ebe32b367e3df6d27a1df256436c2915def3656690cb658e",
+    "sha256:7e384ebf7d08931e76f7bdc64f689a0496479dfa21c57a8109230276cc648853",
+    "sha256:a5a5337fecd9d2aeac723a22cf18c17b161fa427d137b2616cab786df894f7a4",
+    "sha256:c9ef42fbaf062f8e0aa287358c61b2eb6489714786bd71e41a702e5d7849a283"
+  ],
+  "runtime_text_files": 16747,
+  "unchanged_upstream_source_copies_excluded": 473,
+  "upstream_false_hits": 43,
+  "runtime_code_sha256": {
+    "labs/e11e12/prepare_clib_integration.py": "e342b6b9e37e6034852a56b168edebe4ec001ec128644430a0432a7adbe860db",
+    "labs/e11e12/prepare.py": "b099b761ba60f5736b467e98c58a2b90a2fcb59519f1db57be6cf924b810a156",
+    "labs/e11e12/fetch_handoff.py": "2a31f8ef7e6cc8962ad852a909149a4e0923bfe7b45114c36cf945a54cb61d25",
+    "labs/e11e12/pipeline.py": "328f879951ef8020c7d8f572aaf1dbdc0f5fe4f72a8fd8423c245ec3dd006dc9",
+    "labs/e11e12/test_leader_runtime.py": "7df31da1f746a2f32d16684b0a40314e049f25fc744590ecd6f36c1283a07abc",
+    "labs/e11e12/test_member2_clib.py": "e843c110992f48393e3155c5b174d216ff7a7648c8fc01c6c577188447ab107f",
+    "labs/e11e12/draft_adapter.py": "823faeb418deba02be8ebd0c90c82672deec2cf160be75cbc0078178a76d31f4",
+    "labs/e11e12/test_leader_a_integration.py": "0ec011cca5e6528b6ea6cf5da49bf7d952e30eb3f6ff2b03281354457d15214e",
+    "labs/e11e12/a_export.py": "7bbe105c3e70ccc8215f4ad3d23987804a07339b10deda379e2490e31961e716",
+    "labs/e11e12/test_member2_a_package.py": "a7fca892c6c65aa34d07e2cb77a99cfd84745548bdc22038a84fbf672a8e374e",
+    "labs/e11e12/test_member2_handoff.py": "ebc8edf997c43e01592a08efc6d50f9124970c15e80c296875e1d392b0054427",
+    "labs/e11e12/prepare_clib.py": "c8d970a88d8b5545719f70d79cbe7da6cf07cd3cde357eef5b509009b63312b0",
+    "labs/e11e12/prepare_clib_leader.py": "90ccfc2ffadad11e8c1770f8e657e55e22ae1fd8547120b005ad878c3e5c4259",
+    "labs/e11e12/test_a_export.py": "9737145aa911b38cee6d725bc51a7c069187993248ade306855c85c38240743a",
+    "labs/e11e12/probe_member2.py": "74484ae3f81793a8025b4dbaab85666552d21283d6b1d02daac9e9a07b6d0ee3",
+    "labs/e11e12/a_clib.py": "72e1e98a16acbffc7c00387fd824181343ff1ca96b1ab8340239e60dbbad64ec",
+    "labs/e11e12/a_e10.py": "04d4cd88b08c999dcaba9872b24fd7aabee321da908f793187f2c6457902506d",
+    "labs/e11e12/image_runtime.py": "1177af78b0cc5f9c974e4e4640ec53c849bd5f247ef0841c7d1351da65170796",
+    "labs/e11e12/consumer.py": "a9f9c0675647879b6b03f969a51444b7a7b632d5ac4ce93fbd04fff2465be5ce",
+    "labs/e11e12/clib_a_adapter.py": "0a08d76767a0ffaab81dee3bde069ed261352879fd8f2de2e7bda04f875e9b4e",
+    "labs/e11e12/test_contract.py": "bbce560aba1ddabb66191652a3164e28d93c240b503344a3b28f4b2be69d72fe",
+    "labs/e11e12/test_member2.py": "595bc715c9ffca72cadcc4fe3882fcda3e73d89d8f35f73efa9eb6b7f9aa20d2",
+    "labs/e11e12/clib_pipeline.py": "bc92b8ff221e0c022aa220cca058f5701ed730c46a90894127522c248b62f4cb",
+    "labs/e11e12/clib_recheck_prepare.py": "d81b9c42b3ee68ac298f6e97de5d45f5b3fd143490072ce1784d9eccd0f20cf1",
+    "labs/e11e12/server.py": "fa53a83d50d9569a76baf7d157389ff068118468206e69c2f6e521f62c3ab49d",
+    "labs/e11e12/test_leader_clib_pipeline.py": "0bf3316415bf0993ea4974a4f3d0e49b5ce7e53de726f5d2be88bc9ce8cc304f",
+    "labs/e11e12/test_a241250087.py": "9d42414856fad0ec3270af4ed06b2ae8739fe78fac9bde4d2d1812ec4b48f474",
+    "labs/e11e12/a_handoff.py": "0a2ef525be9d92ad86dd780047ad76b0997060b7cd75cc35167313b7236b0b8c",
+    "labs/e11e12/clib_consumer.py": "3dd7098c104fb46f10805eb4b3c69b6a913cf28f5b43f5c1fa98318b080f08a6",
+    "labs/e11e12/a_verify.py": "14020340821f71605f168d2f237083b554543d886b000d705ba599219447d7be",
+    "labs/e11e12/prepare_member1.py": "f885bfa96d0bd6e75a78ea3edea929e9981ac08c49e92a5b98684d6b7a6482b3",
+    "labs/e11e12/test_member1_a_handoff.py": "41a53a74796de5c4e1dcb1b83cfe0ae227e813f04e41e80607c2f5d3f83dd751",
+    "labs/e11e12/image_worker.py": "134f8e17b0e2f18bc8353627f0e924b3d6eb13ab8b957b0686797fa148af12aa",
+    "labs/e11e12/clib_e12.py": "342646568ec8a6f30493fb5c95ed0a94fd769ce34e72c2d6b174026557672da1",
+    "labs/e11e12/test_member1_e11.py": "3e94bb6d0fe9839261f4c151507d05bdee6b63052fb801f215a5ef54bb64ef40",
+    "labs/e11e12/environment/tests/e7/test_e7_a_gate.py": "8a86c9467cebcc178de75c2ba8d76da6059fda54cab8264830141cf64e5bc76d",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/__init__.py": "3e7097b3bd96f87c4c6962afa8a4cb3a8c3be1b4df775b57828ebd48a9a9d05c",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/smoke.py": "782d355fbf9013825778dff771d18eac5e84b558b6eee73966608755da288d08",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/cli.py": "6c3663b1f39bf7ecfccebdc82a6235b317e71a6d1c1ce2aa9a9c8ac3e56114d9",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/fullcheck.py": "7dea4882b40c4dbd99b9a96b753a68e73b7915877da63490f884f34193b0909b",
+    "labs/e11e12/environment/services/buildchecker/tests/test_cli.py": "c9c1912e463f6b5e7496f802cb40f9b0e67ddec1fac4ba5651950088ffa0bffb",
+    "labs/e11e12/environment/services/buildchecker/tests/test_fullcheck.py": "c143d2f7ab2608284a3f5a575f593a0f66531f668c8271590d37a799ead46bac",
+    "labs/e11e12/environment/scripts/run_e7_a_gate.py": "f18b2e60a8bf8f1eba0a957db9ec3a288e73bfbd956a782fe75223b0e340d455",
+    "labs/e11e12/environment/scripts/doctor.py": "f2f545e66581cf4b860122941940a60d14daa9eccc628bdf58ad471ff406af47",
+    "labs/e11e12/environment/scripts/lab_cloud.py": "7b18458810390a9ec267c071e99c117b806eb9d80d2c7f519f310ecc127fd4d1",
+    "labs/e11e12/environment/scripts/verify_e6_evidence.py": "8583f3e077e5b1bfad399bee6d44d82c0ed03c97368a1413d2d34dca9dcaf948",
+    "labs/e11e12/environment/scripts/secret_scan.py": "e3aefad5e87201d684841b931b8586a3d81d2930968bfa02867eff41cfcfbc65",
+    "labs/e11e12/a_vendor/__init__.py": "d316cb33d538c9fb2d985e55611820d18a8da3e4025ce064be4561e5c18ca7ce",
+    "labs/e11e12/a_vendor/a_clib.py": "8446942f35029845fabe8700f6ca1bf2935533a3160fa8307cd30485da41b689",
+    "labs/e11e12/a_vendor/fullcheck.py": "7dea4882b40c4dbd99b9a96b753a68e73b7915877da63490f884f34193b0909b",
+    "labs/e11e12/vendor/draft/__init__.py": "7c9b461c79148f28c89cc35ada2b7a07d1243fc16c1fe9d6809da3eac0449900",
+    "labs/e11e12/vendor/draft/cli.py": "5d7389655c01143a8428ba0a093ca1f0ad206ba34ea72e6f870df72eb5f92308",
+    "labs/e11e12/vendor/draft/autobuild.py": "46afe8c9016f78f217372e6cdfef70ed495f9577677806ee87712e49160ff6fd",
+    "labs/e13e14/leader_service_fault.py": "5e74f0920659d4e3c70516a67c3664643370c1c484416401a89e37c1353dcdbd",
+    "labs/e13e14/member1_c5.py": "882f4d53a918f186f97de5413ec47a9eaf686aaef882ce3243d9ac4c21a9f1d1",
+    "labs/e13e14/handoff_a_to_b.py": "42c3dae65cd22bd4cdd66617bf31050a694ed0b76c12ab9206ef9f3d32a02f6c",
+    "labs/e13e14/leader_checks.py": "abb43316c3a2e6a2b573c5e17a89a9f825fe0ce45a8a4e62e6cbac5a276698b1",
+    "labs/e13e14/orchestrate.py": "bf1be464a8f3b84d67ebcc901e18442e8ef33af20f624aff68ce5297bed5c81e",
+    "labs/e13e14/runtime_http.py": "cd171527ed59506541ce04c8663902ef0f2c3fbbf4168fc1a5874040c87fb5c1",
+    "labs/e13e14/service.py": "4f66f2688022531f4ec57c3ca4b40f32e1da8631efb0f1e491be04b2bceca6a9",
+    "labs/e13e14/scan_runtime_logs.py": "8b1d76e24b3e49ef927ead21edb9b844e679ef8c736bc2ec5409cfb85a4099fe",
+    "labs/e13e14/tests/test_leader_health.py": "3bcf14adb5b25c451fb6a82a7766359400273d1a300a3bf6c57a57938364723a",
+    "labs/e13e14/tests/test_handoff.py": "040c4779fe8e00cbe6031a64bb5eb618333e5bb211bac6f77e8ee9a7e1716067",
+    "labs/e13e14/tests/test_leader_transport.py": "ab5ea3a0f23be50dfbbb9e2d4a25beb5444d28fb29d1572e6da973fc504f64a4"
+  },
+  "own_compose_stopped": true,
+  "e12_shared_api_healthy": true,
+  "remaining": [
+    "member2 E13 handoff/C2/C3/C6/C8/API",
+    "A E13 actual project/current report and separate operator confirmation",
+    "paired formal C1-C8 and teacher hidden tests",
+    "formal E13 gate and RC approval"
+  ]
+}

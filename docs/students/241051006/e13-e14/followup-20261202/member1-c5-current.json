@@ -1,0 +1,45 @@
+{
+  "status": "PASSED",
+  "target_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "baseline_job_id": "job-3c1fa46b7af840afa4018c7e094dd9fe",
+  "job_id": "job-feb3beb8bbbd430891f92b6cc93d7bee",
+  "trace_id": "trace-0266d334c1474682bf91d512e314b750",
+  "expected_checks": {
+    "patch_applies": true,
+    "build": true,
+    "test": true,
+    "source_change": true,
+    "header_change": false,
+    "no_missing": false
+  },
+  "original_head_before": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "original_head_after": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "original_tracked_files": 209,
+  "all_original_tracked_files_unchanged": true,
+  "baseline_trace_id": "trace-850e7fc26688408ba8240fa85a1e5e35",
+  "execution_image_id": "sha256:22092bdc43563a6778258e0e7d0f43aebc765274fe123db3957fd31ab021b3e5",
+  "patch_sha256": "20ba7adb516c46da7ee3343b74013a80f45a790f0b96a7b93284d00184fe4419",
+  "injected_fault": "omit all missing headers",
+  "original_makefile_sha256_before": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+  "original_makefile_sha256_after": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+  "clone_makefile_sha256_before": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+  "clone_makefile_sha256_after": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+  "original_git_status_before": "",
+  "original_git_status_after": "",
+  "validation": {
+    "accepted": false,
+    "checks": {
+      "patch_applies": true,
+      "build": true,
+      "test": true,
+      "source_change": true,
+      "header_change": false,
+      "no_missing": false
+    },
+    "error": null,
+    "source_unchanged": true,
+    "rollback": true,
+    "profile": "clib-e3-posix",
+    "target": "clib-configure"
+  }
+}

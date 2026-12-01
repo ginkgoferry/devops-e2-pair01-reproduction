@@ -4,7 +4,8 @@ import os
 from pathlib import Path
 import sys
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT/'labs/e11e12'), str(ROOT/'labs/e13e14')]
@@ -90,6 +91,11 @@ class Handler(BaseHTTPRequestHandler):
                    {'status': 'ok', 'role': ROLE} if self.path == '/health' else {'error': 'NOT_FOUND'})
 
     def do_POST(self):
+        # Keep native operations serial while health requests use another thread.
+        with self.server.operation_lock:
+            self.run_post()
+
+    def run_post(self):
         if self.path not in ('/v1/run', '/v1/execute'):
             return self.reply(404, {'error': 'NOT_FOUND'})
         started = time.monotonic()
@@ -120,7 +126,19 @@ class Handler(BaseHTTPRequestHandler):
                 'elapsed_ms': round((time.monotonic()-started)*1000), 'error_code': error_code}), flush=True)
 
 
+class RoleServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, address, handler):
+        self.operation_lock = threading.Lock()
+        super().__init__(address, handler)
+
+
+def create_server(host='0.0.0.0', port=8080):
+    return RoleServer((host, port), Handler)
+
+
 if __name__ == '__main__':
     if ROLE not in ('draft', 'buildchecker', 'echecker', 'mdfixer'):
         raise SystemExit('Invalid E14_ROLE')
-    HTTPServer(('0.0.0.0', 8080), Handler).serve_forever()
+    create_server().serve_forever()

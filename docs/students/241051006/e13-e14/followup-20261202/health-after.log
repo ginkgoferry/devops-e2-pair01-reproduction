@@ -1,0 +1,6 @@
+test_health_remains_available_during_a_long_operation (test_leader_health.RoleHealthTests.test_health_remains_available_during_a_long_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.517s
+
+OK

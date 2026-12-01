@@ -1,0 +1,31 @@
+{
+  "status": "TECHNICAL_FAULT_RECOVERY_PASS_NOT_E13_EXIT",
+  "compose_project": "e14-241051006-followup-20261202",
+  "source_commit": "652969633848f73654d42b7a36862825183a152b",
+  "failed_job": "job-dcfb458980894e5c88ab022cec18c0cd",
+  "failed_trace": "trace-8898d9873ba34bfb9ac6f9784daea987",
+  "failure": {
+    "code": "EXECUTION_FAILED",
+    "message": "<urlopen error [Errno 111] Connection refused>"
+  },
+  "recovery": {
+    "status": "PASS",
+    "job_id": "job-0ba6290b44eb4fecb4884578d7271ee7",
+    "trace_id": "trace-ff020cbdece046cabfe37c3bd44ce524",
+    "execution_image_id": "sha256:1c5431c129ab22908074c2c8641066d40f13023dab56a57e42baa77413e3a441",
+    "artifact_count": 4356,
+    "worker_executions": 7,
+    "target_md_before": 30,
+    "target_md_after": 0,
+    "rd_after": 8,
+    "other_target_missing": 138
+  },
+  "health_samples": 214,
+  "all_roles_ready_during_recovery": true,
+  "original_head": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+  "original_tracked_files_unchanged": 209,
+  "started_epoch": 1796141297.312072,
+  "finished_epoch": 1796141381.0639977,
+  "partner_signoff": false,
+  "teacher_hidden_tests": "PENDING"
+}

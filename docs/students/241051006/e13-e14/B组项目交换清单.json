@@ -1,0 +1,61 @@
+{
+  "status": "B_PREPARED_A_E13_CONFIRMATION_PENDING",
+  "date": "2026-12-02",
+  "provider": "B组 241051006 / 241250099 / 241250096",
+  "course_repository": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction",
+  "prepared_runtime_source": "652969633848f73654d42b7a36862825183a152b",
+  "leader_pr": 44,
+  "member1_pr": 46,
+  "upstream_repository": "https://github.com/clibs/clib.git",
+  "commits": {
+    "C0": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "C1": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+    "C2": "99a5d33a1b597267b22374edd5b0eef9ce3d1275"
+  },
+  "requests": {
+    "original_repair": "e12-c0-repair.json, base=target=C0",
+    "cross_commit": "e12-c0-c1.json, base=C0,target=C1; COMMON_SRC already fixed in upstream C1"
+  },
+  "profile": "clib-e3-posix",
+  "configuration_id": "clib-posix-default",
+  "repair_target": "clib-configure",
+  "rule": "$(BINS), preserving recipes and original RD",
+  "candidate_sha256": "e11de792a1fae3cf604ddee3afd5848dabd7afcc00b24f8057d9f5f2a4c62a6f",
+  "broken_dockerfile_sha256": "78a6cb477a340fdf8802b61d50d88d6c3be44ba1d071649e16e408f29fe26f4c",
+  "candidate_origin": "saved E5/E6 dependency-install candidate; no new model API call",
+  "build_commands": [
+    "make clean",
+    "make clib-configure",
+    "make all"
+  ],
+  "draft_expected_output": "2.8.5",
+  "functional_probe": "clib-configure in isolated directory containing clib.json; exit0 and configured 0 packages",
+  "change_probes": [
+    "clib-settings.c manifest lookup change must rebuild",
+    "src/version.h version change must rebuild"
+  ],
+  "build_timeout_seconds": 600,
+  "runtime": "offline workers use the immutable DRAFT image from the current task",
+  "control_service_limits": {
+    "cpus_each": 0.5,
+    "memory_each": "256MiB"
+  },
+  "host_resources": "2 CPUs, about1.7GiB visible; default4GiB doctor unchanged and failing",
+  "data_and_license": "Original upstream Git history and LICENSE retained in clib-history.bundle",
+  "student_implementation_paths": [
+    "labs/e11e12/clib_pipeline.py",
+    "labs/e11e12/clib_consumer.py",
+    "labs/e13e14/member1_c5.py",
+    "labs/e13e14/service.py"
+  ],
+  "limitations": [
+    "repair only clib-configure; all-target observations retained; other targets138 MD",
+    "other languages/rules require adaptation before acceptance",
+    "E12 reports are historical baseline; formal E13 needs the current A report and original artifact hashes"
+  ],
+  "deployment": "personal four-service preflight project stopped; start the agreed isolated project for formal exchange",
+  "A_E13_project": null,
+  "A_current_incremental_report": null,
+  "partner_confirmed": false,
+  "teacher_hidden_tests": "PENDING"
+}
