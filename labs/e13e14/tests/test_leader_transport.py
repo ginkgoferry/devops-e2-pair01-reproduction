@@ -44,6 +44,7 @@ class TransportTests(unittest.TestCase):
     def test_failed_transport_saved_before_propagation(self):
         with tempfile.TemporaryDirectory() as tmp:
             dispatch = runtime_http.Dispatch(Path(tmp))
+            (Path(tmp)/'identity.json').write_text(json.dumps({'job_id':'job-a','trace_id':'trace-a'}))
             with patch.object(runtime_http, 'request', side_effect=OSError('offline')):
                 with self.assertRaises(OSError):
                     dispatch.call('draft', {'operation': 'draft'})
@@ -60,23 +61,33 @@ class TransportTests(unittest.TestCase):
             runtime_http.HTTPRuntime('sha256:'+'a'*64, Fake.out/'runtime', Fake())
         self.assertEqual(error.exception.code, 'IMAGE_MISMATCH')
 
+    def test_other_job_http_response_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            (out/'identity.json').write_text(json.dumps({'job_id':'job-a','trace_id':'trace-a'}))
+            with patch.object(runtime_http,'request',return_value={
+                    'status':'SUCCEEDED','job_id':'job-b','trace_id':'trace-a','data':{}}):
+                with self.assertRaises(Failure) as error:
+                    runtime_http.Dispatch(out).call('draft',{'operation':'draft'})
+            self.assertEqual(error.exception.code,'SCHEMA_MISMATCH')
+
     def test_role_cannot_execute_another_capability(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(service, 'ROOT', Path(tmp).resolve()):
             job = Path(tmp).resolve()/'work/job';job.mkdir(parents=True)
-            (job/'identity.json').write_text('{}')
+            (job/'identity.json').write_text(json.dumps({'job_id':'job-a','trace_id':'trace-a'}))
             with patch.object(service, 'ROLE', 'echecker'):
                 with self.assertRaises(Failure) as error:
-                    service.run({'operation': 'patch', 'job_out': str(job), 'data': {}})
+                    service.run({'operation': 'patch', 'job_out': str(job), 'data': {},'job_id':'job-a','trace_id':'trace-a'})
             self.assertEqual(error.exception.code, 'WRONG_ROLE')
 
     def test_same_image_is_bound_to_successful_draft_before_native_start(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(service, 'ROOT', Path(tmp).resolve()):
             job = Path(tmp).resolve()/'work/job';job.mkdir(parents=True)
-            (job/'identity.json').write_text('{}')
+            (job/'identity.json').write_text(json.dumps({'job_id':'job-a','trace_id':'trace-a'}))
             (job/'draft.json').write_text(json.dumps({'status':'SUCCEEDED','execution_image_id':'sha256:'+'a'*64}))
             with patch.object(service, 'ROLE', 'draft'), patch.object(service, 'ImageRuntime') as runtime:
                 with self.assertRaises(Failure) as error:
-                    service.run({'operation':'probe','job_out':str(job),'image_id':'sha256:'+'b'*64,'runtime':str(job/'runtime'),'data':{}})
+                    service.run({'operation':'probe','job_out':str(job),'image_id':'sha256:'+'b'*64,'runtime':str(job/'runtime'),'data':{},'job_id':'job-a','trace_id':'trace-a'})
                 runtime.assert_not_called()
             self.assertEqual(error.exception.code, 'IMAGE_MISMATCH')
 

@@ -31,6 +31,10 @@ def run(data, executor=False):
     job = local(data['job_out'])
     if not (job/'identity.json').is_file():
         raise Failure('INVALID_REQUEST', 'Prepared pipeline job required')
+    identity = json.loads((job/'identity.json').read_text())
+    if any(not isinstance(identity.get(k), str) or not identity[k] or data.get(k) != identity[k]
+           for k in ('job_id', 'trace_id')):
+        raise Failure('SCHEMA_MISMATCH', 'HTTP request job/trace differs from durable input')
     if operation == 'draft':
         if ROLE != 'draft' or executor:
             raise Failure('WRONG_ROLE', 'Only DRAFT builds candidate images')
@@ -99,6 +103,7 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(data, dict):
                 raise Failure('INVALID_REQUEST', 'Object required')
             result = run(data, self.path == '/v1/execute')
+            result.update(json.loads((local(data['job_out'])/'identity.json').read_text()))
             self.reply(200, result)
         except (ValueError, KeyError, TypeError, OSError) as error:
             result = {'status': 'FAILED', 'error_code': getattr(error, 'code', type(error).__name__), 'error': str(error)}

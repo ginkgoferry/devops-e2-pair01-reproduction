@@ -72,11 +72,15 @@ class Dispatch:
         self.records = []
 
     def call(self, role, payload):
+        identity = json.loads((self.out/'identity.json').read_text())
+        payload = dict(payload, **identity)
         started = time.monotonic()
         record = {'role': role, 'operation': payload.get('operation'), 'url': self.urls[role],
                   'request': wire(payload), 'status': 'RUNNING'}
         try:
             result = request(self.urls[role]+'/v1/run', wire(payload))
+            if any(result.get(k) != identity[k] for k in ('job_id', 'trace_id')):
+                raise Failure('SCHEMA_MISMATCH', 'HTTP role response belongs to another job/trace')
             status, error_code = outcome(result)
             record.update(status=status, rpc_status='SUCCEEDED', error_code=error_code, response=result)
             return result
