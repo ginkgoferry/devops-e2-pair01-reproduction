@@ -1,0 +1,375 @@
+{
+  "runner_sha": "c39d265c607c0260de1904097223672e6379f2c6",
+  "result": {
+    "status": "SUCCEEDED",
+    "job_id": "job-8c8d5c3a3ab34ae292b0fcb8db20e98f",
+    "trace_id": "trace-27678e7b980049a39eb182b7423c4d95",
+    "base_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "target_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "execution_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+    "toolchain": {
+      "python": "3.13.16",
+      "machine": "x86_64",
+      "tools": {
+        "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+        "make": "GNU Make 4.4.1",
+        "git": "git version 2.47.3",
+        "strace": "strace -- version 6.13"
+      }
+    }
+  },
+  "draft": {
+    "attempts": [
+      {
+        "iteration": 1,
+        "tag": "e6-draft-replay:f8a03bfa9b7b4f30b787465c85bce088-1",
+        "command": [
+          "docker",
+          "build",
+          "--progress=plain",
+          "-f",
+          "/course/work/241250099/clib-e11-b-01/draft-build/iter-01/Dockerfile",
+          "-t",
+          "e6-draft-replay:f8a03bfa9b7b4f30b787465c85bce088-1",
+          "/course/work/241250099/clib-e11-b-01/draft-build/project"
+        ],
+        "build_exit_code": 1,
+        "failure_class": "MISSING_MAKE"
+      },
+      {
+        "iteration": 2,
+        "tag": "e6-draft-replay:f8a03bfa9b7b4f30b787465c85bce088-2",
+        "command": [
+          "docker",
+          "build",
+          "--progress=plain",
+          "-f",
+          "/course/work/241250099/clib-e11-b-01/draft-build/iter-02/Dockerfile",
+          "-t",
+          "e6-draft-replay:f8a03bfa9b7b4f30b787465c85bce088-2",
+          "/course/work/241250099/clib-e11-b-01/draft-build/project"
+        ],
+        "build_exit_code": 0,
+        "image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a"
+      }
+    ],
+    "verification": {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--cpus",
+        "1",
+        "--memory",
+        "128m",
+        "--pids-limit",
+        "64",
+        "--cidfile",
+        "/course/work/241250099/clib-e11-b-01/draft-build/verify-container-id.txt",
+        "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a"
+      ],
+      "exit_code": 0,
+      "expected_output": "2.8.5",
+      "actual_output": "2.8.5\n",
+      "output_matches": true,
+      "timed_out": false
+    },
+    "candidate_sha256": "7001f7f8e947ac2d7320c864f87c52970edd2e6712e12bbc649d6c8d0dbcc939"
+  },
+  "validation": {
+    "accepted": true,
+    "checks": {
+      "patch_applies": true,
+      "build": true,
+      "test": true,
+      "source_change": true,
+      "header_change": true,
+      "no_missing": true
+    },
+    "error": null,
+    "source_unchanged": false,
+    "rollback": false,
+    "profile": "clib-e3-posix",
+    "target": "clib-configure"
+  },
+  "runtime": {
+    "image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+    "executions": [
+      {
+        "operation": "probe",
+        "requested_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+        "evidence": "work/241250099/clib-e11-b-01/runtime/00-probe",
+        "exit_code": 0,
+        "container_id": "9610224ca4d58f3e9d9a2e801a2926fba03a6024f3ff760a2c4df93d9b455eb6",
+        "actual_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+        "network_mode": "none",
+        "removed": true
+      },
+      {
+        "operation": "clib-patch",
+        "requested_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+        "evidence": "work/241250099/clib-e11-b-01/runtime/01-clib-patch",
+        "exit_code": 0,
+        "container_id": "5fe589e6477c142729818894e84abd5cc069c0ee18e23e27aa3b777ffda924c1",
+        "actual_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+        "network_mode": "none",
+        "removed": true
+      },
+      {
+        "operation": "clib-validate",
+        "requested_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+        "evidence": "work/241250099/clib-e11-b-01/runtime/02-clib-validate",
+        "exit_code": 0,
+        "container_id": "9e3c3321a49d16c806ba2f1926fa66d8f25c83a51bacbc6170c57de542e3a307",
+        "actual_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+        "network_mode": "none",
+        "removed": true
+      },
+      {
+        "operation": "clib-full",
+        "requested_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+        "evidence": "work/241250099/clib-e11-b-01/runtime/03-clib-full",
+        "exit_code": 0,
+        "container_id": "da8d7372f0e88a5451a642df0b3d4aa99e826bbbc6a3f38cb94bcb9a2954e316",
+        "actual_image_id": "sha256:00c7bf57a1f133ac700ea76aa91f063fc092f9cab5c1465ad0c32ea0a534b11a",
+        "network_mode": "none",
+        "removed": true
+      }
+    ]
+  },
+  "repair_plan": [
+    {
+      "target": "clib-configure",
+      "dependency": "deps/asprintf/asprintf.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/asprintf/asprintf.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/commander/commander.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/commander/commander.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/console-colors/console-colors.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/console-colors/console-colors.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/copy/copy.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/copy/copy.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/debug/debug.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/debug/debug.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/fs/fs.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/fs/fs.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/hash/hash.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/hash/hash.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/hash/khash.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/hash/khash.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/http-get/http-get.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/http-get/http-get.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/list/list.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/list/list.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/logger/logger.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/logger/logger.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/mkdirp/mkdirp.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/mkdirp/mkdirp.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/parse-repo/parse-repo.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/parse-repo/parse-repo.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/parson/parson.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/parson/parson.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/path-join/path-join.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/path-join/path-join.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/rimraf/rimraf.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/rimraf/rimraf.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/str-flatten/str-flatten.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/str-flatten/str-flatten.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/strdup/strdup.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/strdup/strdup.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/substr/substr.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/substr/substr.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/tempdir/tempdir.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/tempdir/tempdir.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "deps/trim/trim.h",
+      "declaration": "$(BINS)",
+      "addition": "deps/trim/trim.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "src/common/clib-cache.c",
+      "declaration": "$(BINS)",
+      "addition": "$(COMMON_SRC)",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "src/common/clib-cache.h",
+      "declaration": "$(BINS)",
+      "addition": "src/common/clib-cache.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "src/common/clib-package.h",
+      "declaration": "$(BINS)",
+      "addition": "src/common/clib-package.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "src/common/clib-settings.h",
+      "declaration": "$(BINS)",
+      "addition": "src/common/clib-settings.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    },
+    {
+      "target": "clib-configure",
+      "dependency": "src/version.h",
+      "declaration": "$(BINS)",
+      "addition": "src/version.h",
+      "style": "macro",
+      "scope": "all BINS, as in original shared upstream rule"
+    }
+  ],
+  "redundant_c_before": [
+    "src/clib-build.c",
+    "src/clib-init.c",
+    "src/clib-install.c",
+    "src/clib-search.c",
+    "src/clib-uninstall.c",
+    "src/clib-update.c",
+    "src/clib-upgrade.c",
+    "src/clib.c"
+  ],
+  "redundant_c_after": [
+    "src/clib-build.c",
+    "src/clib-init.c",
+    "src/clib-install.c",
+    "src/clib-search.c",
+    "src/clib-uninstall.c",
+    "src/clib-update.c",
+    "src/clib-upgrade.c",
+    "src/clib.c"
+  ],
+  "missing_after": 0,
+  "input_git_clean": true,
+  "real_a_handoff": "PENDING"
+}

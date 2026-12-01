@@ -1,0 +1,467 @@
+{
+  "student": "241051006",
+  "stage": "E10-E12 leader independent work",
+  "source_sha": "8836ee592cc61dfe0361b2e62dabcf454a079f0b",
+  "server_clone": "/home/s241051006/241051006/e10-e12-leader-8836ee5",
+  "personal_pr": 39,
+  "base_main": "59df7d0adfed3a1590925ca09eaa8d61d94b6195",
+  "dependency_pr": {
+    "number": 38,
+    "head": "ee9afd5448f8b216ab65d8313b2dff1d912ff7af",
+    "status": "DRAFT; preserved authors; not merged remotely"
+  },
+  "tests": {
+    "e8e10_full": 37,
+    "e11e12_full": 27,
+    "total": 64,
+    "leader_new_e10": 1,
+    "leader_new_integration": 7
+  },
+  "dataset": {
+    "source": "course-generated controlled C/Make project",
+    "base_commit": "1bef22affd548779237550f2a73a28fb9b358fbf",
+    "target_commit": "0ed137425bda1e0dbefb0e943b203533372243cf",
+    "candidate_source": "recorded dependency-install pattern adapted to the two-source-file project; leader explicitly added git/strace for same-image detection, no new model call",
+    "expected_output": "1",
+    "runtime_tools": [
+      "gcc",
+      "make",
+      "git",
+      "strace"
+    ],
+    "purpose": "classroom baseline; replace request paths with your own project for real-data integration"
+  },
+  "e10_personal": "PASS",
+  "e11_b_same_image": "PASS",
+  "e12_cli_same_image": "PASS",
+  "e12_http_same_image": "PASS",
+  "independent_consumption": "CLI and downloaded HTTP bundle PASS",
+  "missing_tools_rejection": "PASS; stopped after draft, no orchestrator fallback",
+  "runtime_checks": [
+    {
+      "path": "work/leader/e11-b",
+      "image_id": "sha256:fcfdd1187c626dc1e4da20aa8c0b9306511508a129383a86d98926e6f3c57622",
+      "executions": 4
+    },
+    {
+      "path": "work/leader/e12-cli",
+      "image_id": "sha256:56285c8d85df8b03a7dd107c1a91ef6ff77c02340b924265383a1a46e96908c2",
+      "executions": 8
+    },
+    {
+      "path": "work/leader/independent-consume",
+      "image_id": "sha256:56285c8d85df8b03a7dd107c1a91ef6ff77c02340b924265383a1a46e96908c2",
+      "executions": 4
+    },
+    {
+      "path": "work/leader/http-independent-consume",
+      "image_id": "sha256:b073dba390da28bbf0b91a39734e873714a5ee3f42396402251baec9c35a0279",
+      "executions": 4
+    }
+  ],
+  "http": {
+    "job_id": "job-878d33c30e5b479a83aeb205e69271b5",
+    "trace_id": "trace-90e90367885145daa93cebe15dcaaecd"
+  },
+  "mac_ssh_http": {
+    "job_id": "job-92ca6502861d4ba6b848dc341094fe45",
+    "trace_id": "trace-7c52a729e60141b5b733a1fd3ab8c15d",
+    "execution_image_id": "sha256:c38b367ed7dd98057e044d4e41ac66e25931b1e624b9f3d90e116d4f4e37e229",
+    "checks": 26,
+    "client_sha256": "74484ae3f81793a8025b4dbaab85666552d21283d6b1d02daac9e9a07b6d0ee3",
+    "scope": "leader Mac to cloud via SSH, not A-group acknowledgement"
+  },
+  "real_restart": {
+    "passed": true,
+    "interrupted_job_id": "job-dc70d97008e54284bdb0f205969ce9db",
+    "interrupted_container_id": "c8f8869873d87e25206aec77d52463fbc98eb860ecd6c6323a90723a1b70f4b2",
+    "recovery_job_id": "job-3e018c5bcf33412aaaefa7cee9351068",
+    "recovery_trace_id": "trace-7e434a3621664416a92054c90cefb976",
+    "completed_job_preserved": "job-878d33c30e5b479a83aeb205e69271b5",
+    "scope": "controlled E12 actual API restart; not a formal A-group transfer"
+  },
+  "runtime_code_sha256": {
+    "run_e11e12.py": "f6c14d52bbdf0e4af28082d29cf5ef475c1d2db8bf3384888b8335677b41d029",
+    "labs/e11e12/pipeline.py": "4af2cc3f3777aa24e26a90014ce4b90b9620bde4786fa3660e6e58c003b82412",
+    "labs/e11e12/consumer.py": "891a354494c55f285e86fbc5d6d65df4e4905fd037ec9ba862a97e6a4e1def7e",
+    "labs/e11e12/server.py": "6370a3de2097a9cbeabad81fef38280def3b73f9ac674b59e084fed3e527e777",
+    "labs/e11e12/image_runtime.py": "93c88331b2c41abc5c7c6af4e58652036577a658dc5fb9c02da3887e6e6f7e92",
+    "labs/e11e12/image_worker.py": "f47caeaa84f831cf0f3f2153a56c307ffa4a722274a12808f23c23ff37c3ab8b",
+    "labs/e11e12/draft_adapter.py": "823faeb418deba02be8ebd0c90c82672deec2cf160be75cbc0078178a76d31f4",
+    "labs/e11e12/prepare.py": "b099b761ba60f5736b467e98c58a2b90a2fcb59519f1db57be6cf924b810a156",
+    "labs/e8e10/lab.py": "cf4afba0be511f49455f591a0277adbb21954d5985b277c3241f7bfd0411ec39",
+    "labs/e8e10/run_leader_e10.py": "ec36f56093a361d3d86d3ed77f03e7a49bed6bec3dee73a770d94498b683a8d7"
+  },
+  "raw_archive": {
+    "name": "e10-e12-leader-work-8836ee5.tar.gz",
+    "sha256": "be9c40bd534c5c77599f2bd5d490fac6dfb4bad658ea9cbcf0678ca7d18f1afb"
+  },
+  "previous_attempt": {
+    "source": "f6070c83578c28139e3af9468eaa119dd34baf03",
+    "archive_sha256": "c627cf59d5c3854f5602addb26d000a3aa1e8f3f5be1a8e4b30504e3eb31a3df"
+  },
+  "resource": "~1.7 GiB existing profile; default 4 GiB doctor fails, threshold unchanged",
+  "pending": [
+    "member1 real project and configuration",
+    "formal A-group report and artefacts",
+    "formal A/B joint acceptance and protected merge"
+  ],
+  "historical_entry_date": "2026-11-25",
+  "update_20261126": {
+    "source_sha": "4532bc7ad99e4e54ef34283e6b76e46fe6fcea87",
+    "counts": {
+      "directed": 6,
+      "regression": 37,
+      "contracts": 44
+    },
+    "total_full_tests": 81,
+    "leader_new_this_round": 6,
+    "clib_public_cli": "PASS",
+    "clib_public_http": "PASS",
+    "clib_source_unchanged": true,
+    "classroom_e12_http": "PASS",
+    "downloaded_report_independent_consumption": "PASS",
+    "clib_formal_e12": "A_ADAPTER_REQUIRED",
+    "formal_a_handoff": false,
+    "runtime_checks": [
+      {
+        "path": "work/leader/clib-cli",
+        "image_id": "sha256:4e4cf84134123cd9e10f239bf6bebbfd5a144eb4f9c7d9c6a1b1994432ddcb7e",
+        "executions": 4
+      },
+      {
+        "path": "work/api-jobs/job-5cb08802fde34035a71b2827d7d8fbec/evidence",
+        "image_id": "sha256:2382533e4b7c619b5884201cf5ca15b64da6aa281b1166ced9ec04d3616c176d",
+        "executions": 4
+      },
+      {
+        "path": "work/leader/consume-downloaded",
+        "image_id": "sha256:a15660c5f40dafe2b59db9b96eac2a08f84d4e657dd56a315990f16b81e8e1e7",
+        "executions": 4
+      }
+    ],
+    "api_job_id": "job-5cb08802fde34035a71b2827d7d8fbec",
+    "api_trace_id": "trace-723a369277d1490a99621a4b9dee21b3",
+    "http_clib_checks": 34,
+    "doctor_required_problem": [
+      "mem_gib=1.7 低于最低要求 4"
+    ],
+    "collector_recovery": "Request.get_method() on Python 3.10; previous failed collector retained",
+    "doctor_recovery": "original run_lab.py doctor was an invalid command; direct environment/scripts/doctor.py invoked with separate logs",
+    "pending": [
+      "A clib full/incremental detection integration and actual report",
+      "member1 personal delivery",
+      "formal A/B joint acceptance and protected merge"
+    ],
+    "server_clone": "/home/s241051006/241051006/e10-e12-leader-4532bc7",
+    "member2_dependency": "fbc0237360eda26990ea88e86db5af1beb24e473",
+    "leader_cumulative_new_tests": 14,
+    "member2_cumulative_new_tests": 23,
+    "raw_archive": {
+      "name": "e10-e12-leader-work-4532bc7.tar.gz",
+      "sha256": "ee14335c38aa387948a2f58689e3bee9a4f958db473ed740a392b236e0f6d622"
+    },
+    "clib_cli": {
+      "job_id": "job-67f71d2ebeb64826a8eace49b3d37c30",
+      "trace_id": "trace-a1bbd2b9aec647cda52b4a23ce0c341f"
+    },
+    "clib_http": {
+      "job_id": "job-5cb08802fde34035a71b2827d7d8fbec",
+      "trace_id": "trace-723a369277d1490a99621a4b9dee21b3",
+      "status": "SUCCEEDED",
+      "checks": 34,
+      "profile": "clib-e3-posix",
+      "source": "RECORDED_B_FIXED_INPUT_NOT_A_GROUP_REPORT"
+    },
+    "classroom_http": {
+      "job_id": "job-1df5fb22b4a2467b9c198fbfecbbea87",
+      "trace_id": "trace-c19b27183d5248bf98302ac02947d0cc",
+      "source": "CLASSROOM_NOT_A_GROUP"
+    },
+    "classroom_dataset": {
+      "source": "course-generated controlled C/Make project",
+      "base_commit": "5fa2aa7cab5cbbbca009695b58e027a91d87c141",
+      "target_commit": "fc79474eae51f4fe178cb77430b0ccbd346a9da2",
+      "candidate_source": "recorded dependency-install pattern adapted to the two-source-file project; leader explicitly added git/strace for same-image detection, no new model call",
+      "expected_output": "1",
+      "runtime_tools": [
+        "gcc",
+        "make",
+        "git",
+        "strace"
+      ],
+      "purpose": "classroom baseline; replace request paths with your own project for real-data integration"
+    },
+    "runtime_code_sha256": {
+      "run_e11e12.py": "f6c14d52bbdf0e4af28082d29cf5ef475c1d2db8bf3384888b8335677b41d029",
+      "labs/e11e12/pipeline.py": "9d8e6129cfc8d7e58df50ff0896d0881bdd8cdf92b0b3a8fcd8baf42190bbc35",
+      "labs/e11e12/server.py": "926218aaf73aa348dccb2336fc9db9fce0b6dd97356e1a04eff1bb7352045b1e",
+      "labs/e11e12/clib_pipeline.py": "6d2fb2c1b7a6dfebf27bf6b301f6a8df5392b6a294ff9fea33a49841545aaaf7",
+      "labs/e11e12/prepare_clib_leader.py": "90ccfc2ffadad11e8c1770f8e657e55e22ae1fd8547120b005ad878c3e5c4259",
+      "labs/e11e12/consumer.py": "0c1cd9178c295169a4644dd661a0a577b93a950839668084fa7008f3fb143a8e",
+      "labs/e11e12/clib_consumer.py": "3dd7098c104fb46f10805eb4b3c69b6a913cf28f5b43f5c1fa98318b080f08a6",
+      "labs/e11e12/clib_recheck_prepare.py": "d81b9c42b3ee68ac298f6e97de5d45f5b3fd143490072ce1784d9eccd0f20cf1",
+      "labs/e11e12/fetch_handoff.py": "441a144fd933ecdb818d3ee70bc279aae6b8d52941147311bdba7f9b995ededc",
+      "labs/e11e12/image_runtime.py": "93c88331b2c41abc5c7c6af4e58652036577a658dc5fb9c02da3887e6e6f7e92",
+      "labs/e11e12/image_worker.py": "25592d3ead5ee60845a1b895877709dc4bfb22781d2834c068b1a68e84350c8e",
+      "labs/e11e12/prepare_clib.py": "c8d970a88d8b5545719f70d79cbe7da6cf07cd3cde357eef5b509009b63312b0"
+    },
+    "final_ci_location": "e10-e12-leader-20261126/ci/final-pr/index.json"
+  },
+  "latest_stage": "final_20261201",
+  "b_group_integration_20261127": {
+    "source_sha": "12341b0ae4bb1eab64b4059c8b1b833bde6a5203",
+    "counts": {
+      "directed": 6,
+      "regression": 40,
+      "contracts": 45
+    },
+    "total_full_tests": 85,
+    "group_new_tests": 41,
+    "personal_new_tests": {
+      "241051006": 14,
+      "241250099": 4,
+      "241250096": 23
+    },
+    "e10_three_failure_modes": "PASS",
+    "e11_direct_and_mixed": "PASS",
+    "classroom_e12_cli": "PASS",
+    "clib_public_cli": "PASS",
+    "clib_public_http": "PASS",
+    "clib_source_unchanged": true,
+    "classroom_e12_http": "PASS",
+    "downloaded_report_independent_consumption": "PASS",
+    "clib_formal_e12": "A_ADAPTER_REQUIRED",
+    "formal_a_handoff": false,
+    "runtime_checks": [
+      {
+        "path": "work/b-group/e11-direct",
+        "image_id": "sha256:2e4f5fd37738f1186c527b8206422d7be19eafee74413bbf44cafb65bb258d7c",
+        "executions": 4
+      },
+      {
+        "path": "work/b-group/e11-mixed",
+        "image_id": "sha256:8727689188050b15c2cac5745faf582b7593272f2448a6f2e933c8e92d9df625",
+        "executions": 4
+      },
+      {
+        "path": "work/b-group/e12-cli",
+        "image_id": "sha256:80a5bdfdd56ab95f4842ed59ebaa39b6a910ec2466e511a6f2599f06da73c3a9",
+        "executions": 8
+      },
+      {
+        "path": "work/b-group/clib-cli",
+        "image_id": "sha256:5a5cf2fdfb35338274f494c57bfa32e3bc03338bc537788ff751b8074fbecc73",
+        "executions": 4
+      },
+      {
+        "path": "work/api-jobs/job-366bd81815ed4d72ab0feae063bcf5be/evidence",
+        "image_id": "sha256:cbc38ec37074cfa6fc5dc53fe60a4d5eed39104c2fb9c11d83d5427481082197",
+        "executions": 4
+      },
+      {
+        "path": "work/api-jobs/job-69ad159abf924571b77f84cfb68745ac/evidence",
+        "image_id": "sha256:f2a59a45b6a9d824374ed51a66ca4ca89d34fd1855c38754fc64e5c5548d3d2d",
+        "executions": 8
+      },
+      {
+        "path": "work/b-group/consume-downloaded",
+        "image_id": "sha256:f2a59a45b6a9d824374ed51a66ca4ca89d34fd1855c38754fc64e5c5548d3d2d",
+        "executions": 4
+      }
+    ],
+    "api_job_id": "job-366bd81815ed4d72ab0feae063bcf5be",
+    "api_trace_id": "trace-a329f5f93adf4a2cbbfdfaf46c2541ee",
+    "pending": [
+      "A clib full/incremental detection integration and actual report",
+      "formal A/B joint acceptance and protected merge"
+    ],
+    "server_clone": "/home/s241051006/241051006/e10-e12-b-integration-12341b0",
+    "member_heads": {
+      "241250099": "2d7c8bf804baa9306fa037b07f28c083388ee44f",
+      "241250096": "fbc0237360eda26990ea88e86db5af1beb24e473"
+    },
+    "B_independent_delivery_complete": true,
+    "formal_E12_complete": false,
+    "raw_archive": {
+      "name": "e10-e12-b-work-12341b0.tar.gz",
+      "sha256": "51918a9a4f8954d3d6ac601daea9f3cdbcdecac049d9dabf7ccf592b8d6c7d5c"
+    },
+    "http_clib": {
+      "job_id": "job-366bd81815ed4d72ab0feae063bcf5be",
+      "trace_id": "trace-a329f5f93adf4a2cbbfdfaf46c2541ee",
+      "status": "SUCCEEDED",
+      "checks": 33,
+      "profile": "clib-e3-posix",
+      "source": "RECORDED_B_FIXED_INPUT_NOT_A_GROUP_REPORT"
+    },
+    "http_classroom": {
+      "job_id": "job-69ad159abf924571b77f84cfb68745ac",
+      "trace_id": "trace-4c19599011914848b8e2c753c94ff60c"
+    },
+    "runtime_code_sha256": {
+      "run_e11e12.py": "f6c14d52bbdf0e4af28082d29cf5ef475c1d2db8bf3384888b8335677b41d029",
+      "labs/e11e12/pipeline.py": "9d8e6129cfc8d7e58df50ff0896d0881bdd8cdf92b0b3a8fcd8baf42190bbc35",
+      "labs/e11e12/server.py": "926218aaf73aa348dccb2336fc9db9fce0b6dd97356e1a04eff1bb7352045b1e",
+      "labs/e11e12/clib_pipeline.py": "6d2fb2c1b7a6dfebf27bf6b301f6a8df5392b6a294ff9fea33a49841545aaaf7",
+      "labs/e11e12/prepare_clib_leader.py": "90ccfc2ffadad11e8c1770f8e657e55e22ae1fd8547120b005ad878c3e5c4259",
+      "labs/e11e12/consumer.py": "0c1cd9178c295169a4644dd661a0a577b93a950839668084fa7008f3fb143a8e",
+      "labs/e11e12/clib_consumer.py": "3dd7098c104fb46f10805eb4b3c69b6a913cf28f5b43f5c1fa98318b080f08a6",
+      "labs/e11e12/clib_recheck_prepare.py": "d81b9c42b3ee68ac298f6e97de5d45f5b3fd143490072ce1784d9eccd0f20cf1",
+      "labs/e11e12/fetch_handoff.py": "441a144fd933ecdb818d3ee70bc279aae6b8d52941147311bdba7f9b995ededc",
+      "labs/e11e12/image_runtime.py": "93c88331b2c41abc5c7c6af4e58652036577a658dc5fb9c02da3887e6e6f7e92",
+      "labs/e11e12/image_worker.py": "25592d3ead5ee60845a1b895877709dc4bfb22781d2834c068b1a68e84350c8e",
+      "labs/e11e12/prepare_clib.py": "c8d970a88d8b5545719f70d79cbe7da6cf07cd3cde357eef5b509009b63312b0",
+      "labs/e11e12/prepare_member1.py": "f885bfa96d0bd6e75a78ea3edea929e9981ac08c49e92a5b98684d6b7a6482b3",
+      "labs/e11e12/test_member1_e11.py": "3e94bb6d0fe9839261f4c151507d05bdee6b63052fb801f215a5ef54bb64ef40",
+      "labs/e8e10/test_member1_e10.py": "47aa4b197d672e155626764f10e27573c67d7d5e074964ef2d509bdbbc902813"
+    },
+    "final_ci_location": "e10-e12-b-integration-20261127/ci/final-pr/index.json",
+    "backup_scope": "B independent stage, not final A/B submission"
+  },
+  "leader_a_integration_20261129": {
+    "source_sha": "011c3a1007a48f6fa33262be2f25b161e2373cfa",
+    "operator": "241051006; leader technical integration, not member/A signoff",
+    "source_unchanged": true,
+    "cases": [
+      {
+        "path": "work/leader/clib-e12-c0",
+        "status": "SUCCEEDED",
+        "job_id": "job-c5141712dd394b4aa7fbd71c94125546",
+        "trace_id": "trace-b91c5b4138894eebaf41d9651b9dd1fe",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "image_id": "sha256:b0e0f97079d532e90edd560c4a81507cfad4ac7075a8b3df37bd2ffa358b0a9f",
+        "verified_artifacts": 4354,
+        "runtime_operations": 7,
+        "missing_before": 30,
+        "missing_after": 0,
+        "redundant_after": 8,
+        "other_target_missing": 138
+      },
+      {
+        "path": "work/leader/clib-e12-c0-c1",
+        "status": "SUCCEEDED",
+        "job_id": "job-736be7dfdd76497595fcd25ffa4a7aca",
+        "trace_id": "trace-c79efcf096124fcc91611d75f30f7fe7",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+        "image_id": "sha256:9b9f2da5056ebc85eedf6db331cccda822c7aa106618ce4aae5e53872b08262c",
+        "verified_artifacts": 5274,
+        "runtime_operations": 7,
+        "missing_before": 25,
+        "missing_after": 0,
+        "redundant_after": 8,
+        "other_target_missing": 138
+      },
+      {
+        "path": "work/leader/clib-e11-a-c1-c2",
+        "status": "SUCCEEDED",
+        "job_id": "job-030aeafd9849483e9557dd9ce21a955f",
+        "trace_id": "trace-fb3c20b07ab84cff95fd483449e8760a",
+        "base": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+        "target": "99a5d33a1b597267b22374edd5b0eef9ce3d1275",
+        "image_id": "sha256:9b9f2da5056ebc85eedf6db331cccda822c7aa106618ce4aae5e53872b08262c",
+        "verified_artifacts": 3237,
+        "runtime_operations": 4
+      },
+      {
+        "path": "work/api-jobs/job-1fc1dc298f714f278d0e781aae7664fc/evidence",
+        "status": "SUCCEEDED",
+        "job_id": "job-1fc1dc298f714f278d0e781aae7664fc",
+        "trace_id": "trace-d84fcc2fc3a845dd827677c7d6ed2f96",
+        "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+        "image_id": "sha256:8df8d63ff313edabadd6e25bfcdc213af0a4352023cce0fd6986fe68a9d812ff",
+        "verified_artifacts": 4354,
+        "runtime_operations": 7,
+        "missing_before": 30,
+        "missing_after": 0,
+        "redundant_after": 8,
+        "other_target_missing": 138
+      }
+    ],
+    "date": "2026-11-29",
+    "server_clone": "/home/s241051006/241051006/e10-e12-a-integration-011c3a1",
+    "tests": {
+      "e8e10": 40,
+      "e11e12": 58,
+      "total": 98,
+      "leader_new": 7,
+      "a_new_kept_separate": 6
+    },
+    "completion": {
+      "source_sha": "011c3a1007a48f6fa33262be2f25b161e2373cfa",
+      "student": "241051006",
+      "api_stopped": true,
+      "image_ids": [
+        "sha256:8df8d63ff313edabadd6e25bfcdc213af0a4352023cce0fd6986fe68a9d812ff",
+        "sha256:9b9f2da5056ebc85eedf6db331cccda822c7aa106618ce4aae5e53872b08262c",
+        "sha256:b0e0f97079d532e90edd560c4a81507cfad4ac7075a8b3df37bd2ffa358b0a9f"
+      ],
+      "runtime_log_files": 8883,
+      "independent_consumption": {
+        "status": "SUCCEEDED",
+        "image_id": "sha256:8df8d63ff313edabadd6e25bfcdc213af0a4352023cce0fd6986fe68a9d812ff",
+        "checks": {
+          "patch_applies": true,
+          "build": true,
+          "test": true,
+          "source_change": true,
+          "header_change": true,
+          "no_missing": true
+        },
+        "runtime_operations": 4
+      },
+      "cpu_count": 2,
+      "memory": "MemTotal:        1814084 kB",
+      "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+      "resource_note": "existing low-memory configuration; default threshold not changed",
+      "pending": [
+        "member1 personal validation record/signoff",
+        "member2 current-report handoff validation/signoff",
+        "A/B joint signoff and protected merge"
+      ],
+      "archived_handoff_compatibility": "Optional if retaining the old C0/C1/C2-subdirectory interface; current same-image root-path report already consumes successfully"
+    },
+    "mac_http": {
+      "status": "DOWNLOADED",
+      "producer_job_id": "job-1fc1dc298f714f278d0e781aae7664fc",
+      "trace_id": "trace-d84fcc2fc3a845dd827677c7d6ed2f96",
+      "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "report_sha256": "7cec45ca9295d5bbb83eea64bc68185f97f80ab1e3eaff05310ea6ba777bbf8e",
+      "execution_image_id": "sha256:8df8d63ff313edabadd6e25bfcdc213af0a4352023cce0fd6986fe68a9d812ff",
+      "source_url": "http://127.0.0.1:18139",
+      "producer_status": "SUCCEEDED"
+    },
+    "archive": {
+      "name": "e10-e12-leader-a-integration-011c3a1-verified.tar.gz",
+      "sha256": "107711e4ad1c6be9628d09fac656fdf8cec50050dddbba77eb19852892d4f7c0"
+    },
+    "code_ci_runs": [
+      46234957453,
+      46234957456,
+      46234957516,
+      46234957518
+    ],
+    "local_evidence": "server-access/preparation-evidence/e10-e12-leader-a-integration-20261129",
+    "scope": "Leader technical integration; not member personal reruns or A/B signoff"
+  },
+  "pending_current": [],
+  "final_20261201": {
+    "technical_completion": true,
+    "source_sha": "65c0b3acd740e7a81669d3d6460c04ea5215e331",
+    "tests": {
+      "e8e10": 40,
+      "e11e12": 68
+    },
+    "api_job_id": "job-3f7cfe12c47741e08777ad83ec186a56",
+    "api_trace_id": "trace-9978526f95374f9da409c94f2e107844",
+    "live_job": "job-ad1068d7ca6a4ac1a4d4a8314f558039",
+    "joint_technical_signoff": "final-20261201/joint-technical-signoff.json",
+    "acceptance": "final-20261201/final-acceptance.json",
+    "original_a_confirmation": "final-20261201/a-original-confirmation.json",
+    "publication_record": "Final ZIP TRACEABILITY/final.json; exact main SHA and CI recorded after protected merge",
+    "remaining_implementation": []
+  }
+}

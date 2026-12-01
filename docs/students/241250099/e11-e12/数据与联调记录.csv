@@ -1,0 +1,18 @@
+item,status,evidence
+E10_matrix,PASSED,work/241250099/e10-matrix-01
+E10_independent_cases,PASSED,work/241250099/e10-evidence-01
+E11_B_direct,SAMPLE_PASSED,work/241250099/e11-b-direct-01
+E11_B_mixed,SAMPLE_PASSED,work/241250099/e11-b-mixed-02
+E11_B_mixed_test,PASSED,work/241250099/e11-tests-04
+real_clib_configuration,VERIFIED,clib-project.json
+real_clib_E11_B,PASSED,work/241250099/clib-e11-b-01/result.json
+same_image_handoff,PASSED,work/241250099/clib-e11-b-01/runtime/executions.json
+PR,OPEN_DRAFT,https://github.com/ginkgoferry/devops-e2-pair01-reproduction/pull/40
+A_report_handoff,VERIFIED,a-handoff-verification.json
+real_clib_E12_C0,PASSED,work/241250099/e12-clib-c0-02/result.json
+real_clib_E12_C0_C1,PASSED,work/241250099/e12-clib-c0-c1-01/result.json
+classroom_E12,PASSED,work/241250099/e12-classroom-01/result.json
+real_clib_HTTP_E12,PASSED,e12-http-requests.json
+completed_job_restart,PASSED,e12-http-state-after-restart.json
+A_operator_cross_machine_acceptance,PENDING,A-side access and joint signoff not performed
+final_head_CI,PENDING,User-account GitHub delivery required
