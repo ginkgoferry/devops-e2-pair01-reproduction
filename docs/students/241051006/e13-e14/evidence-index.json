@@ -1,0 +1,252 @@
+{
+  "status": "LEADER_TECHNICAL_PREFLIGHT_COMPLETE_JOINT_GATE_PENDING",
+  "date": "2026-12-01",
+  "student": "241051006",
+  "source_commit": "44edb9fa28d7db88b2e5ab5574cac11de33d7bf4",
+  "cloud_root": "/home/s241051006/241051006/e13-e14-leader-44edb9f",
+  "tests": {
+    "e8e10": 40,
+    "e11e12": 64,
+    "e13e14_teacher": 3,
+    "e13e14_leader": 10,
+    "total": 117
+  },
+  "sample": {
+    "status": "LEADER_PREFLIGHT_PASS_NOT_E13_EXIT",
+    "scope": "sample",
+    "source_commit": "44edb9fa28d7db88b2e5ab5574cac11de33d7bf4",
+    "cases": [
+      {
+        "status": "PASS",
+        "job_id": "job-10c8dea1b27b410583ac58c36467837f",
+        "trace_id": "trace-3f0550045c2840f1993b7fbd4b8840fe",
+        "execution_image_id": "sha256:fc69f2363eb1e6b2fe8ab55c37513a9a818e3848654c58d554087b91a7b8a726",
+        "artifact_count": 235,
+        "worker_executions": 8,
+        "target_md_before": 2,
+        "target_md_after": 0,
+        "rd_after": 1,
+        "other_target_missing": 0,
+        "case": "normal",
+        "started_epoch": 1796092408.150714,
+        "finished_epoch": 1796092416.6562104
+      },
+      {
+        "status": "EXPECTED_REJECTION",
+        "job_id": "job-5d87a106d1794e30ac9ace46e7969047",
+        "trace_id": "trace-09283870fa1b48aa88058f5e6244e7f3",
+        "error": {
+          "code": "DRAFT_FAILED",
+          "message": "Docker client command exceeded 0.01s"
+        },
+        "draft_status": "TIMED_OUT",
+        "case": "timeout",
+        "started_epoch": 1796092416.6563492,
+        "finished_epoch": 1796092416.7239916
+      },
+      {
+        "status": "EXPECTED_REJECTION",
+        "job_id": "job-f7b294d3b63c49d9b01b4b0263cf65ab",
+        "trace_id": "trace-185139f467674ce0af0e64c55d887c61",
+        "error": {
+          "code": "DRAFT_FAILED",
+          "message": "Repair candidate build failed; inspect iter-02 logs"
+        },
+        "draft_status": "FAILED",
+        "case": "build-failure",
+        "started_epoch": 1796092416.7244358,
+        "finished_epoch": 1796092417.8197908
+      },
+      {
+        "status": "PASS",
+        "job_id": "job-b7b758d866464ddaaa592da3bd385ae6",
+        "trace_id": "trace-f567a390617b47c4ae122f6981504844",
+        "execution_image_id": "sha256:2cbd2f5a304aa83f4db6b749c90c05967088f88405082b3106a9edcd284c424d",
+        "artifact_count": 235,
+        "worker_executions": 8,
+        "target_md_before": 2,
+        "target_md_after": 0,
+        "rd_after": 1,
+        "other_target_missing": 0,
+        "case": "recovery",
+        "started_epoch": 1796092417.8199997,
+        "finished_epoch": 1796092425.7911577
+      }
+    ],
+    "original_tracked_files_unchanged": 8,
+    "partner_signoff": false,
+    "teacher_hidden_tests": "PENDING",
+    "release": "PENDING"
+  },
+  "clib": {
+    "status": "LEADER_PREFLIGHT_PASS_NOT_E13_EXIT",
+    "scope": "clib-self-preflight",
+    "source_commit": "44edb9fa28d7db88b2e5ab5574cac11de33d7bf4",
+    "cases": [
+      {
+        "status": "PASS",
+        "job_id": "job-1781b7af754549be8ad7a7508ed9a3d9",
+        "trace_id": "trace-1ea0dc26936746cbb94855a84e2b02d5",
+        "execution_image_id": "sha256:7614806a37c05d5c89d139800b4fb4e84f0c1450d52b48c3900dc697a50e2af6",
+        "artifact_count": 4356,
+        "worker_executions": 7,
+        "target_md_before": 30,
+        "target_md_after": 0,
+        "rd_after": 8,
+        "other_target_missing": 138,
+        "case": "normal",
+        "started_epoch": 1796092425.8608165,
+        "finished_epoch": 1796092478.1823642
+      },
+      {
+        "status": "EXPECTED_REJECTION",
+        "job_id": "job-b47fbc20f5354656b4fac1b032775dd4",
+        "trace_id": "trace-dcea461b654a4d3a88ea71c7407d07d7",
+        "error": {
+          "code": "DRAFT_FAILED",
+          "message": "Docker client command exceeded 0.01s"
+        },
+        "draft_status": "TIMED_OUT",
+        "case": "timeout",
+        "started_epoch": 1796092478.1824822,
+        "finished_epoch": 1796092478.3755634
+      },
+      {
+        "status": "EXPECTED_REJECTION",
+        "job_id": "job-9f2ea1ab958d4744b2747593b2f045b3",
+        "trace_id": "trace-affbdf119e4141b0a0a05f6a8233d6a2",
+        "error": {
+          "code": "DRAFT_FAILED",
+          "message": "Repair candidate build failed; inspect iter-02 logs"
+        },
+        "draft_status": "FAILED",
+        "case": "build-failure",
+        "started_epoch": 1796092478.3760154,
+        "finished_epoch": 1796092480.2131917
+      },
+      {
+        "status": "PASS",
+        "job_id": "job-84c3d508441f4f5ea8e968c081b6db2d",
+        "trace_id": "trace-66f0053681d84b768ea0fedf01de147f",
+        "execution_image_id": "sha256:41aec422f42a89ff150709b30561edcaf802de6544678b216b42fa7d6a81a72e",
+        "artifact_count": 4356,
+        "worker_executions": 7,
+        "target_md_before": 30,
+        "target_md_after": 0,
+        "rd_after": 8,
+        "other_target_missing": 138,
+        "case": "recovery",
+        "started_epoch": 1796092480.2133985,
+        "finished_epoch": 1796092532.1703954
+      }
+    ],
+    "original_tracked_files_unchanged": 209,
+    "partner_signoff": false,
+    "teacher_hidden_tests": "PENDING",
+    "release": "PENDING"
+  },
+  "rollback": {
+    "status": "PASS",
+    "source_commit": "d94d69f810cdce5488982b4d3b8a044a095bf90f",
+    "job_id": "job-3106c2c9a7a04f6fbcd11ca4b7cb8264",
+    "trace_id": "trace-2a33ea9e90f74680a2b683742a27ce38",
+    "execution_image_id": "sha256:0558e039d43e244d2233d89f4ac09017682333f174a0c18a327ad19e4378e43c",
+    "path": "/home/s241051006/241051006/e13-e14-rollback-d94d69f/work/rollback-success"
+  },
+  "health": {
+    "buildchecker": {
+      "status": "ok",
+      "role": "buildchecker"
+    },
+    "echecker": {
+      "status": "ok",
+      "role": "echecker"
+    },
+    "draft": {
+      "status": "ok",
+      "role": "draft"
+    },
+    "mdfixer": {
+      "status": "ok",
+      "role": "mdfixer"
+    }
+  },
+  "doctor": {
+    "time": "2026-12-01T02:35:40.845670+00:00",
+    "hostname": "devops-b01",
+    "os": "Ubuntu 22.04.5 LTS",
+    "kernel": "5.15.0-186-generic",
+    "arch": "x86_64",
+    "spec": {
+      "cpus": 2,
+      "mem_gib": 1.7,
+      "disk_gib": 48.0
+    },
+    "tools": {
+      "docker": "29.1.3",
+      "compose": "2.40.3+ds1-0ubuntu1~22.04.1",
+      "buildx": "github.com/docker/buildx 0.30.1 0.30.1-0ubuntu1~22.04.1",
+      "git": "git version 2.34.1",
+      "make": "GNU Make 4.3",
+      "python3": "Python 3.10.12"
+    },
+    "problems": [
+      "mem_gib=1.7 低于最低要求 4"
+    ],
+    "warnings": [
+      "cpus=2 低于建议值 4",
+      "disk_gib=48.0 低于建议值 100",
+      "Docker 未配置镜像加速，拉取基础镜像可能很慢（见 setup/bootstrap_ubuntu.sh）"
+    ],
+    "docker_sock_gid": 1000,
+    "registry_mirrors": [],
+    "git": {
+      "user.name": "241051006",
+      "user.email": "241051006@localhost"
+    }
+  },
+  "evidence_root": "server-access/preparation-evidence/e13-e14-leader-20261201",
+  "ci": {
+    "common_pr": 43,
+    "personal_pr": 44,
+    "final_run_metadata": "CI下载索引随本机与云端阶段归档保留，按最终head核对"
+  },
+  "pending": [
+    "E10-E12现场联调/双方签收与受保护合并",
+    "成员1的双向实际项目身份、独立修改记录与修复验收",
+    "成员2的正式交接校验、C2/C3/C6/C8及异步API复验",
+    "A/B实际项目交叉签收与教师隐藏测试",
+    "E13正式门禁、已合并候选SHA、教师指定E14故障验收及RC发布"
+  ],
+  "scans": {
+    "source_history_and_actual_images": {
+      "exit_code": 0,
+      "images": 6
+    },
+    "first_all_work_scan": {
+      "exit_code": 1,
+      "copied_upstream_parser_hits": 26,
+      "upstream_blob_match": true
+    },
+    "runtime_text_scan": {
+      "exit_code": 0,
+      "text_files": 5760,
+      "scope": "log/json/txt/csv/body and raw strace; copied source separate",
+      "manifest": "work/runtime-text-scan-clean/summary.json"
+    }
+  },
+  "known_issue": {
+    "number": 45,
+    "state": "OPEN_FIX_VERIFIED_IN_BRANCH_REVIEW_MERGE_RETEST_PENDING"
+  },
+  "runtime_files_sha256": {
+    "labs/e11e12/pipeline.py": "328f879951ef8020c7d8f572aaf1dbdc0f5fe4f72a8fd8423c245ec3dd006dc9",
+    "labs/e11e12/image_runtime.py": "1177af78b0cc5f9c974e4e4640ec53c849bd5f247ef0841c7d1351da65170796",
+    "labs/e11e12/image_worker.py": "134f8e17b0e2f18bc8353627f0e924b3d6eb13ab8b957b0686797fa148af12aa",
+    "labs/e13e14/service.py": "d01cdfad0358801b7090b1ee6d6d7afc296011cf16247f5acbebef63bc654718",
+    "labs/e13e14/runtime_http.py": "cd171527ed59506541ce04c8663902ef0f2c3fbbf4168fc1a5874040c87fb5c1",
+    "labs/e13e14/orchestrate.py": "bf1be464a8f3b84d67ebcc901e18442e8ef33af20f624aff68ce5297bed5c81e",
+    "labs/e13e14/compose.yaml": "30f134810d9b6597839c1cb98c773fefb101ab8b96e5da13cf0308f67c5dc358",
+    "labs/e13e14/leader_checks.py": "abb43316c3a2e6a2b573c5e17a89a9f825fe0ce45a8a4e62e6cbac5a276698b1"
+  }
+}
