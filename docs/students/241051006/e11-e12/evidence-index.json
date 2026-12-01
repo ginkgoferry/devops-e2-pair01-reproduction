@@ -208,7 +208,7 @@
     },
     "final_ci_location": "e10-e12-leader-20261126/ci/final-pr/index.json"
   },
-  "latest_stage": "leader_a_integration_20261129",
+  "latest_stage": "final_20261201",
   "b_group_integration_20261127": {
     "source_sha": "12341b0ae4bb1eab64b4059c8b1b833bde6a5203",
     "counts": {
@@ -447,9 +447,21 @@
     "local_evidence": "server-access/preparation-evidence/e10-e12-leader-a-integration-20261129",
     "scope": "Leader technical integration; not member personal reruns or A/B signoff"
   },
-  "pending_current": [
-    "member1 personal validation record/signoff",
-    "member2 current-report handoff validation/signoff",
-    "A/B joint signoff and protected merge"
-  ]
+  "pending_current": [],
+  "final_20261201": {
+    "technical_completion": true,
+    "source_sha": "65c0b3acd740e7a81669d3d6460c04ea5215e331",
+    "tests": {
+      "e8e10": 40,
+      "e11e12": 68
+    },
+    "api_job_id": "job-3f7cfe12c47741e08777ad83ec186a56",
+    "api_trace_id": "trace-9978526f95374f9da409c94f2e107844",
+    "live_job": "job-ad1068d7ca6a4ac1a4d4a8314f558039",
+    "joint_technical_signoff": "final-20261201/joint-technical-signoff.json",
+    "acceptance": "final-20261201/final-acceptance.json",
+    "original_a_confirmation": "final-20261201/a-original-confirmation.json",
+    "publication_record": "Final ZIP TRACEABILITY/final.json; exact main SHA and CI recorded after protected merge",
+    "remaining_implementation": []
+  }
 }

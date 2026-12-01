@@ -1,0 +1,327 @@
+{
+  "status": "PASS",
+  "source_sha": "65c0b3acd740e7a81669d3d6460c04ea5215e331",
+  "tests": {
+    "e8e10": 40,
+    "e11e12": 68
+  },
+  "total_tests": 108,
+  "cases": [
+    {
+      "path": "work/final/classroom-e11-a",
+      "job_id": "job-dbfab2ccf1044ad7ac61fccca9b61596",
+      "trace_id": "trace-ab233fb99ec049b6b14a49d609308b7d",
+      "status": "SUCCEEDED",
+      "base": "deb80b4237624d7e74807792642848743541be4d",
+      "target": "05868d12b1e36f5a17026f9530480f0166b09708",
+      "image_id": null,
+      "artifacts": 86
+    },
+    {
+      "path": "work/final/classroom-e11-b",
+      "job_id": "job-726dafbe68ab4c1e96954ed5277d2abb",
+      "trace_id": "trace-3eaf97e9d799493089f6e4c68cbfc9c7",
+      "status": "SUCCEEDED",
+      "base": "deb80b4237624d7e74807792642848743541be4d",
+      "target": "05868d12b1e36f5a17026f9530480f0166b09708",
+      "image_id": "sha256:8fd8f5bcbbb475dee14a1ddddab74ec6bc5b16958484e5eee233cf85c7662375",
+      "artifacts": 135
+    },
+    {
+      "path": "work/final/classroom-e12",
+      "job_id": "job-364e27814b634bd2aad361b7d9f258ff",
+      "trace_id": "trace-a4214eb1a7e24961953acbe7992e113f",
+      "status": "SUCCEEDED",
+      "base": "deb80b4237624d7e74807792642848743541be4d",
+      "target": "05868d12b1e36f5a17026f9530480f0166b09708",
+      "image_id": "sha256:ab8080817c1467b234182295f7880774c92a60e1ee0874d2c6dc2cca7d223003",
+      "artifacts": 233
+    },
+    {
+      "path": "work/final/e11-mixed",
+      "job_id": "job-40155c28001642748904ddfb6f379fff",
+      "trace_id": "trace-ccd4cb0a2d8f4d5a9983f91b10d4b953",
+      "status": "SUCCEEDED",
+      "base": "6686b99b9794671c9d5af5b8180733b13310b9f6",
+      "target": "11421fc0daa31e9e969fa6e6d4a8a5d3184a2a70",
+      "image_id": "sha256:c5e82c24f2c4ece3882c258e47e8746b0061ac5632509925cd6c78198b368e1c",
+      "artifacts": 135
+    },
+    {
+      "path": "work/final/clib-e11-b",
+      "job_id": "job-86f4e4f094f740668ceae5ad5d765c57",
+      "trace_id": "trace-6c33c0148ad445af87d91810c8ce5619",
+      "status": "SUCCEEDED",
+      "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "image_id": "sha256:47e12503febc6b194694f5846322f314ce482c68ee07e3d3cbaec5caca93ba44",
+      "artifacts": 1888
+    },
+    {
+      "path": "work/final/clib-e12",
+      "job_id": "job-5c8da39b73a4408198e187ddf5c88348",
+      "trace_id": "trace-358b73c366d64892bfe50b7a5f82aa8b",
+      "status": "SUCCEEDED",
+      "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "target": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "image_id": "sha256:cac44046cf81fc34d30746bf062b72dfc5c944392c92db507edbf6591bcedfbf",
+      "artifacts": 4354
+    },
+    {
+      "path": "work/api-jobs/job-3f7cfe12c47741e08777ad83ec186a56/evidence",
+      "job_id": "job-3f7cfe12c47741e08777ad83ec186a56",
+      "trace_id": "trace-9978526f95374f9da409c94f2e107844",
+      "status": "SUCCEEDED",
+      "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "target": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+      "image_id": "sha256:f22ef6435ba88a41f518d4b3e097fae146ce2c39fe52d9389dcb61cc5bec42e1",
+      "artifacts": 5274
+    }
+  ],
+  "runtime_checks": [
+    {
+      "path": "work/final/e11-mixed/runtime/executions.json",
+      "image_id": "sha256:c5e82c24f2c4ece3882c258e47e8746b0061ac5632509925cd6c78198b368e1c",
+      "operations": 4
+    },
+    {
+      "path": "work/final/classroom-e12/runtime/executions.json",
+      "image_id": "sha256:ab8080817c1467b234182295f7880774c92a60e1ee0874d2c6dc2cca7d223003",
+      "operations": 8
+    },
+    {
+      "path": "work/final/a-live-consume/a-runtime/executions.json",
+      "image_id": "sha256:dad9db02f43e5cdac245e9269d6452cc28362a854a090068e9040840f901363d",
+      "operations": 2
+    },
+    {
+      "path": "work/final/a-live-consume/runtime/executions.json",
+      "image_id": "sha256:dad9db02f43e5cdac245e9269d6452cc28362a854a090068e9040840f901363d",
+      "operations": 4
+    },
+    {
+      "path": "work/final/classroom-e11-b/runtime/executions.json",
+      "image_id": "sha256:8fd8f5bcbbb475dee14a1ddddab74ec6bc5b16958484e5eee233cf85c7662375",
+      "operations": 4
+    },
+    {
+      "path": "work/final/api-consume/runtime/executions.json",
+      "image_id": "sha256:f22ef6435ba88a41f518d4b3e097fae146ce2c39fe52d9389dcb61cc5bec42e1",
+      "operations": 4
+    },
+    {
+      "path": "work/final/clib-e12/runtime/executions.json",
+      "image_id": "sha256:cac44046cf81fc34d30746bf062b72dfc5c944392c92db507edbf6591bcedfbf",
+      "operations": 7
+    },
+    {
+      "path": "work/final/clib-e11-b/runtime/executions.json",
+      "image_id": "sha256:47e12503febc6b194694f5846322f314ce482c68ee07e3d3cbaec5caca93ba44",
+      "operations": 4
+    },
+    {
+      "path": "work/api-jobs/job-3f7cfe12c47741e08777ad83ec186a56/evidence/runtime/executions.json",
+      "image_id": "sha256:f22ef6435ba88a41f518d4b3e097fae146ce2c39fe52d9389dcb61cc5bec42e1",
+      "operations": 7
+    }
+  ],
+  "artifact_hashes_verified": 12105,
+  "log_text_files_scanned": 1332,
+  "secret_scans": [
+    {
+      "name": "source-history",
+      "argv": [
+        "python3",
+        "e4/A-buildchecker/scripts/secret_scan.py",
+        ".",
+        "--history"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "image-0",
+      "argv": [
+        "python3",
+        "e4/A-buildchecker/scripts/secret_scan.py",
+        ".",
+        "--image",
+        "sha256:47e12503febc6b194694f5846322f314ce482c68ee07e3d3cbaec5caca93ba44"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "image-1",
+      "argv": [
+        "python3",
+        "e4/A-buildchecker/scripts/secret_scan.py",
+        ".",
+        "--image",
+        "sha256:8fd8f5bcbbb475dee14a1ddddab74ec6bc5b16958484e5eee233cf85c7662375"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "image-2",
+      "argv": [
+        "python3",
+        "e4/A-buildchecker/scripts/secret_scan.py",
+        ".",
+        "--image",
+        "sha256:ab8080817c1467b234182295f7880774c92a60e1ee0874d2c6dc2cca7d223003"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "image-3",
+      "argv": [
+        "python3",
+        "e4/A-buildchecker/scripts/secret_scan.py",
+        ".",
+        "--image",
+        "sha256:c5e82c24f2c4ece3882c258e47e8746b0061ac5632509925cd6c78198b368e1c"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "image-4",
+      "argv": [
+        "python3",
+        "e4/A-buildchecker/scripts/secret_scan.py",
+        ".",
+        "--image",
+        "sha256:cac44046cf81fc34d30746bf062b72dfc5c944392c92db507edbf6591bcedfbf"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "image-5",
+      "argv": [
+        "python3",
+        "e4/A-buildchecker/scripts/secret_scan.py",
+        ".",
+        "--image",
+        "sha256:dad9db02f43e5cdac245e9269d6452cc28362a854a090068e9040840f901363d"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "image-6",
+      "argv": [
+        "python3",
+        "e4/A-buildchecker/scripts/secret_scan.py",
+        ".",
+        "--image",
+        "sha256:f22ef6435ba88a41f518d4b3e097fae146ce2c39fe52d9389dcb61cc5bec42e1"
+      ],
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "name": "default-doctor",
+      "argv": [
+        "python3",
+        "labs/e11e12/environment/scripts/doctor.py",
+        "--out",
+        "/home/s241051006/241051006/e10-e12-final-65c0b3a-20261201/work/final/default-doctor/env.json"
+      ],
+      "exit_code": 1,
+      "expected": 1
+    }
+  ],
+  "runtime_code_sha256": {
+    "labs/e8e10/run_leader_241051006.py": "2133915b0a7fdcaf44cf9a05c4e165d3b07990e8ddbd60d739aa13d518bbba74",
+    "labs/e8e10/test_leader_241051006.py": "bb3120c905c2810e39cd9a93b52dd899aae38b48ab1221b2a0205e829a9bfadb",
+    "labs/e8e10/run_leader_e10.py": "ec36f56093a361d3d86d3ed77f03e7a49bed6bec3dee73a770d94498b683a8d7",
+    "labs/e8e10/test_member2_241250096.py": "d0be9d1a06a6ce0b90a2391c21610a8d52d1d70977a324754802e6e591b4a0dc",
+    "labs/e8e10/test_leader_e10.py": "0090c1c841e4a47bda222b3225c8e10780e02d954980e1957b5af6743a6d10a3",
+    "labs/e8e10/test_member1_e8e9.py": "e34bf38280ea275a369d083b431d96430c91f2b07e63be9d05aeed81742fcb86",
+    "labs/e8e10/test_member1_e10.py": "47aa4b197d672e155626764f10e27573c67d7d5e074964ef2d509bdbbc902813",
+    "labs/e8e10/run_member2_e10.py": "0bf7d86abb61cad8b9401848cc8fc7d58c27af56453a5cb78d8c84525467e017",
+    "labs/e8e10/run_student_241250087.py": "216218e133c6bf63f6f40017e15980b4eaa84f64e1d7e1c5ce4e7eeb9a6643d6",
+    "labs/e8e10/test_profile.py": "69f637821bce38dcc7481104025a897ccaa0681c7094ece6cf7be035f7179039",
+    "labs/e8e10/run_member2_241250096.py": "56e02325c72a4477c788005fee0121eb65294c7ee0b0f97e475077681de95be5",
+    "labs/e8e10/lab.py": "cf4afba0be511f49455f591a0277adbb21954d5985b277c3241f7bfd0411ec39",
+    "labs/e8e10/test_member2_e10.py": "647c6536c9a99747331fc688defa5eb1582a72898fa54ee4c70ae0ec353b2834",
+    "labs/e8e10/environment/tests/e7/test_e7_a_gate.py": "8a86c9467cebcc178de75c2ba8d76da6059fda54cab8264830141cf64e5bc76d",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/__init__.py": "3e7097b3bd96f87c4c6962afa8a4cb3a8c3be1b4df775b57828ebd48a9a9d05c",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/smoke.py": "782d355fbf9013825778dff771d18eac5e84b558b6eee73966608755da288d08",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/cli.py": "6c3663b1f39bf7ecfccebdc82a6235b317e71a6d1c1ce2aa9a9c8ac3e56114d9",
+    "labs/e8e10/environment/services/buildchecker/buildchecker/fullcheck.py": "21a66422856be2d46a28db3569a9645864a83622d552841873e3c6a82fdea0e9",
+    "labs/e8e10/environment/services/buildchecker/tests/test_cli.py": "c9c1912e463f6b5e7496f802cb40f9b0e67ddec1fac4ba5651950088ffa0bffb",
+    "labs/e8e10/environment/services/buildchecker/tests/test_fullcheck.py": "c143d2f7ab2608284a3f5a575f593a0f66531f668c8271590d37a799ead46bac",
+    "labs/e8e10/environment/scripts/run_e7_a_gate.py": "f18b2e60a8bf8f1eba0a957db9ec3a288e73bfbd956a782fe75223b0e340d455",
+    "labs/e8e10/environment/scripts/doctor.py": "f2f545e66581cf4b860122941940a60d14daa9eccc628bdf58ad471ff406af47",
+    "labs/e8e10/environment/scripts/lab_cloud.py": "7b18458810390a9ec267c071e99c117b806eb9d80d2c7f519f310ecc127fd4d1",
+    "labs/e8e10/environment/scripts/verify_e6_evidence.py": "8583f3e077e5b1bfad399bee6d44d82c0ed03c97368a1413d2d34dca9dcaf948",
+    "labs/e8e10/environment/scripts/secret_scan.py": "e3aefad5e87201d684841b931b8586a3d81d2930968bfa02867eff41cfcfbc65",
+    "labs/e11e12/prepare_clib_integration.py": "e342b6b9e37e6034852a56b168edebe4ec001ec128644430a0432a7adbe860db",
+    "labs/e11e12/prepare.py": "b099b761ba60f5736b467e98c58a2b90a2fcb59519f1db57be6cf924b810a156",
+    "labs/e11e12/fetch_handoff.py": "2a31f8ef7e6cc8962ad852a909149a4e0923bfe7b45114c36cf945a54cb61d25",
+    "labs/e11e12/pipeline.py": "972b4dfa257cadf05a60dd22bda3a55d796ad66e58c95ea9c1cd4c4ad38cf3e0",
+    "labs/e11e12/test_leader_runtime.py": "7df31da1f746a2f32d16684b0a40314e049f25fc744590ecd6f36c1283a07abc",
+    "labs/e11e12/test_member2_clib.py": "e843c110992f48393e3155c5b174d216ff7a7648c8fc01c6c577188447ab107f",
+    "labs/e11e12/draft_adapter.py": "823faeb418deba02be8ebd0c90c82672deec2cf160be75cbc0078178a76d31f4",
+    "labs/e11e12/test_leader_a_integration.py": "0ec011cca5e6528b6ea6cf5da49bf7d952e30eb3f6ff2b03281354457d15214e",
+    "labs/e11e12/a_export.py": "7bbe105c3e70ccc8215f4ad3d23987804a07339b10deda379e2490e31961e716",
+    "labs/e11e12/test_member2_a_package.py": "a7fca892c6c65aa34d07e2cb77a99cfd84745548bdc22038a84fbf672a8e374e",
+    "labs/e11e12/test_member2_handoff.py": "ebc8edf997c43e01592a08efc6d50f9124970c15e80c296875e1d392b0054427",
+    "labs/e11e12/prepare_clib.py": "c8d970a88d8b5545719f70d79cbe7da6cf07cd3cde357eef5b509009b63312b0",
+    "labs/e11e12/prepare_clib_leader.py": "90ccfc2ffadad11e8c1770f8e657e55e22ae1fd8547120b005ad878c3e5c4259",
+    "labs/e11e12/test_a_export.py": "9737145aa911b38cee6d725bc51a7c069187993248ade306855c85c38240743a",
+    "labs/e11e12/probe_member2.py": "74484ae3f81793a8025b4dbaab85666552d21283d6b1d02daac9e9a07b6d0ee3",
+    "labs/e11e12/a_clib.py": "72e1e98a16acbffc7c00387fd824181343ff1ca96b1ab8340239e60dbbad64ec",
+    "labs/e11e12/a_e10.py": "04d4cd88b08c999dcaba9872b24fd7aabee321da908f793187f2c6457902506d",
+    "labs/e11e12/image_runtime.py": "1177af78b0cc5f9c974e4e4640ec53c849bd5f247ef0841c7d1351da65170796",
+    "labs/e11e12/consumer.py": "a9f9c0675647879b6b03f969a51444b7a7b632d5ac4ce93fbd04fff2465be5ce",
+    "labs/e11e12/clib_a_adapter.py": "0a08d76767a0ffaab81dee3bde069ed261352879fd8f2de2e7bda04f875e9b4e",
+    "labs/e11e12/test_contract.py": "bbce560aba1ddabb66191652a3164e28d93c240b503344a3b28f4b2be69d72fe",
+    "labs/e11e12/test_member2.py": "595bc715c9ffca72cadcc4fe3882fcda3e73d89d8f35f73efa9eb6b7f9aa20d2",
+    "labs/e11e12/clib_pipeline.py": "bc92b8ff221e0c022aa220cca058f5701ed730c46a90894127522c248b62f4cb",
+    "labs/e11e12/clib_recheck_prepare.py": "d81b9c42b3ee68ac298f6e97de5d45f5b3fd143490072ce1784d9eccd0f20cf1",
+    "labs/e11e12/server.py": "fa53a83d50d9569a76baf7d157389ff068118468206e69c2f6e521f62c3ab49d",
+    "labs/e11e12/test_leader_clib_pipeline.py": "0bf3316415bf0993ea4974a4f3d0e49b5ce7e53de726f5d2be88bc9ce8cc304f",
+    "labs/e11e12/test_a241250087.py": "9d42414856fad0ec3270af4ed06b2ae8739fe78fac9bde4d2d1812ec4b48f474",
+    "labs/e11e12/a_handoff.py": "0a2ef525be9d92ad86dd780047ad76b0997060b7cd75cc35167313b7236b0b8c",
+    "labs/e11e12/clib_consumer.py": "3dd7098c104fb46f10805eb4b3c69b6a913cf28f5b43f5c1fa98318b080f08a6",
+    "labs/e11e12/a_verify.py": "14020340821f71605f168d2f237083b554543d886b000d705ba599219447d7be",
+    "labs/e11e12/prepare_member1.py": "f885bfa96d0bd6e75a78ea3edea929e9981ac08c49e92a5b98684d6b7a6482b3",
+    "labs/e11e12/test_member1_a_handoff.py": "41a53a74796de5c4e1dcb1b83cfe0ae227e813f04e41e80607c2f5d3f83dd751",
+    "labs/e11e12/image_worker.py": "134f8e17b0e2f18bc8353627f0e924b3d6eb13ab8b957b0686797fa148af12aa",
+    "labs/e11e12/clib_e12.py": "342646568ec8a6f30493fb5c95ed0a94fd769ce34e72c2d6b174026557672da1",
+    "labs/e11e12/test_member1_e11.py": "3e94bb6d0fe9839261f4c151507d05bdee6b63052fb801f215a5ef54bb64ef40",
+    "labs/e11e12/environment/tests/e7/test_e7_a_gate.py": "8a86c9467cebcc178de75c2ba8d76da6059fda54cab8264830141cf64e5bc76d",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/__init__.py": "3e7097b3bd96f87c4c6962afa8a4cb3a8c3be1b4df775b57828ebd48a9a9d05c",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/smoke.py": "782d355fbf9013825778dff771d18eac5e84b558b6eee73966608755da288d08",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/cli.py": "6c3663b1f39bf7ecfccebdc82a6235b317e71a6d1c1ce2aa9a9c8ac3e56114d9",
+    "labs/e11e12/environment/services/buildchecker/buildchecker/fullcheck.py": "7dea4882b40c4dbd99b9a96b753a68e73b7915877da63490f884f34193b0909b",
+    "labs/e11e12/environment/services/buildchecker/tests/test_cli.py": "c9c1912e463f6b5e7496f802cb40f9b0e67ddec1fac4ba5651950088ffa0bffb",
+    "labs/e11e12/environment/services/buildchecker/tests/test_fullcheck.py": "c143d2f7ab2608284a3f5a575f593a0f66531f668c8271590d37a799ead46bac",
+    "labs/e11e12/environment/scripts/run_e7_a_gate.py": "f18b2e60a8bf8f1eba0a957db9ec3a288e73bfbd956a782fe75223b0e340d455",
+    "labs/e11e12/environment/scripts/doctor.py": "f2f545e66581cf4b860122941940a60d14daa9eccc628bdf58ad471ff406af47",
+    "labs/e11e12/environment/scripts/lab_cloud.py": "7b18458810390a9ec267c071e99c117b806eb9d80d2c7f519f310ecc127fd4d1",
+    "labs/e11e12/environment/scripts/verify_e6_evidence.py": "8583f3e077e5b1bfad399bee6d44d82c0ed03c97368a1413d2d34dca9dcaf948",
+    "labs/e11e12/environment/scripts/secret_scan.py": "e3aefad5e87201d684841b931b8586a3d81d2930968bfa02867eff41cfcfbc65",
+    "labs/e11e12/a_vendor/__init__.py": "d316cb33d538c9fb2d985e55611820d18a8da3e4025ce064be4561e5c18ca7ce",
+    "labs/e11e12/a_vendor/a_clib.py": "8446942f35029845fabe8700f6ca1bf2935533a3160fa8307cd30485da41b689",
+    "labs/e11e12/a_vendor/fullcheck.py": "7dea4882b40c4dbd99b9a96b753a68e73b7915877da63490f884f34193b0909b",
+    "labs/e11e12/vendor/draft/__init__.py": "7c9b461c79148f28c89cc35ada2b7a07d1243fc16c1fe9d6809da3eac0449900",
+    "labs/e11e12/vendor/draft/cli.py": "5d7389655c01143a8428ba0a093ca1f0ad206ba34ea72e6f870df72eb5f92308",
+    "labs/e11e12/vendor/draft/autobuild.py": "46afe8c9016f78f217372e6cdfef70ed495f9577677806ee87712e49160ff6fd"
+  },
+  "api_job_id": "job-3f7cfe12c47741e08777ad83ec186a56",
+  "api_trace_id": "trace-9978526f95374f9da409c94f2e107844",
+  "api_checks": 86,
+  "shared_api_retained": true,
+  "temporary_final_api_stopped": true,
+  "low_memory_default_doctor": "expected failure, threshold not changed",
+  "known_harness_failure": "a-live-clean-recheck.log reused output path; rerun a-runtime passed; production unchanged"
+}
