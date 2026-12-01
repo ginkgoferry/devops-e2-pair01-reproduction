@@ -52,6 +52,17 @@ def request(url, payload):
     return result
 
 
+def outcome(result):
+    """A completed RPC can carry a rejected build or patch verdict."""
+    payload = result.get('data', {})
+    if isinstance(payload, dict):
+        if payload.get('status') in ('FAILED', 'TIMED_OUT'):
+            return payload['status'], 'DRAFT_'+payload['status']
+        if payload.get('accepted') is False:
+            return 'FAILED', 'REPAIR_REJECTED'
+    return result['status'], result.get('error_code')
+
+
 class Dispatch:
     def __init__(self, out):
         self.out = Path(out).resolve()
@@ -66,7 +77,8 @@ class Dispatch:
                   'request': wire(payload), 'status': 'RUNNING'}
         try:
             result = request(self.urls[role]+'/v1/run', wire(payload))
-            record.update(status='SUCCEEDED', response=result)
+            status, error_code = outcome(result)
+            record.update(status=status, rpc_status='SUCCEEDED', error_code=error_code, response=result)
             return result
         except (ValueError, OSError) as error:
             record.update(status='FAILED', error_code=getattr(error, 'code', type(error).__name__), error=str(error))

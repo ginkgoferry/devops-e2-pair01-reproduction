@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT/'labs/e11e12'), str(ROOT/'labs/e13e14')]
 from image_runtime import ImageRuntime, immutable_image
 from pipeline import Failure
-from runtime_http import request, role_for
+from runtime_http import request, role_for, outcome
 
 ROLE = os.environ.get('E14_ROLE', '')
 RUNTIMES = {}
@@ -109,9 +109,10 @@ class Handler(BaseHTTPRequestHandler):
                 ids = json.loads((local(data['job_out'])/'identity.json').read_text())
             except (KeyError, TypeError, ValueError, OSError):
                 pass
+            status, error_code = outcome(result)
             print(json.dumps({'role': ROLE, 'stage': data.get('operation') if isinstance(data, dict) else None,
-                **ids, 'status': result['status'], 'elapsed_ms': round((time.monotonic()-started)*1000),
-                'error_code': result.get('error_code')}), flush=True)
+                **ids, 'status': status, 'rpc_status': result['status'],
+                'elapsed_ms': round((time.monotonic()-started)*1000), 'error_code': error_code}), flush=True)
 
 
 if __name__ == '__main__':
