@@ -1,149 +1,120 @@
-"""One HTTP boundary per E14 teaching capability, using the existing implementations."""
-import hashlib
+"""Role endpoints; only DRAFT may launch offline native workers."""
 import json
 import os
+from pathlib import Path
 import sys
 import time
-import traceback
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from pathlib import Path
 
-sys.path[:0] = ['/course/labs/e8e10', '/course/labs/e11e12/vendor', '/app']
-from lab import scan, patch, validate
-from draft.autobuild import auto_build
-from buildchecker.fullcheck import full_check
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT/'labs/e11e12'), str(ROOT/'labs/e13e14')]
+from image_runtime import ImageRuntime, immutable_image
+from pipeline import Failure
+from runtime_http import request, role_for
 
-ROOT = Path('/course').resolve()
-ROLE = os.environ['E14_ROLE']
+ROLE = os.environ.get('E14_ROLE', '')
+RUNTIMES = {}
 
 
 def local(value, area='work'):
-    path = Path(value).resolve()
-    allowed = ROOT / area
-    if not path.is_relative_to(allowed):
-        raise ValueError(f'Path must be inside {allowed}')
-    return path
+    if not isinstance(value, str):
+        raise Failure('INVALID_REQUEST', 'Expected path string')
+    p = Path(value).resolve()
+    allowed = ROOT/area
+    if p == allowed or not p.is_relative_to(allowed):
+        raise Failure('UNSAFE_RUNTIME_PATH', 'Path must be below '+str(allowed))
+    return p
 
 
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def save(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-
-
-def run(data):
-    project = local(data['project'])
-    out = local(data['out'])
-    if out.exists():
-        raise ValueError('Output already exists')
-    if ROLE == 'draft':
+def run(data, executor=False):
+    operation = data['operation']
+    job = local(data['job_out'])
+    if not (job/'identity.json').is_file():
+        raise Failure('INVALID_REQUEST', 'Prepared pipeline job required')
+    if operation == 'draft':
+        if ROLE != 'draft' or executor:
+            raise Failure('WRONG_ROLE', 'Only DRAFT builds candidate images')
+        project, out = local(data['project']), local(data['out'])
+        if not project.is_relative_to(job) or not out.is_relative_to(job):
+            raise Failure('UNSAFE_RUNTIME_PATH', 'DRAFT paths must belong to this job')
         candidate = local(data['candidate'], 'data')
-        result = auto_build(project, candidate, out, data.get('expected_output', '1'),
-                            timeout=float(data.get('build_timeout', 600)))
-        if result['status'] != 'SUCCEEDED':
-            raise ValueError('DRAFT_' + result['status'] + ': ' + str(result.get('error')))
-        return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'result.json')}
-    if ROLE == 'buildchecker':
-        result = full_check(project, out)
-        if result['status'] != 'SUCCEEDED':
-            raise ValueError('BUILDCHECKER_' + result['status'] + ': ' + str(result.get('error')))
-        return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'findings.json')}
-    if ROLE == 'echecker':
-        base = local(data['base'])
-        baseline_graph = local(data['baseline_graph'])
-        target_findings = local(data['target_findings'])
-        old = scan(base)
-        graph = json.loads(baseline_graph.read_text())
-        projected = {t: sorted({e['dependency'] for e in graph if e['target'] == t})
-                     for t in ('main.o', 'helper.o')}
-        if old['actual'] != projected:
-            raise ValueError('Baseline BuildChecker/GCC graph mismatch')
-        old['actual'] = projected
-        current = scan(project, old)
-        reference = json.loads(target_findings.read_text())
-        normalize = lambda fs: sorted((x['type'], x['target'], x['dependency']) for x in fs
-                                      if x['target'] in ('main.o', 'helper.o'))
-        if reference['status'] != 'SUCCEEDED' or normalize(current['findings']) != normalize(reference['findings']):
-            raise ValueError('Incremental/full findings mismatch')
-        out.mkdir(parents=True)
-        save(out / 'baseline-cache.json', old)
-        envelope = {'schema_version': 'e11e12-1', 'kind': 'incremental-check',
-                    'status': 'SUCCEEDED', 'commit': data['target_commit'],
-                    'job_id': data['job_id'], 'trace_id': data['trace_id'], 'data': current}
-        if current['commit'] != data['target_commit']:
-            raise ValueError('Target commit mismatch')
-        save(out / 'incremental-check.json', envelope)
-        return {'status': 'SUCCEEDED', 'report': str(out / 'incremental-check.json'),
-                'sha256': sha(out / 'incremental-check.json'), 'findings': current['findings']}
-    if ROLE == 'mdfixer':
-        report = local(data['report'])
-        if sha(report) != data['report_sha256']:
-            raise ValueError('Report transfer hash mismatch')
-        envelope = json.loads(report.read_text())
-        if (envelope['schema_version'], envelope['kind'], envelope['status'],
-            envelope['commit'], envelope['job_id'], envelope['trace_id']) != (
-                'e11e12-1', 'incremental-check', 'SUCCEEDED', data['target_commit'],
-                data['job_id'], data['trace_id']):
-            raise ValueError('Report identity mismatch')
-        out.mkdir(parents=True)
-        diff, edits = patch(project, envelope['data'])
-        if not diff:
-            raise ValueError('No missing dependency to repair')
-        candidate = out / 'candidate.patch'
-        candidate.write_text(diff, encoding='utf-8')
-        save(out / 'repair-plan.json', edits)
-        verdict = validate(project, candidate, out / 'validation')
-        if not verdict['accepted']:
-            raise ValueError('Patch rejected: ' + str(verdict))
-        return {'status': 'SUCCEEDED', 'patch': str(candidate),
-                'sha256': sha(candidate), 'validation': verdict}
-    raise ValueError('Unknown role')
+        from draft_adapter import build
+        result = build(project, candidate, out, data['expected_output'], data['build_timeout'])
+        return {'status': 'SUCCEEDED', 'data': result}
+    expected_role = role_for(operation, data.get('data', {}))
+    if (executor and ROLE != 'draft') or (not executor and expected_role != ROLE):
+        raise Failure('WRONG_ROLE', 'Operation sent to incorrect role')
+    image = immutable_image(data['image_id'])
+    draft = json.loads((job/'draft.json').read_text())
+    if draft.get('execution_image_id') != image or draft.get('status') != 'SUCCEEDED':
+        raise Failure('IMAGE_MISMATCH', 'Executor must use this job DRAFT result')
+    evidence = local(data['runtime'])
+    if not evidence.is_relative_to(job):
+        raise Failure('UNSAFE_RUNTIME_PATH', 'Runtime belongs to another job')
+    for field in ('project', 'out', 'old', 'patch'):
+        if field in data.get('data', {}):
+            if not local(data['data'][field]).is_relative_to(job):
+                raise Failure('UNSAFE_RUNTIME_PATH', 'Native input belongs to another job')
+    report = data.get('data', {}).get('report')
+    if isinstance(report, str) and not local(report).is_relative_to(job):
+        raise Failure('UNSAFE_RUNTIME_PATH', 'Report belongs to another job')
+    if ROLE != 'draft':
+        return request(os.environ.get('E14_EXECUTOR_URL', 'http://draft:8080')+'/v1/execute', data)
+    key = str(evidence)
+    if key not in RUNTIMES:
+        RUNTIMES[key] = ImageRuntime(image, evidence)
+        result = RUNTIMES[key].toolchain if operation == 'probe' else RUNTIMES[key].run(operation, data['data'])
+    else:
+        runtime = RUNTIMES[key]
+        if runtime.image_id != image:
+            raise Failure('IMAGE_MISMATCH', 'Runtime image cannot change within a job')
+        result = runtime.run(operation, data['data'])
+    return {'status': 'SUCCEEDED', 'data': result, 'execution_image_id': image}
 
 
 class Handler(BaseHTTPRequestHandler):
-    def reply(self, code, data):
-        body = (json.dumps(data, ensure_ascii=False) + '\n').encode()
+    def reply(self, code, obj):
+        raw = json.dumps(obj).encode()
         self.send_response(code)
         self.send_header('Content-Type', 'application/json')
-        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Content-Length', str(len(raw)))
         self.end_headers()
-        self.wfile.write(body)
+        self.wfile.write(raw)
 
     def do_GET(self):
-        if self.path == '/health':
-            self.reply(200, {'status': 'ok', 'role': ROLE})
-        else:
-            self.reply(404, {'error': 'NOT_FOUND'})
+        self.reply(200 if self.path == '/health' else 404,
+                   {'status': 'ok', 'role': ROLE} if self.path == '/health' else {'error': 'NOT_FOUND'})
 
     def do_POST(self):
-        if self.path != '/v1/run':
-            self.reply(404, {'error': 'NOT_FOUND'})
-            return
-        start = time.monotonic()
+        if self.path not in ('/v1/run', '/v1/execute'):
+            return self.reply(404, {'error': 'NOT_FOUND'})
+        started = time.monotonic()
         data = {}
+        result = {'status': 'FAILED'}
         try:
-            length = int(self.headers.get('Content-Length', '0'))
-            if length < 1 or length > 100000:
-                raise ValueError('Invalid request size')
-            data = json.loads(self.rfile.read(length))
-            result = run(data)
-            print(json.dumps({'role': ROLE, 'job_id': data.get('job_id'),
-                              'trace_id': data.get('trace_id'), 'status': 'SUCCEEDED',
-                              'elapsed_ms': round((time.monotonic()-start)*1000)}), flush=True)
+            size = int(self.headers.get('Content-Length', 0))
+            if not 0 < size <= 1024*1024:
+                raise Failure('INVALID_REQUEST', 'Invalid body length')
+            data = json.loads(self.rfile.read(size))
+            if not isinstance(data, dict):
+                raise Failure('INVALID_REQUEST', 'Object required')
+            result = run(data, self.path == '/v1/execute')
             self.reply(200, result)
-        except Exception as exc:
-            traceback.print_exc()
-            code = 'TIMEOUT' if 'TIMED_OUT' in str(exc) else type(exc).__name__.upper()
-            print(json.dumps({'role': ROLE, 'job_id': data.get('job_id'),
-                              'trace_id': data.get('trace_id'), 'status': 'FAILED',
-                              'error_code': code, 'elapsed_ms': round((time.monotonic()-start)*1000)}), flush=True)
-            self.reply(422, {'status': 'FAILED', 'role': ROLE, 'error_code': code, 'error': str(exc)})
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            result = {'status': 'FAILED', 'error_code': getattr(error, 'code', type(error).__name__), 'error': str(error)}
+            self.reply(422, result)
+        finally:
+            ids = {}
+            try:
+                ids = json.loads((local(data['job_out'])/'identity.json').read_text())
+            except (KeyError, TypeError, ValueError, OSError):
+                pass
+            print(json.dumps({'role': ROLE, 'stage': data.get('operation') if isinstance(data, dict) else None,
+                **ids, 'status': result['status'], 'elapsed_ms': round((time.monotonic()-started)*1000),
+                'error_code': result.get('error_code')}), flush=True)
 
 
 if __name__ == '__main__':
-    if ROLE not in {'draft', 'buildchecker', 'echecker', 'mdfixer'}:
+    if ROLE not in ('draft', 'buildchecker', 'echecker', 'mdfixer'):
         raise SystemExit('Invalid E14_ROLE')
     HTTPServer(('0.0.0.0', 8080), Handler).serve_forever()

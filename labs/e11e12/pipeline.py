@@ -69,7 +69,7 @@ def full(project, folder):
 def normalized(findings):
     return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in ('main.o','helper.o'))
 
-def execute(request, out, job_id=None):
+def execute(request, out, job_id=None, *, runtime_factory=None, draft_builder=None):
     job_id = job_id or 'job-'+uuid.uuid4().hex
     trace_id = 'trace-'+uuid.uuid4().hex
     if out.exists() and any(out.iterdir()):
@@ -78,6 +78,7 @@ def execute(request, out, job_id=None):
     result = {'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,'status':'RUNNING','stages':[]}
     runtime = None
     save(out/'request.json',request)
+    save(out/'identity.json',{'job_id':job_id,'trace_id':trace_id})
     def stage(name, commit, payload, files=()):
         envelope = {'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,'kind':name,
                     'commit':commit,'status':'SUCCEEDED','data':payload,
@@ -113,7 +114,8 @@ def execute(request, out, job_id=None):
         target_sha=take_snapshot(repo,request['target'],target,out/'logs')
         result.update(base_commit=base_sha,target_commit=target_sha)
         if mode in ('e11-b','e12'):
-            from draft_adapter import build
+            from draft_adapter import build as default_build
+            build = draft_builder or default_build
             candidate=Path(request['candidate']).resolve()
             context = clib_pipeline.build_context(target, request['broken_dockerfile'], out/'draft-context') if clib else target
             draft=build(context,candidate,out/'draft-build',request.get('expected_output','2.8.5' if clib else '1'),request.get('build_timeout',600))
@@ -121,12 +123,12 @@ def execute(request, out, job_id=None):
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
             from image_runtime import ImageRuntime
-            runtime = ImageRuntime(draft['attempts'][-1]['image_id'], out/'runtime')
+            runtime = (runtime_factory or ImageRuntime)(draft['attempts'][-1]['image_id'], out/'runtime')
             result['execution_image_id'] = runtime.image_id
             result['toolchain'] = runtime.toolchain
         elif clib and mode == 'e11-a':
             from image_runtime import ImageRuntime
-            runtime = ImageRuntime(request['execution_image_id'], out/'runtime')
+            runtime = (runtime_factory or ImageRuntime)(request['execution_image_id'], out/'runtime')
             result.update(execution_image_id=runtime.image_id, toolchain=runtime.toolchain)
         if mode in ('e11-a','e12'):
             if clib:
