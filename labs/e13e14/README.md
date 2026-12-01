@@ -27,3 +27,7 @@ python3 labs/e13e14/orchestrate.py --request data/integration-sample/e12.json --
 RPC角色调用复用原A检测和B修复；只有DRAFT可创建原生工作容器，工作容器使用本任务实际image_id且network=none。控制服务用独立Compose网络通信，端口只发布到127.0.0.1。各控制进程默认0.5CPU/256MiB；旧4GiB资源门槛不变，低配结果单列。
 
 结束前先保存config、ps、inspect与logs，再执行仅本项目的compose down；日志使用scan_runtime_logs.py单独扫描。E12共享API由另一项目管理，不随本项目停止。
+
+## 12月2日后续
+
+E12最终版本及成员1准备交付已整合；组长新增health回归和leader_service_fault.py。后者必须传入本人--project，只对当前ROOT的EChecker做停机恢复，保存长任务健康、原SHA和新job证据。完整122项测试和实测见组长后续整合记录，正式配对C1–C8及教师门禁保持待完成。

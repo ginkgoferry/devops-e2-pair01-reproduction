@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "isolated E12 fallback; shared API unchanged",
+  "cases": [
+    {
+      "source_commit": "e4fb741c312eb1f4bfef1b3295f8f3cd03c980aa",
+      "profile": "sample",
+      "job_id": "job-c083e64805424ae1ad5a07a6e21d322f",
+      "trace_id": "trace-19d37cce7b91407b92f7fa082cf9cb1d",
+      "image_id": "sha256:a5a5337fecd9d2aeac723a22cf18c17b161fa427d137b2616cab786df894f7a4"
+    },
+    {
+      "source_commit": "e4fb741c312eb1f4bfef1b3295f8f3cd03c980aa",
+      "profile": "clib",
+      "job_id": "job-947d4f5c589043d3b7cf36d3e09dad3e",
+      "trace_id": "trace-1a572d8411c747d898ade2693bcaa32c",
+      "image_id": "sha256:2df20bb94ba8a3b0ebe32b367e3df6d27a1df256436c2915def3656690cb658e"
+    }
+  ]
+}

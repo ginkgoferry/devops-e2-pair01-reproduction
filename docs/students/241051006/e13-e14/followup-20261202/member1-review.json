@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-02",
+  "member1_pr": 46,
+  "submitted_head": "2195197343ffbc1de15a5278d599013cae837ca8",
+  "measured_source": "5caf861de9c176e8cd002b403cb63ee5fa4ffb95",
+  "C5_result_sha256": "a23c10dcfbc699383ea417f0b6251e4f2a000b08c6a44d42280abfeb10bbb0f7",
+  "verified_public_tests": 13,
+  "C5_accepted": false,
+  "rollback": true,
+  "original_makefile_sha256": "413393d0156b83d4b5f6ded4e53dae2f86be0136e9f57ab0c3b839cc7f80e4ad",
+  "old_C5_baseline_scope": "E12 historical clib baseline, not A E13 signoff",
+  "review_conclusion": "Independent preparation may integrate; formal C1/current A project remains pending",
+  "integration_followup": "Unique C5 job/trace and original HEAD/209 tracked-file checks rerun by leader using current baseline",
+  "verified_source_files": {
+    "labs/e13e14/member1_c5.py": "e70c92162908b8dd53655d73f822b65dccf2f39b66a64ff763c4c016f4e3feae",
+    "labs/e13e14/tests/test_leader_transport.py": "ab5ea3a0f23be50dfbbb9e2d4a25beb5444d28fb29d1572e6da973fc504f64a4"
+  }
+}

@@ -248,5 +248,33 @@
     "labs/e13e14/orchestrate.py": "bf1be464a8f3b84d67ebcc901e18442e8ef33af20f624aff68ce5297bed5c81e",
     "labs/e13e14/compose.yaml": "30f134810d9b6597839c1cb98c773fefb101ab8b96e5da13cf0308f67c5dc358",
     "labs/e13e14/leader_checks.py": "abb43316c3a2e6a2b573c5e17a89a9f825fe0ce45a8a4e62e6cbac5a276698b1"
+  },
+  "latest_stage": "followup_20261202",
+  "followup_20261202": {
+    "runtime_source": "652969633848f73654d42b7a36862825183a152b",
+    "tests": {
+      "e8e10": 40,
+      "e11e12": 68,
+      "e13e14": 14
+    },
+    "total_tests": 122,
+    "proof": "followup-20261202/verification.json",
+    "review": "followup-20261202/member1-review.json",
+    "member1_submission_integrated": true,
+    "formal_gate": "PENDING",
+    "RC": "PENDING",
+    "health_issue": 48,
+    "source_and_ci_final_receipt": "server-access/preparation-evidence/e13-e14-followup-20261201/completion.json",
+    "raw_archive": {
+      "name": "e13-e14-followup-runtime-6529696-20261202.tar.gz",
+      "bytes": 48903456,
+      "sha256": "55c399ee06a34319a6b714b6e65c62c566b5a641cc6cf8c8ca3d760fdd08741b"
+    },
+    "remaining_external_inputs": [
+      "member2 E13 handoff/C2/C3/C6/C8/API",
+      "A E13 actual project/current report and separate operator confirmation",
+      "paired formal C1-C8 and teacher hidden tests",
+      "formal E13 gate and RC approval"
+    ]
   }
 }
