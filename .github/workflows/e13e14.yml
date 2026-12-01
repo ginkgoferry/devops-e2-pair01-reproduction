@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 labs/e11e12/environment/scripts/secret_scan.py . --history --images course-e11e12:999999999
+          python3 labs/e11e12/environment/scripts/secret_scan.py . --history --image course-e11e12:999999999
           python3 labs/e13e14/scan_runtime_logs.py work/ci-e13e14 work/ci-e14-sample
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
