@@ -51,7 +51,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 labs/e11e12/environment/scripts/secret_scan.py . --history --image course-e11e12:999999999
+          python3 - <<'PYSCAN'
+          import json, re, subprocess
+          from pathlib import Path
+          images={'course-e11e12:999999999'}
+          for path in Path('work/ci-e14-sample').rglob('result.json'):
+              value=json.loads(path.read_text()).get('execution_image_id')
+              if isinstance(value,str) and re.fullmatch(r'sha256:[0-9a-f]{64}',value):
+                  images.add(value)
+          Path('work/ci-e13e14/scanned-images.json').write_text(json.dumps(sorted(images),indent=2)+'\n')
+          for i,image in enumerate(sorted(images)):
+              with Path(f'work/ci-e13e14/image-scan-{i}.log').open('w') as output:
+                  subprocess.run(['python3','labs/e11e12/environment/scripts/secret_scan.py','.','--history','--image',image],stdout=output,stderr=subprocess.STDOUT,check=True)
+          PYSCAN
           python3 labs/e13e14/scan_runtime_logs.py work/ci-e13e14 work/ci-e14-sample
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
