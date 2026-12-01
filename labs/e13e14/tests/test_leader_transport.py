@@ -15,6 +15,12 @@ from pipeline import Failure
 
 
 class TransportTests(unittest.TestCase):
+    def test_stage_failure_is_not_logged_as_successful_rpc(self):
+        self.assertEqual(runtime_http.outcome({'status':'SUCCEEDED','data':{'status':'TIMED_OUT'}}),
+                         ('TIMED_OUT','DRAFT_TIMED_OUT'))
+        self.assertEqual(runtime_http.outcome({'status':'SUCCEEDED','data':{'accepted':False}}),
+                         ('FAILED','REPAIR_REJECTED'))
+
     def test_native_roles_cover_detection_incremental_and_repair(self):
         cases = [('full', {}, 'buildchecker'), ('scan', {}, 'echecker'),
                  ('a-clib-collect', {'old': '/course/work/cache.json'}, 'echecker'),
