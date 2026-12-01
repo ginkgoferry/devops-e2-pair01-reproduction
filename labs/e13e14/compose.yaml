@@ -54,6 +54,3 @@ services:
       E14_ROLE: mdfixer
     command: ["python3", "labs/e13e14/service.py"]
     ports: ["127.0.0.1:${E14_MDFIXER_PORT:-28084}:8080"]
-networks:
-  default:
-    internal: true

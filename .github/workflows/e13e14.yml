@@ -36,7 +36,7 @@ jobs:
           export E14_ROOT="$PWD" E14_IMAGE=course-e11e12:999999999 E14_UID="$(id -u)" E14_GID="$(id -g)" E14_DOCKER_GID="$(stat -c %g /var/run/docker.sock)"
           docker compose -f labs/e13e14/compose.yaml -p e14-ci config > work/ci-e13e14/compose-config.yaml
           docker compose -f labs/e13e14/compose.yaml -p e14-ci up -d --wait
-          python3 labs/e13e14/orchestrate.py --request data/integration-sample/e12.json --out work/ci-e14-sample
+          python3 labs/e13e14/leader_checks.py --request data/integration-sample/e12.json --scope sample --out work/ci-e14-sample
       - name: Capture service evidence before cleanup
         if: always()
         shell: bash
@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 labs/e11e12/environment/scripts/secret_scan.py . --history --images course-e11e12:999999999
+          python3 labs/e11e12/environment/scripts/secret_scan.py . --history --image course-e11e12:999999999
           python3 labs/e13e14/scan_runtime_logs.py work/ci-e13e14 work/ci-e14-sample
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
