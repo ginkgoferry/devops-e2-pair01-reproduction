@@ -1,0 +1,131 @@
+{
+  "execution_source_commit": "5fe5b9a1fa0146efc95941c1a16437bc60bee670",
+  "execution_agent": "Codex on member1 account; no A-group attendance asserted",
+  "server_root": "/home/s241250099/241250099/member1-e12-20261129",
+  "evidence_archive": "member1-e12-evidence-20261129.tar.gz",
+  "evidence_sha256": "84100aaff2be8cf40ae19983c3c89794d6b7912d57406fc9bd3145c3b406da6e",
+  "tests": {
+    "total": 47,
+    "passed": 47,
+    "log": "work/241250099/e12-tests-03.log"
+  },
+  "runs": [
+    {
+      "status": "SUCCEEDED",
+      "job_id": "job-319d6581b62d425da2c5523ef1e22aca",
+      "trace_id": "trace-26378a9dcceb4556b27799d0fa37eafb",
+      "base_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "target_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "execution_image_id": "sha256:98911af77d5f6600501c7fa40b11aeac05fa4685177db2b127de752e1955bbce",
+      "name": "e12-clib-c0-02",
+      "stages": [
+        "draft",
+        "full-check",
+        "incremental-check",
+        "repair",
+        "recheck"
+      ],
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "source_change": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "missing": 0,
+      "redundant": 8,
+      "executions": 7,
+      "same_image": true,
+      "all_exit_zero": true,
+      "all_removed": true,
+      "original_project_unchanged": true
+    },
+    {
+      "status": "SUCCEEDED",
+      "job_id": "job-5b3da1442f5f4e828ee59967063ad336",
+      "trace_id": "trace-4194473ead4844208873fe428ba0ede6",
+      "base_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "target_commit": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+      "execution_image_id": "sha256:601ab9f3e138e6a0f34f0d03219525b5d81c0fcc3fbde37dadaad310734670e3",
+      "name": "e12-clib-c0-c1-01",
+      "stages": [
+        "draft",
+        "full-check",
+        "incremental-check",
+        "repair",
+        "recheck"
+      ],
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "source_change": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "missing": 0,
+      "redundant": 8,
+      "executions": 7,
+      "same_image": true,
+      "all_exit_zero": true,
+      "all_removed": true,
+      "original_project_unchanged": true
+    },
+    {
+      "status": "SUCCEEDED",
+      "job_id": "job-18dd01576f884edb8f4a25ac21b571e1",
+      "trace_id": "trace-95937d2986e5491fb2f11e2eec8248c0",
+      "base_commit": "28bf2de6b89f699bcc7616bea9027fba3ee63d14",
+      "target_commit": "5c8faf23d1731bb561b87c705a180fbe76f8fdd1",
+      "execution_image_id": "sha256:81aa2622fbf08bd2f3e93eae760e663c4ba3fd6f724153433bf1a39118a2dc32",
+      "name": "e12-classroom-01",
+      "stages": [
+        "draft",
+        "full-check",
+        "incremental-check",
+        "repair",
+        "recheck"
+      ],
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "missing": 0,
+      "redundant": 1,
+      "executions": 8,
+      "same_image": true,
+      "all_exit_zero": true,
+      "all_removed": true,
+      "original_project_unchanged": null
+    }
+  ],
+  "http": {
+    "status": "SUCCEEDED",
+    "job_id": "job-2cf532271d7a403b9e99e6040e70c60e",
+    "trace_id": "trace-86767edb6fd54bc5b63f7ebaabbd4bad",
+    "execution_image_id": "sha256:61626c556a5e116f38a25abe21e47cf32e52db812a176c14901737fe8eb642ca",
+    "transport": "127.0.0.1:18099 -> SSH -> server 127.0.0.1:8099",
+    "completed_job_after_restart": "SUCCEEDED",
+    "request_count": 40,
+    "checks": [
+      "202 submit",
+      "same key same job",
+      "409 conflict",
+      "400 invalid",
+      "404 unknown/path escape",
+      "409 not ready",
+      "six files body/manifest/header SHA256 equal",
+      "completed job retained after restart"
+    ]
+  },
+  "limitations": [
+    "A original image archive absent; original reports verified offline, A detection modules rerun in each DRAFT image",
+    "No A-side operator or A-machine HTTP access performed in this session",
+    "Unfinished-job interruption/restart not independently rerun; existing contract tests retained",
+    "GitHub push and final head CI pending user-account delivery script"
+  ]
+}
