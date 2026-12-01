@@ -80,7 +80,8 @@ def main():
             bad=ROOT/'data'/('leader-fault-'+out.name)/'candidate.Dockerfile'
             bad.parent.mkdir(parents=True,exist_ok=False)
             # An actual failed Docker build, never an error-string oracle.
-            bad.write_text(text.splitlines()[0]+'\nRUN exit 42\n')
+            lines=text.splitlines()
+            bad.write_text(lines[0]+'\nRUN exit 42\n'+'\n'.join(lines[1:])+'\n')
             req['candidate']=str(bad)
         started=time.time();folder=out/name
         r=execute(req,folder)
