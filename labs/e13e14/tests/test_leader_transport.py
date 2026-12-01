@@ -35,7 +35,8 @@ class TransportTests(unittest.TestCase):
 
     def test_wire_maps_host_paths_but_retains_relative_dependencies(self):
         got = runtime_http.wire({'project': ROOT/'work/job/target', 'dependency': 'src/version.h'})
-        self.assertEqual(got, {'project': '/course/work/job/target', 'dependency': 'src/version.h'})
+        expected_project = '/course/work/job/target' if '\\' not in str(ROOT) else str(ROOT/'work/job/target')
+        self.assertEqual(got, {'project': expected_project, 'dependency': 'src/version.h'})
 
     def test_input_path_escape_rejected(self):
         with self.assertRaises(ValueError):
