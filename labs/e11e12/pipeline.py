@@ -181,13 +181,28 @@ def execute(request, out, job_id=None, *, runtime_factory=None, draft_builder=No
         else:
             # E11-B still consumes a fixed MD input, separately from A's live output.
             fixed=Path(request['fixed_report'])
-            envelope=(load_artifact(fixed,request['fixed_report_sha256']) if request.get('fixed_report_sha256')
-                      else json.loads(fixed.read_text(encoding='utf-8')))
+            expected_fixed_sha = request.get('fixed_report_sha256')
+            if not isinstance(expected_fixed_sha, str) or not re.fullmatch(r'[0-9a-f]{64}', expected_fixed_sha):
+                raise Failure('SCHEMA_MISMATCH', 'fixed_report_sha256 is required for E11-B')
+            envelope=load_artifact(fixed, expected_fixed_sha)
             check_envelope(envelope,target_sha,'fixed-md')
             current=envelope['data']
             if current.get('commit') != target_sha:
                 raise Failure('STALE_REPORT','Fixed report data commit mismatch')
+            source = envelope.get('source_report')
+            if not isinstance(source, dict) or not all(isinstance(source.get(k), str) and source[k]
+                                                       for k in ('job_id', 'trace_id', 'uri', 'sha256')):
+                raise Failure('SCHEMA_MISMATCH', 'A source_report identity is required')
+            if not re.fullmatch(r'[0-9a-f]{64}', source['sha256']):
+                raise Failure('SCHEMA_MISMATCH', 'A source report SHA256 is required')
+            upstream_image = envelope.get('execution_image_id') or current.get('execution_image_id')
+            if upstream_image is not None and upstream_image != runtime.image_id:
+                raise Failure('IMAGE_MISMATCH', 'B runtime must match A report execution_image_id')
             save(out/'fixed-md-input.json',envelope)
+            result['input_handoff']={'verified':True,'producer_job_id':source['job_id'],
+                'producer_trace_id':source['trace_id'],'source_report_sha256':source['sha256'],
+                'fixed_report_sha256':expected_fixed_sha,'target_commit':target_sha,
+                'consumer_job_id':job_id,'consumer_trace_id':trace_id}
             md_envelope=stage('fixed-md',target_sha,current,[out/'fixed-md-input.json'])
         if mode in ('e11-b','e12'):
             reference=result['stages'][-1]['artifact']
