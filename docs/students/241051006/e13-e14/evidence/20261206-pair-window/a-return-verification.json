@@ -1,0 +1,74 @@
+{
+  "record": "A组正式窗口回传核验与B侧本轮消费",
+  "date": "2026-12-06",
+  "operator_b": "241051006",
+  "a_package": {
+    "name": "E13_A组正式交叉测试回传包_241250087_20261206.zip",
+    "sha256sums_check": {
+      "ok": 30,
+      "bad": 0,
+      "missing": 0
+    },
+    "a_operator": "241250087",
+    "a_window": "2026-12-06 20:27:19–20:29:41 北京时间",
+    "a_mode": "EXCHANGE_FILES_AND_RUN_FOUR_SERVICES_ON_EACH_HOST",
+    "a_formal_signoff": "PENDING",
+    "zip_sha256": "78c854a03326d6a0c40ad6b49ef60a27c8279e6017eef103c967ce0649acb101",
+    "zip_bytes": 12836951
+  },
+  "image_archive": {
+    "name": "a-draft-0f4b24eb.tar",
+    "bytes": 194481664,
+    "sha256_local": "bd5daff370ee0449bc3fd7aa2e38dcc65307998e5addd48cbbd70ff88ae3b4ec",
+    "sha256_cloud": "bd5daff370ee0449bc3fd7aa2e38dcc65307998e5addd48cbbd70ff88ae3b4ec",
+    "declared_by_a": "bd5daff370ee0449bc3fd7aa2e38dcc65307998e5addd48cbbd70ff88ae3b4ec",
+    "docker_load_exit": 0,
+    "loaded_image_id": "sha256:0f4b24eb1435ef49f6a8a01a6afed25b60456342687c5241fb7ad0e4408deef6",
+    "inspect_id_matches": true
+  },
+  "a_report": {
+    "job_id": "job-5483903ab04a43518971188512922b59",
+    "trace_id": "trace-48529bba4fcc448685228ef89bbcabf8",
+    "incremental_check_sha256": "7ba7395fcb15e8db1f670fb943b5811f2551e2f1f923f3ac21070d65220d5b7f",
+    "fixed_md_sha256": "c40536550d70b30eed48ca3170e37bccdb26d27933af96ccbd5ad58bdb51d7dc",
+    "target_commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "a_result_status": "SUCCEEDED"
+  },
+  "b_consumption": {
+    "entry": "labs/e11e12/consumer.py",
+    "repo_head": "8258787386c07632039dae8ba65252bf388670e0",
+    "out": "work/e13-pair/C1-forward-02",
+    "cloud_root": "/home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206",
+    "kind": "b-consumption",
+    "status": "SUCCEEDED",
+    "job_id": "job-5483903ab04a43518971188512922b59",
+    "trace_id": "trace-48529bba4fcc448685228ef89bbcabf8",
+    "commit": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+    "input_sha256": "7ba7395fcb15e8db1f670fb943b5811f2551e2f1f923f3ac21070d65220d5b7f",
+    "execution_image_id": "sha256:0f4b24eb1435ef49f6a8a01a6afed25b60456342687c5241fb7ad0e4408deef6",
+    "accepted": true,
+    "checks": {
+      "patch_applies": true,
+      "build": true,
+      "test": true,
+      "source_change": true,
+      "header_change": true,
+      "no_missing": true
+    },
+    "final_findings_types": {
+      "REDUNDANT": 8,
+      "MISSING": 0
+    },
+    "consumer_exit": 0,
+    "original_repos_unchanged": {
+      "integration_head": "8258787386c07632039dae8ba65252bf388670e0",
+      "clib_head": "29b81162e796c6efa45d2ad42db8b191a04f771f"
+    },
+    "identity_matches_a": true
+  },
+  "pending": [
+    "双方正式签收 partner_confirmed",
+    "教师隐藏测试与E13门禁判定",
+    "E14候选与v0.9-rc（门禁后）"
+  ]
+}

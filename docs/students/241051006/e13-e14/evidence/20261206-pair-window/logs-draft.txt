@@ -1,0 +1,171 @@
+127.0.0.1 - - [06/Dec/2026 12:27:49] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:27:52] "GET /health HTTP/1.1" 200 -
+172.22.0.1 - - [06/Dec/2026 12:27:55] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:27:56] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:27:59] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:03] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:06] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:09] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:13] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:16] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:20] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:23] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:27] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:30] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:34] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:37] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:40] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:44] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:47] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:51] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:54] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:28:58] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:01] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:05] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:08] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:12] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:15] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:19] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:22] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:26] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:29] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:33] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:36] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:40] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:43] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:47] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:50] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:54] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:29:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:01] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:04] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:08] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:11] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:15] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:18] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:21] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:25] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:28] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:32] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:35] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:39] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:42] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:46] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:49] "GET /health HTTP/1.1" 200 -
+{"role": "draft", "stage": "draft", "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "trace_id": "trace-6bcab35372c245f0b28088a8ae1db86c", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 2641, "error_code": null}
+172.22.0.1 - - [06/Dec/2026 12:30:52] "POST /v1/run HTTP/1.1" 200 -
+{"role": "draft", "stage": "probe", "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "trace_id": "trace-6bcab35372c245f0b28088a8ae1db86c", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 1024, "error_code": null}
+172.22.0.1 - - [06/Dec/2026 12:30:53] "POST /v1/run HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:53] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:30:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:04] "GET /health HTTP/1.1" 200 -
+172.22.0.3 - - [06/Dec/2026 12:31:06] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "a-clib-collect", "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "trace_id": "trace-6bcab35372c245f0b28088a8ae1db86c", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 13780, "error_code": null}
+127.0.0.1 - - [06/Dec/2026 12:31:07] "GET /health HTTP/1.1" 200 -
+172.22.0.4 - - [06/Dec/2026 12:31:07] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "a-clib-collect", "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "trace_id": "trace-6bcab35372c245f0b28088a8ae1db86c", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 775, "error_code": null}
+127.0.0.1 - - [06/Dec/2026 12:31:11] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:14] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:18] "GET /health HTTP/1.1" 200 -
+172.22.0.3 - - [06/Dec/2026 12:31:21] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "a-clib-collect", "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "trace_id": "trace-6bcab35372c245f0b28088a8ae1db86c", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 13140, "error_code": null}
+127.0.0.1 - - [06/Dec/2026 12:31:21] "GET /health HTTP/1.1" 200 -
+172.22.0.5 - - [06/Dec/2026 12:31:21] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "clib-patch", "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "trace_id": "trace-6bcab35372c245f0b28088a8ae1db86c", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 760, "error_code": null}
+127.0.0.1 - - [06/Dec/2026 12:31:25] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:28] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:32] "GET /health HTTP/1.1" 200 -
+{"role": "draft", "stage": "clib-validate", "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "trace_id": "trace-6bcab35372c245f0b28088a8ae1db86c", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 12298, "error_code": null}
+172.22.0.5 - - [06/Dec/2026 12:31:34] "POST /v1/execute HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:35] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:39] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:42] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:46] "GET /health HTTP/1.1" 200 -
+172.22.0.3 - - [06/Dec/2026 12:31:47] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "a-clib-collect", "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "trace_id": "trace-6bcab35372c245f0b28088a8ae1db86c", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 13235, "error_code": null}
+127.0.0.1 - - [06/Dec/2026 12:31:49] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:53] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:31:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:04] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:07] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:11] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:14] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:18] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:21] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:25] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:28] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:32] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:35] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:39] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:42] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:46] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:49] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:53] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:32:56] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:03] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:07] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:10] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:14] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:17] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:21] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:24] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:28] "GET /health HTTP/1.1" 200 -
+172.22.0.1 - - [06/Dec/2026 12:33:31] "POST /v1/run HTTP/1.1" 200 -
+{"role": "draft", "stage": "draft", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 102797, "error_code": null}
+127.0.0.1 - - [06/Dec/2026 12:33:31] "GET /health HTTP/1.1" 200 -
+172.22.0.1 - - [06/Dec/2026 12:33:31] "POST /v1/run HTTP/1.1" 200 -
+{"role": "draft", "stage": "probe", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 931, "error_code": null}
+172.22.0.3 - - [06/Dec/2026 12:33:32] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "full", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 868, "error_code": null}
+172.22.0.4 - - [06/Dec/2026 12:33:33] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "scan", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 901, "error_code": null}
+172.22.0.4 - - [06/Dec/2026 12:33:34] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "scan", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 509, "error_code": null}
+{"role": "draft", "stage": "full", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 680, "error_code": null}
+172.22.0.3 - - [06/Dec/2026 12:33:34] "POST /v1/execute HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:35] "GET /health HTTP/1.1" 200 -
+{"role": "draft", "stage": "patch", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 741, "error_code": null}
+172.22.0.5 - - [06/Dec/2026 12:33:35] "POST /v1/execute HTTP/1.1" 200 -
+172.22.0.5 - - [06/Dec/2026 12:33:37] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "validate", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 1745, "error_code": null}
+172.22.0.3 - - [06/Dec/2026 12:33:38] "POST /v1/execute HTTP/1.1" 200 -
+{"role": "draft", "stage": "full", "job_id": "job-424395228dca42688c255a334df4f1af", "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 689, "error_code": null}
+172.22.0.1 - - [06/Dec/2026 12:33:38] "POST /v1/run HTTP/1.1" 200 -
+{"role": "draft", "stage": "draft", "job_id": "job-ac66386f354e4bc293bad88093e116f5", "trace_id": "trace-92d1f2bf33fd48ed94948bc871327ca7", "status": "TIMED_OUT", "rpc_status": "SUCCEEDED", "elapsed_ms": 46, "error_code": "DRAFT_TIMED_OUT"}
+127.0.0.1 - - [06/Dec/2026 12:33:38] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:42] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:45] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:49] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:52] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:56] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:33:59] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:03] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:06] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:10] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:13] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:17] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:20] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:24] "GET /health HTTP/1.1" 200 -
+{"role": "draft", "stage": "probe", "job_id": "job-0a6e21ab83944e779298f56a6d255658", "trace_id": "trace-dc7d3a6f69c34c2db30e738d1c28810d", "status": "SUCCEEDED", "rpc_status": "SUCCEEDED", "elapsed_ms": 731, "error_code": null}
+172.22.0.1 - - [06/Dec/2026 12:34:27] "POST /v1/run HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:27] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:31] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:34] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:38] "GET /health HTTP/1.1" 200 -
+{"role": "draft", "stage": "clib-validate", "job_id": "job-0a6e21ab83944e779298f56a6d255658", "trace_id": "trace-dc7d3a6f69c34c2db30e738d1c28810d", "status": "FAILED", "rpc_status": "SUCCEEDED", "elapsed_ms": 12721, "error_code": "REPAIR_REJECTED"}
+172.22.0.5 - - [06/Dec/2026 12:34:39] "POST /v1/execute HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:41] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:45] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:48] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:52] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:55] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:34:59] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:35:02] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:35:06] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:35:09] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:35:13] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:35:16] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 12:35:20] "GET /health HTTP/1.1" 200 -
