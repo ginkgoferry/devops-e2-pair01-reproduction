@@ -113,7 +113,7 @@
   },
   "integration_main": "8258787386c07632039dae8ba65252bf388670e0",
   "formal_window_20261206_evening": {
-    "status": "BOTH_SIDES_EXECUTED_FORMAL_SIGNOFF_PENDING",
+    "status": "BOTH_SIDES_EXECUTED_SIGNED_OFF_TEACHER_PENDING",
     "record": "交叉记录_20261206晚_正式窗口.md",
     "execution_base": "8258787386c07632039dae8ba65252bf388670e0（PR #52 合并后 main=634509347a90f4a0889ea2f25b64da3f0415a8f9）",
     "mode": "文件交接+各自本机运行；B 四服务 e14-241051006（28081–28084）",
@@ -144,11 +144,20 @@
       "evidence": "evidence/20261206-pair-window/a-return-verification.json 与 C1-forward-02-* 各件"
     },
     "remaining_external_inputs": [
-      "双方正式签收 partner_confirmed",
       "教师隐藏测试与 E13 门禁判定",
-      "E14 候选选定与 v0.9-rc（门禁后）"
+      "E14 候选选定与 v0.9-rc（门禁后）",
+      "A 侧签收书面凭据补归档"
     ]
   },
-  "partner_confirmed": false,
-  "teacher_hidden_tests": "PENDING"
+  "partner_confirmed": true,
+  "teacher_hidden_tests": "PENDING",
+  "signoff_20261206": {
+    "confirmed_at": "2026-12-06T21:30:08+08:00",
+    "b_operator": "241051006",
+    "b_basis": "本人会话明确同意签收",
+    "a_operator": "241250087",
+    "a_basis": "A 本人同意，经 B 组长 241051006 会话转达",
+    "a_written_credential": "PENDING_ARCHIVE（建议 A 回填签收表或发确认消息存档）",
+    "record": "正式签收记录_20261206.md"
+  }
 }
