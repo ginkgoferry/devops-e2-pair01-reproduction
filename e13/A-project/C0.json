@@ -1,0 +1,9 @@
+{
+  "mode": "e12",
+  "repo": "/course/data/a-e13-project-v2/repo",
+  "base": "9aad06b99284b6a9199bb8badd13bd5b47dc2772",
+  "target": "9aad06b99284b6a9199bb8badd13bd5b47dc2772",
+  "candidate": "/course/data/a-e13-project-v2/candidate.fast.Dockerfile",
+  "expected_output": "1",
+  "build_timeout": 600
+}
