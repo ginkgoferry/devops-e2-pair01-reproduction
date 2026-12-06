@@ -43,6 +43,26 @@
     "pair-log-scan.exit": "9fc9ff7605658b467caac0ef9ec81b2b27a27617ad74e8b3094934e234774a9f",
     "pair-log-scan.txt": "4be336132ff4559debb733d3e7f4120c02e16b64badfd447f2ec8427202602f2",
     "same-key-different-input.json": "230c6a6547e56594d5b00a0f425b000e66d177761d00da63337c0a6019a452a7",
-    "same-key-same-input.json": "da51aaac2e8a3df400570fd69075e8dd0f831926e7b0bcf9915083e4ce9b8dbe"
+    "same-key-same-input.json": "da51aaac2e8a3df400570fd69075e8dd0f831926e7b0bcf9915083e4ce9b8dbe",
+    "C1-forward-02-result.json": "d60dd23f921eedd5691bc1ffb0470e65cfbd06786f8d571046661cad85e8887e",
+    "C1-forward-02-envelope.json": "7ba7395fcb15e8db1f670fb943b5811f2551e2f1f923f3ac21070d65220d5b7f",
+    "C1-forward-02-validation.json": "2fd1a31f415f28cfc0b939b1e1d20e2733f51e0e79c8f7b38d4659e8bca418f5",
+    "C1-forward-02-findings.json": "26ee4a06fa608a81776d712027beafbc2d578e26c6e09a5e8f6534a59f0d79a6",
+    "C1-forward-02-target-findings.json": "5fbbd459998be6ae76b9dfbcb59d9b1879eea3846c553b20737e8993f5c2fef0",
+    "C1-forward-02-dynamic-recheck-findings.json": "a794e9912b32859b8a9d5dff549a8aa054f8fb36017a125bbd8694e75e24ac66",
+    "C1-forward-02-consume.json": "93d59c20eb4e3befd55ab10c3606382c270a2c061fde2001f4d3e0d18ae46743",
+    "C1-forward-02.exit": "b41d494f5777682d7f8efe5ac81fcabe3aa408d61a1cbaebb0a8d055666e1fae",
+    "C1-forward-02-chain.log": "fe9369d65f120b31d2229dafa6eeb6c3860686020e3514965820561793264253",
+    "run-c1-forward-02.sh": "db513a2ecb78a063168a1e50fc88b112b161952f0355969733dbd9a2a230a415",
+    "a-formal-incremental-check.sha256": "5334c18d284e9e36d8dc26eed2f6afc94c52036b1267aacd22483ddc85540fe2",
+    "a-formal-fixed-md.sha256": "a747bf8591f6b17351c7799d730520b9993aec46d1a86dd5ab2c9b17235f617f",
+    "a-return-verification.json": "6b0a5933809d5630d319968901e709079b4891ad0769e7f63bf1b1f6d45c06b0"
+  },
+  "a_return_20261206": {
+    "note": "A formal window return verified (30/30 hashes) + B round-2 full consumption C1-forward-02",
+    "verification": "a-return-verification.json",
+    "a_zip_sha256": "78c854a03326d6a0c40ad6b49ef60a27c8279e6017eef103c967ce0649acb101",
+    "a_image_tar_sha256": "bd5daff370ee0449bc3fd7aa2e38dcc65307998e5addd48cbbd70ff88ae3b4ec",
+    "b_consumption_out": "work/e13-pair/C1-forward-02 (server only)"
   }
 }
