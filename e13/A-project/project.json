@@ -1,0 +1,30 @@
+{
+  "provider": "241250087",
+  "source": "course fixture plus A-owned committed nested-header changes",
+  "course_repository": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction",
+  "C0": "9aad06b99284b6a9199bb8badd13bd5b47dc2772",
+  "C1": "f6f19e9e76aceeb8419cc9e7e036c6bb1cf1fd75",
+  "expected_output": "1; config.h VALUE=2 must produce2",
+  "configuration": "GCC -O0 explicit Make",
+  "expected_C1_MD": [
+    "config.h",
+    "include/a_feature.h",
+    "include/a_leaf.h"
+  ],
+  "expected_RD": [
+    "unused.h"
+  ],
+  "partner_confirmation": "PENDING",
+  "compose_project": "e14-a241250087",
+  "ports": [
+    58081,
+    58082,
+    58083,
+    58084
+  ],
+  "selected_candidate": "candidate.fast.Dockerfile",
+  "candidate_sha256": "7c14bac2d74e9752c585513062cbc3a875812ed169bd3f3c1f3a4532e294ca41",
+  "source_root": "e13/A-project",
+  "source_repository": "https://github.com/ginkgoferry/devops-e2-pair01-reproduction",
+  "status": "A_READY_PARTNER_CONFIRMATION_PENDING"
+}
