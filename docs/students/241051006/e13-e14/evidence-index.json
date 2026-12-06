@@ -276,5 +276,34 @@
       "paired formal C1-C8 and teacher hidden tests",
       "formal E13 gate and RC approval"
     ]
+  },
+  "ab_cross_20261206": {
+    "status": "B_CROSS_TECHNICAL_COMPLETE_FORMAL_SIGNOFF_PENDING",
+    "record": "交叉记录_20261206.md",
+    "evidence": "evidence/20261206-cross/index.json",
+    "integration_main": "8258787386c07632039dae8ba65252bf388670e0",
+    "cloud_root": "/home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206",
+    "forward_full_consumption": {
+      "job_id": "job-d759d85da3314cd49d6fd106cf256c74",
+      "status": "SUCCEEDED",
+      "accepted": true,
+      "execution_image_id": "sha256:580cd2ffdfccce9a4e66be59a280c8b2f89355a55a4585f3db6a3a5fd15de56e"
+    },
+    "reverse_detection": {
+      "C0": "job-59495a4e747e4d9f98c53f31200def69",
+      "C1": "job-dcf0f0562c7948f6a10a9458fd34c19e",
+      "A_reverse_consumption": "A_REVERSE_CONSUMPTION_PASS"
+    },
+    "raw_archive": {
+      "name": "forward-full-out.tar.gz",
+      "sha256": "95c80f8e3d566f9b79285a6366c3e5613f2491cd509cc0cc45d9e81aafcb6fe0",
+      "location": "server-access/preparation-evidence/e13-e14-ab-cross-20261206/ 与云机 work/ab-cross/"
+    },
+    "remaining_external_inputs": [
+      "双方正式签收 partner_confirmed",
+      "正式四服务窗口/端口",
+      "教师隐藏测试与 E13 门禁",
+      "E14 候选验收与 v0.9-rc"
+    ]
   }
 }

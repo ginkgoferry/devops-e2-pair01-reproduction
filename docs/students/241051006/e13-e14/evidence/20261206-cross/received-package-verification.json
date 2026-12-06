@@ -1,0 +1,54 @@
+{
+  "outer_files": 10,
+  "inner_files": 685,
+  "identity": {
+    "provider": "241051006",
+    "b_source_sha": "8258787386c07632039dae8ba65252bf388670e0",
+    "server": "117.78.5.76",
+    "jobs": {
+      "A-project-C0": {
+        "job_id": "job-59495a4e747e4d9f98c53f31200def69",
+        "trace_id": "trace-db1a14febcde429ca2b69babe5b0eba1",
+        "execution_image_id": "sha256:c0a6b863734525b2c1ea48a64a7d010c4d096ce9a555a699b2429fea64881a05"
+      },
+      "A-project-C1": {
+        "job_id": "job-dcf0f0562c7948f6a10a9458fd34c19e",
+        "trace_id": "trace-7cf9047608af4c34a2d6d2e7d5be6526",
+        "execution_image_id": "sha256:19f23ff0700a657dc2c236bff4a51ca4a6752e450f43ef90791acac511462f22"
+      }
+    },
+    "a_project": {
+      "C0": "9aad06b99284b6a9199bb8badd13bd5b47dc2772",
+      "C1": "f6f19e9e76aceeb8419cc9e7e036c6bb1cf1fd75",
+      "candidate_sha256": "7c14bac2d74e9752c585513062cbc3a875812ed169bd3f3c1f3a4532e294ca41"
+    },
+    "note": "B detection on A project; original evidence unmodified; A consumes with matching B DRAFT image tar"
+  },
+  "cases": {
+    "C0": {
+      "job": "job-59495a4e747e4d9f98c53f31200def69",
+      "trace": "trace-db1a14febcde429ca2b69babe5b0eba1",
+      "image": "sha256:c0a6b863734525b2c1ea48a64a7d010c4d096ce9a555a699b2429fea64881a05",
+      "target": "9aad06b99284b6a9199bb8badd13bd5b47dc2772",
+      "report_sha256": "7c8fa24399a44c386302978ba77098832a69a8d7ebaee7b830a9d680335843e5",
+      "artifacts": 248,
+      "missing": [
+        "config.h",
+        "include/a_feature.h"
+      ]
+    },
+    "C1": {
+      "job": "job-dcf0f0562c7948f6a10a9458fd34c19e",
+      "trace": "trace-7cf9047608af4c34a2d6d2e7d5be6526",
+      "image": "sha256:19f23ff0700a657dc2c236bff4a51ca4a6752e450f43ef90791acac511462f22",
+      "target": "f6f19e9e76aceeb8419cc9e7e036c6bb1cf1fd75",
+      "report_sha256": "1a743532f434050c641c702ef91ce9c73a7376e44885e0b4c3e8f25b0b2b2928",
+      "artifacts": 248,
+      "missing": [
+        "config.h",
+        "include/a_feature.h",
+        "include/a_leaf.h"
+      ]
+    }
+  }
+}

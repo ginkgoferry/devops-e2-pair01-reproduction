@@ -1,0 +1,23 @@
+[
+  {
+    "case": "C2-wrong-target",
+    "accepted": false,
+    "code": "STALE_REPORT",
+    "message": "Report belongs to another commit"
+  },
+  {
+    "case": "C3-payload-tamper",
+    "accepted": false,
+    "code": "ARTIFACT_HASH_MISMATCH",
+    "message": "artifact://job-7eca4b9ebf9a42cdaafe628280aec98f/incremental-report.json",
+    "original_sha256": "21e9900af9d080c1e16030ce9b41de55fbc6edf05865b4807492f567b55a82af",
+    "tampered_sha256": "89c683f108e4f84c4fbb47c79ffd0b2524047f42535e8ec33630d30300ced30f"
+  },
+  {
+    "case": "C3-data-mismatch-recomputed-sha",
+    "accepted": false,
+    "code": "ARTIFACT_HASH_MISMATCH",
+    "message": "Envelope data differs from transferred report",
+    "recomputed_envelope_sha256": "668134790926afe434f996435e4c40f89ab9e7c469de1a7c221af8a965d38381"
+  }
+]
