@@ -25,9 +25,15 @@ def read_json(path: Path) -> dict:
 
 
 def checked_artifact(run_dir: Path, item: dict, job_id: str) -> Path:
+    if not isinstance(item, dict):
+        raise ValueError("Artifact reference must be an object")
     prefix = f"artifact://{job_id}/"
-    uri = item["uri"]
-    if not isinstance(uri, str) or not uri.startswith(prefix):
+    uri = item.get("uri")
+    if not isinstance(uri, str) or not re.fullmatch(r"[0-9a-f]{64}", item.get("sha256", "")):
+        raise ValueError("Artifact URI and complete SHA256 are required")
+    if type(item.get("bytes")) is not int or item["bytes"] < 0:
+        raise ValueError("Artifact byte count must be a nonnegative integer")
+    if not uri.startswith(prefix):
         raise ValueError("Artifact belongs to another job")
     path = (run_dir / uri[len(prefix) :]).resolve()
     if not path.is_relative_to(run_dir.resolve()) or not path.is_file():
@@ -47,14 +53,19 @@ def make_handoff(result_path: Path, target_sha: str) -> dict:
     if result.get("target_commit") != target_sha:
         raise ValueError("A task belongs to another target commit")
     job_id, trace_id = result["job_id"], result["trace_id"]
+    if not isinstance(job_id, str) or not job_id or not isinstance(trace_id, str) or not trace_id:
+        raise ValueError("A job_id and trace_id are required")
     matches = [x for x in result["stages"] if x.get("name") == "incremental-check"]
     if len(matches) != 1:
         raise ValueError("Expected one incremental-check stage")
     stage_item = matches[0]["artifact"]
+    if not isinstance(stage_item, dict) or not re.fullmatch(r"[0-9a-f]{64}", stage_item.get("sha256", "")):
+        raise ValueError("A incremental-check report SHA256 is required")
     stage_path = checked_artifact(run_dir, stage_item, job_id)
     if stage_path != (run_dir / "incremental-check.json").resolve():
         raise ValueError("Unexpected stage artifact path")
     stage = read_json(stage_path)
+    data = stage.get("data")
     if (
         stage.get("schema_version") != "e11e12-1"
         or stage.get("kind") != "incremental-check"
@@ -62,17 +73,26 @@ def make_handoff(result_path: Path, target_sha: str) -> dict:
         or stage.get("commit") != target_sha
         or stage.get("job_id") != job_id
         or stage.get("trace_id") != trace_id
-        or stage.get("data", {}).get("commit") != target_sha
+        or not isinstance(data, dict)
+        or data.get("commit") != target_sha
     ):
         raise ValueError("Incremental report identity or target mismatch")
     for item in stage.get("artifacts", []):
         checked_artifact(run_dir, item, job_id)
-    return {
+    payload_refs = [item for item in stage.get("artifacts", [])
+                    if item.get("uri", "").rsplit("/", 1)[-1] == "incremental-report.json"]
+    if len(payload_refs) != 1:
+        raise ValueError("Expected exactly one original incremental-report.json artifact")
+    payload_path = checked_artifact(run_dir, payload_refs[0], job_id)
+    payload_data = read_json(payload_path)
+    if payload_data != data:
+        raise ValueError("Envelope detection data differs from original incremental report")
+    handoff = {
         "schema_version": "e11e12-1",
         "kind": "fixed-md",
         "status": "SUCCEEDED",
         "commit": target_sha,
-        "data": stage["data"],
+        "data": data,
         "source_report": {
             "job_id": job_id,
             "trace_id": trace_id,
@@ -80,6 +100,10 @@ def make_handoff(result_path: Path, target_sha: str) -> dict:
             "sha256": stage_item["sha256"],
         },
     }
+    image_id = stage.get("execution_image_id") or data.get("execution_image_id")
+    if image_id is not None:
+        handoff["execution_image_id"] = image_id
+    return handoff
 
 
 def main() -> None:
@@ -93,7 +117,10 @@ def main() -> None:
     report = make_handoff(args.a_result, args.target_sha)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("HANDOFF_READY", f"sha256={digest(args.out)}", f"source_job={report['source_report']['job_id']}")
+    report_sha = digest(args.out)
+    print("HANDOFF_READY", f"sha256={report_sha}", f"source_job={report['source_report']['job_id']}",
+          f"source_trace={report['source_report']['trace_id']}",
+          f"source_report_sha256={report['source_report']['sha256']}")
 
 
 if __name__ == "__main__":

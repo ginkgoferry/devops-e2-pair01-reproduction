@@ -1,0 +1,12 @@
+{
+  "status": "DOWNLOADED",
+  "producer_job_id": "job-2cbfdb9d7e394c6cbbb47027cde16f10",
+  "trace_id": "trace-5b9096ea47f04963a3756a6d30398075",
+  "target": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+  "report_sha256": "607a5f2d13a1bb602ac0761984c8f25d178729915e29c899c95cfddaeacb5fcf",
+  "execution_image_id": "sha256:3e37f6a69a3957e7e19515b6d741fac3667fef754115b8455c95ea7c9c50c590",
+  "source_url": "http://127.0.0.1:8080",
+  "producer_status": "SUCCEEDED",
+  "report_path": "incremental-check.json",
+  "payload_path": "incremental-report.json"
+}

@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 from pipeline import ROOT, save
 from lab import fixture,commit,scan
@@ -16,9 +17,16 @@ def main():
     candidate=broken.replace('FROM python:3.13-slim',pin).replace('RUN make app','RUN apt-get update && apt-get install -y --no-install-recommends build-essential git strace && rm -rf /var/lib/apt/lists/*\nRUN make app')
     (root/'candidate.Dockerfile').write_text(candidate,encoding='utf-8')
     fixed=scan(project)
-    save(root/'fixed-md.json',{'schema_version':'e11e12-1','kind':'fixed-md','status':'SUCCEEDED','commit':target,'data':fixed})
+    fixed_path=root/'fixed-md.json'
+    save(fixed_path,{'schema_version':'e11e12-1','kind':'fixed-md','status':'SUCCEEDED','commit':target,
+         'data':fixed,'source_report':{'job_id':'controlled-sample-a','trace_id':'controlled-sample-a',
+         'uri':'artifact://controlled-sample-a/incremental-check.json',
+         'sha256':hashlib.sha256(json.dumps(fixed,sort_keys=True).encode()).hexdigest()},
+         'source':'CONTROLLED_SAMPLE_NOT_A_GROUP_REPORT'})
     for mode in ('e11-a','e11-b','e12'):
-        save(root/(mode+'.json'),{'mode':mode,'repo':str(project),'base':base,'target':target,'candidate':str(root/'candidate.Dockerfile'),'fixed_report':str(root/'fixed-md.json'),'expected_output':'1','build_timeout':600})
+        request={'mode':mode,'repo':str(project),'base':base,'target':target,'candidate':str(root/'candidate.Dockerfile'),'fixed_report':str(fixed_path),'expected_output':'1','build_timeout':600}
+        if mode=='e11-b':request['fixed_report_sha256']=hashlib.sha256(fixed_path.read_bytes()).hexdigest()
+        save(root/(mode+'.json'),request)
     save(root/'dataset.json',{'source':'course-generated controlled C/Make project','base_commit':base,'target_commit':target,'candidate_source':'recorded dependency-install pattern adapted to the two-source-file project; leader explicitly added git/strace for same-image detection, no new model call','expected_output':'1','runtime_tools':['gcc','make','git','strace'],'purpose':'classroom baseline; replace request paths with your own project for real-data integration'})
     print(root)
 

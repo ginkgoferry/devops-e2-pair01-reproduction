@@ -44,6 +44,9 @@ class Store:
             if not isinstance(request[field],str) or not request[field].strip():raise ValueError(field+' must be a nonempty revision')
         if request['mode'] in ('e11-b','e12') and not request.get('candidate'):raise ValueError('candidate required')
         if request['mode']=='e11-b' and not request.get('fixed_report'):raise ValueError('fixed_report required')
+        if request['mode']=='e11-b' and (not isinstance(request.get('fixed_report_sha256'),str) or
+                not __import__('re').fullmatch(r'[0-9a-f]{64}',request['fixed_report_sha256'])):
+            raise ValueError('fixed_report_sha256 must be a complete lowercase SHA256')
         if request.get('profile')=='clib-e3-posix' and request['mode']=='e11-b' and not request.get('broken_dockerfile'):raise ValueError('broken_dockerfile required for clib')
         if not isinstance(request.get('expected_output','1'),str):raise ValueError('expected_output must be a string')
         timeout=request.get('build_timeout',600)

@@ -1,5 +1,6 @@
 """Leader integration boundaries: original history, dispatch and transactional failure."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -20,11 +21,13 @@ class LeaderClibPipelineTests(unittest.TestCase):
         self.broken=self.root/'broken';self.broken.write_text('FROM python:3.13-slim\n')
         self.fixed=self.root/'fixed.json'
         self.env={'schema_version':'e11e12-1','kind':'fixed-md','status':'SUCCEEDED','commit':C0,
+            'source_report':{'job_id':'sample-a-job','trace_id':'sample-a-trace','uri':'artifact://sample-a-job/incremental-check.json','sha256':'b'*64},
             'data':{'schema_version':'e8e10-1','profile':'clib-e3-posix','commit':C0,'findings':[
                 {'type':'MISSING','target':'clib-configure','dependency':'src/version.h'}]}}
         pipeline.save(self.fixed,self.env)
         self.req={'mode':'e11-b','profile':'clib-e3-posix','repo':str(self.repo),'base':C0,'target':C0,
-            'candidate':str(self.root/'candidate'),'broken_dockerfile':str(self.broken),'fixed_report':str(self.fixed)}
+            'candidate':str(self.root/'candidate'),'broken_dockerfile':str(self.broken),'fixed_report':str(self.fixed),
+            'fixed_report_sha256':hashlib.sha256(self.fixed.read_bytes()).hexdigest()}
 
     def test_clib_e12_cannot_substitute_b_target_recheck_for_a_detection(self):
         req=dict(self.req,mode='e12')
