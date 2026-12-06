@@ -1,0 +1,2 @@
+CONTAINER ID   NAME                         CPU %     MEM USAGE / LIMIT    MEM %     NET I/O           BLOCK I/O        PIDS
+4d43b8a776ec   e13-api-241250096-20261206   0.01%     132.7MiB / 1.73GiB   7.49%     60.8kB / 1.83MB   151MB / 29.1MB   24

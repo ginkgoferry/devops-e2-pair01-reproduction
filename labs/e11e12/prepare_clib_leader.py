@@ -25,8 +25,12 @@ def main():
     if data.get('commit')!=target:
         raise Failure('STALE_REPORT','The recorded clib repair fixture must be C0')
     (out/'recorded-b-input.json').write_bytes(raw)
-    save(out/'fixed-md.json',{'schema_version':'e11e12-1','kind':'fixed-md',
+    fixed_path=out/'fixed-md.json'
+    save(fixed_path,{'schema_version':'e11e12-1','kind':'fixed-md',
          'status':'SUCCEEDED','commit':target,'data':data,
+         'source_report':{'job_id':'recorded-b-input','trace_id':'recorded-b-input',
+         'uri':'artifact://recorded-b-input/incremental-check.json',
+         'sha256':hashlib.sha256(raw).hexdigest()},
          'source':'RECORDED_B_FIXED_INPUT_NOT_A_GROUP_REPORT'})
     broken='FROM python:3.13-slim\nWORKDIR /work\nCOPY . ./\nRUN make clib-configure\nCMD ["./clib-configure", "--version"]\n'
     (out/'Dockerfile.broken').write_text(broken)
@@ -36,7 +40,8 @@ def main():
     (out/'candidate.Dockerfile').write_text(candidate)
     request={'mode':'e11-b','profile':'clib-e3-posix','repo':str(out/'repo'),
         'base':target,'target':target,'candidate':str(out/'candidate.Dockerfile'),
-        'broken_dockerfile':str(out/'Dockerfile.broken'),'fixed_report':str(out/'fixed-md.json'),
+        'broken_dockerfile':str(out/'Dockerfile.broken'),'fixed_report':str(fixed_path),
+        'fixed_report_sha256':hashlib.sha256(fixed_path.read_bytes()).hexdigest(),
         'expected_output':'2.8.5','build_timeout':600}
     from clib_pipeline import check_request
     check_request(request)

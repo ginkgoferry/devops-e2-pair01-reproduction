@@ -1,0 +1,115 @@
+test_depfile_exception_is_opt_in_and_rejects_unrelated_outputs (test_a241250087.AContracts.test_depfile_exception_is_opt_in_and_rejects_unrelated_outputs) ... ok
+test_handoff_rejects_image_payload_commit_and_corruption (test_a241250087.AContracts.test_handoff_rejects_image_payload_commit_and_corruption) ... ok
+test_make_target_specific_assignment_is_not_a_dependency (test_a241250087.AContracts.test_make_target_specific_assignment_is_not_a_dependency) ... ok
+test_projection_retains_all_target_evidence_but_only_repairs_clib (test_a241250087.AContracts.test_projection_retains_all_target_evidence_but_only_repairs_clib) ... ok
+test_same_tree_reuses_without_dynamic_build (test_a241250087.AContracts.test_same_tree_reuses_without_dynamic_build) ... ok
+test_stale_and_wrong_kind_are_rejected (test_a241250087.AContracts.test_stale_and_wrong_kind_are_rejected) ... ok
+test_corruption_traversal_and_stale_payload_rejected_before_writes (test_a_export.ExportContract.test_corruption_traversal_and_stale_payload_rejected_before_writes) ... ok
+test_root_binding_preserves_payload_and_provenance_without_rewriting_source (test_a_export.ExportContract.test_root_binding_preserves_payload_and_provenance_without_rewriting_source) ... ok
+test_accept_current_report (test_contract.Contracts.test_accept_current_report) ... ok
+test_api_rejects_repo_outside_data (test_contract.Contracts.test_api_rejects_repo_outside_data) ... ok
+test_artifact_uses_relative_uri_and_content_hash (test_contract.Contracts.test_artifact_uses_relative_uri_and_content_hash) ... ok
+test_changed_artifact_is_rejected (test_contract.Contracts.test_changed_artifact_is_rejected) ... ok
+test_existing_evidence_not_overwritten (test_contract.Contracts.test_existing_evidence_not_overwritten) ... ok
+test_reject_failed_upstream (test_contract.Contracts.test_reject_failed_upstream) ... ok
+test_reject_old_commit (test_contract.Contracts.test_reject_old_commit) ... ok
+test_reject_schema (test_contract.Contracts.test_reject_schema) ... ok
+test_reject_wrong_artifact_kind (test_contract.Contracts.test_reject_wrong_artifact_kind) ... ok
+test_same_key_same_request_same_job (test_contract.Contracts.test_same_key_same_request_same_job) ... ok
+test_a_source_and_b_runtime_image_are_both_bound (test_leader_a_integration.LeaderAIntegrationTests.test_a_source_and_b_runtime_image_are_both_bound) ... ok
+test_final_a_recheck_failure_restores_the_working_copy (test_leader_a_integration.LeaderAIntegrationTests.test_final_a_recheck_failure_restores_the_working_copy) ... ok
+test_five_stages_bind_actual_a_report_and_keep_unrepaired_targets_visible (test_leader_a_integration.LeaderAIntegrationTests.test_five_stages_bind_actual_a_report_and_keep_unrepaired_targets_visible) ... ok
+test_full_graph_comparison_rejects_difference_outside_repair_target (test_leader_a_integration.LeaderAIntegrationTests.test_full_graph_comparison_rejects_difference_outside_repair_target) ... ok
+test_host_preparation_emits_container_paths_without_host_directory_leakage (test_leader_a_integration.LeaderAIntegrationTests.test_host_preparation_emits_container_paths_without_host_directory_leakage) ... ok
+test_stale_a_current_report_stops_before_repair (test_leader_a_integration.LeaderAIntegrationTests.test_stale_a_current_report_stops_before_repair) ... ok
+test_standalone_clib_a_requires_an_immutable_execution_image (test_leader_a_integration.LeaderAIntegrationTests.test_standalone_clib_a_requires_an_immutable_execution_image) ... ok
+test_api_rejects_unknown_profile_and_outside_draft_overlay (test_leader_clib_pipeline.LeaderClibPipelineTests.test_api_rejects_unknown_profile_and_outside_draft_overlay) ... ok
+test_clib_e12_cannot_substitute_b_target_recheck_for_a_detection (test_leader_clib_pipeline.LeaderClibPipelineTests.test_clib_e12_cannot_substitute_b_target_recheck_for_a_detection) ... ok
+test_draft_overlay_does_not_modify_upstream_files_or_history (test_leader_clib_pipeline.LeaderClibPipelineTests.test_draft_overlay_does_not_modify_upstream_files_or_history) ... ok
+test_original_clib_commit_is_required_not_branch_name (test_leader_clib_pipeline.LeaderClibPipelineTests.test_original_clib_commit_is_required_not_branch_name) ... ok
+test_recheck_failure_restores_accepted_working_copy (test_leader_clib_pipeline.LeaderClibPipelineTests.test_recheck_failure_restores_accepted_working_copy) ... ok
+test_wrong_profile_or_stale_fixed_report_rejected_before_docker (test_leader_clib_pipeline.LeaderClibPipelineTests.test_wrong_profile_or_stale_fixed_report_rejected_before_docker) ... ok
+test_actual_container_image_mismatch_is_rejected_and_cleaned (test_leader_runtime.LeaderRuntimeContracts.test_actual_container_image_mismatch_is_rejected_and_cleaned) ... ok
+test_consumer_rejects_wrong_execution_image_before_output (test_leader_runtime.LeaderRuntimeContracts.test_consumer_rejects_wrong_execution_image_before_output) ... ok
+test_draft_failure_stops_before_downstream_runtime (test_leader_runtime.LeaderRuntimeContracts.test_draft_failure_stops_before_downstream_runtime) ... ok
+test_host_checkout_is_explicit_and_absolute (test_leader_runtime.LeaderRuntimeContracts.test_host_checkout_is_explicit_and_absolute) ... ok
+test_mutable_or_malformed_image_reference_is_rejected (test_leader_runtime.LeaderRuntimeContracts.test_mutable_or_malformed_image_reference_is_rejected) ... ok
+test_restart_reclaims_matching_owner_and_preserves_other_containers (test_leader_runtime.LeaderRuntimeContracts.test_restart_reclaims_matching_owner_and_preserves_other_containers) ... ok
+test_runtime_evidence_cannot_escape_work (test_leader_runtime.LeaderRuntimeContracts.test_runtime_evidence_cannot_escape_work) ... ok
+test_clib_e12_configuration_matches_live_a_adapter (test_member1_a_handoff.Member1AHandoff.test_clib_e12_configuration_matches_live_a_adapter) ... ok
+test_nested_report_is_bound_and_tampering_rejected (test_member1_a_handoff.Member1AHandoff.test_nested_report_is_bound_and_tampering_rejected) ... ok
+test_fixed_target_report_repairs_both_headers (test_member1_e11.Member1E11Mixed.test_fixed_target_report_repairs_both_headers) ... /tmp/tmp_ttpu_ob/inputs/request.json
+ok
+test_real_report_repairs_only_clone (test_member2.ConsumerTests.test_real_report_repairs_only_clone) ... ok
+test_reject_all_contract_faults_without_output_or_source_write (test_member2.ConsumerTests.test_reject_all_contract_faults_without_output_or_source_write) ... ok
+test_reject_cross_job_and_traversal (test_member2.ConsumerTests.test_reject_cross_job_and_traversal) ... ok
+test_reject_data_not_bound_to_transferred_bytes (test_member2.ConsumerTests.test_reject_data_not_bound_to_transferred_bytes) ... ok
+test_reject_tampered_artifact (test_member2.ConsumerTests.test_reject_tampered_artifact) ... ok
+test_reject_tampered_envelope (test_member2.ConsumerTests.test_reject_tampered_envelope) ... ok
+test_declared_image_cannot_silently_use_host_validation (test_member2.ContinuedConsumerTests.test_declared_image_cannot_silently_use_host_validation) ... ok
+test_reject_uri_query_fragment_and_double_slash (test_member2.ContinuedConsumerTests.test_reject_uri_query_fragment_and_double_slash) ... ok
+test_http_idempotency_conflict_and_not_ready (test_member2.HTTPTests.test_http_idempotency_conflict_and_not_ready) ... 127.0.0.1 - - [06/Dec/2026 03:12:28] "POST /v1/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [06/Dec/2026 03:12:28] "POST /v1/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [06/Dec/2026 03:12:28] "POST /v1/jobs HTTP/1.1" 409 -
+127.0.0.1 - - [06/Dec/2026 03:12:28] "GET /v1/jobs/job-479272082450475f98ea71fc2ea9888c/artifacts HTTP/1.1" 409 -
+ok
+test_malformed_requests_return_400_and_server_survives (test_member2.HTTPTests.test_malformed_requests_return_400_and_server_survives) ... 127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /health HTTP/1.1" 200 -
+ok
+test_manifest_download_hash_and_boundaries (test_member2.HTTPTests.test_manifest_download_hash_and_boundaries) ... 127.0.0.1 - - [06/Dec/2026 03:12:29] "POST /v1/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /v1/jobs/job-f122dee3ad7b422091eb3ca777aeb538/files/candidate.patch HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /v1/jobs/job-f122dee3ad7b422091eb3ca777aeb538/files/../state.json HTTP/1.1" 404 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /v1/jobs/job-f122dee3ad7b422091eb3ca777aeb538/files/%2e%2e/state.json HTTP/1.1" 404 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /v1/jobs/job-f122dee3ad7b422091eb3ca777aeb538/files/.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /v1/jobs/job-f122dee3ad7b422091eb3ca777aeb538/files/result.json HTTP/1.1" 404 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /v1/jobs/job-f122dee3ad7b422091eb3ca777aeb538/files/missing HTTP/1.1" 404 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /v1/jobs/job-f122dee3ad7b422091eb3ca777aeb538/files/candidate.patch HTTP/1.1" 409 -
+127.0.0.1 - - [06/Dec/2026 03:12:29] "GET /v1/jobs/job-unknown HTTP/1.1" 404 -
+ok
+test_restart_preserves_completed_and_marks_unfinished (test_member2.HTTPTests.test_restart_preserves_completed_and_marks_unfinished) ... 127.0.0.1 - - [06/Dec/2026 03:12:30] "POST /v1/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [06/Dec/2026 03:12:30] "POST /v1/jobs HTTP/1.1" 202 -
+ok
+test_download_nested_stage_and_sibling_payload_without_rewriting (test_member2_a_package.ArchivedHTTPDownloadTests.test_download_nested_stage_and_sibling_payload_without_rewriting) ... 127.0.0.1 - - [06/Dec/2026 03:12:31] "POST /v1/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [06/Dec/2026 03:12:31] "GET /v1/jobs/job-a25e1a41c6ce4d9bbd5a692edeb6df34/artifacts HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 03:12:31] "GET /v1/jobs/job-a25e1a41c6ce4d9bbd5a692edeb6df34/files/C0/incremental-check.json HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 03:12:31] "GET /v1/jobs/job-a25e1a41c6ce4d9bbd5a692edeb6df34/files/C0/incremental-report.json HTTP/1.1" 200 -
+{"status": "DOWNLOADED", "producer_job_id": "job-a25e1a41c6ce4d9bbd5a692edeb6df34", "trace_id": "trace-a", "target": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "report_sha256": "40a72fe0113843ddf2832e7877728d89ebc35bbbb7d7f4c30b352f5d983e599e", "execution_image_id": null, "source_url": "http://127.0.0.1:39847", "producer_status": "SUCCEEDED", "report_path": "C0/incremental-check.json", "payload_path": "C0/incremental-report.json"}
+ok
+test_duplicate_artifact_references_rejected (test_member2_a_package.ArchivedReportTests.test_duplicate_artifact_references_rejected) ... ok
+test_inner_image_mismatch_or_configuration_rejected_before_runtime (test_member2_a_package.ArchivedReportTests.test_inner_image_mismatch_or_configuration_rejected_before_runtime) ... ok
+test_original_version_subdirectory_bytes_and_uri_preserved (test_member2_a_package.ArchivedReportTests.test_original_version_subdirectory_bytes_and_uri_preserved) ... ok
+test_other_version_payload_cannot_bind_even_if_content_matches (test_member2_a_package.ArchivedReportTests.test_other_version_payload_cannot_bind_even_if_content_matches) ... ok
+test_tampered_archived_artifact_rejected (test_member2_a_package.ArchivedReportTests.test_tampered_archived_artifact_rejected) ... ok
+test_header_added_to_original_rule_without_recipe_or_rd_removal (test_member2_clib.ClibBAdapterTests.test_header_added_to_original_rule_without_recipe_or_rd_removal) ... ok
+test_no_missing_and_old_commit_do_not_generate_a_candidate (test_member2_clib.ClibBAdapterTests.test_no_missing_and_old_commit_do_not_generate_a_candidate) ... ok
+test_original_macro_repair_matches_reviewed_upstream_patch (test_member2_clib.ClibBAdapterTests.test_original_macro_repair_matches_reviewed_upstream_patch) ... ok
+test_unsafe_missing_or_unsupported_dependency_never_changes_sources (test_member2_clib.ClibBAdapterTests.test_unsafe_missing_or_unsupported_dependency_never_changes_sources) ... ok
+test_download_actual_http_envelope_and_all_references (test_member2_handoff.HandoffDownloadTests.test_download_actual_http_envelope_and_all_references) ... 127.0.0.1 - - [06/Dec/2026 03:12:31] "POST /v1/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [06/Dec/2026 03:12:31] "GET /v1/jobs/job-68896add9b3449b5822aa0ba8b4a04cf/artifacts HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 03:12:31] "GET /v1/jobs/job-68896add9b3449b5822aa0ba8b4a04cf/files/incremental-check.json HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 03:12:31] "GET /v1/jobs/job-68896add9b3449b5822aa0ba8b4a04cf/files/incremental-report.json HTTP/1.1" 200 -
+{"status": "DOWNLOADED", "producer_job_id": "job-68896add9b3449b5822aa0ba8b4a04cf", "trace_id": "trace-a", "target": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "report_sha256": "b8ab22035d7d6db5448a92dcf0f316b5ba6a1069736617f449b8778bcc55945d", "execution_image_id": null, "source_url": "http://127.0.0.1:38803", "producer_status": "SUCCEEDED", "report_path": "incremental-check.json", "payload_path": "incremental-report.json"}
+ok
+test_existing_output_preserved (test_member2_handoff.HandoffDownloadTests.test_existing_output_preserved) ... ok
+test_failed_producer_rejected_even_with_successful_stage (test_member2_handoff.HandoffDownloadTests.test_failed_producer_rejected_even_with_successful_stage) ... 127.0.0.1 - - [06/Dec/2026 03:12:32] "POST /v1/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [06/Dec/2026 03:12:32] "GET /v1/jobs/job-3e442bf67f664dbb8c2b5de5d3ed91ac/artifacts HTTP/1.1" 200 -
+ok
+test_reject_cross_job_traversal_and_invalid_hash_references (test_member2_handoff.HandoffDownloadTests.test_reject_cross_job_traversal_and_invalid_hash_references) ... ok
+test_reject_wrong_target_before_downloading_report (test_member2_handoff.HandoffDownloadTests.test_reject_wrong_target_before_downloading_report) ... 127.0.0.1 - - [06/Dec/2026 03:12:33] "POST /v1/jobs HTTP/1.1" 202 -
+127.0.0.1 - - [06/Dec/2026 03:12:33] "GET /v1/jobs/job-d58874e778844864a71ee931dd4953bf/artifacts HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 68 tests in 8.609s
+
+OK
