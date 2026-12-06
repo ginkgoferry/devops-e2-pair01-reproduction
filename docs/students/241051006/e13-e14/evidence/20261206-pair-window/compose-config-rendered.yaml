@@ -1,0 +1,221 @@
+name: e14-241051006
+services:
+  buildchecker:
+    cpus: 0.5
+    command:
+      - python3
+      - labs/e13e14/service.py
+    environment:
+      E11E12_HOST_ROOT: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+      E14_EXECUTOR_URL: http://draft:8080
+      E14_ROLE: buildchecker
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)
+      timeout: 3s
+      interval: 3s
+      retries: 10
+    image: course-e11e12:241051006
+    mem_limit: "268435456"
+    networks:
+      default: null
+    pids_limit: 128
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "28081"
+        protocol: tcp
+    pull_policy: never
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    user: 1000:1001
+    volumes:
+      - type: bind
+        source: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+        target: /course
+        bind:
+          create_host_path: true
+    working_dir: /course
+  draft:
+    cpus: 0.5
+    command:
+      - python3
+      - labs/e13e14/service.py
+    environment:
+      E11E12_HOST_ROOT: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+      E14_EXECUTOR_URL: http://draft:8080
+      E14_ROLE: draft
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+    group_add:
+      - "1000"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)
+      timeout: 3s
+      interval: 3s
+      retries: 10
+    image: course-e11e12:241051006
+    mem_limit: "268435456"
+    networks:
+      default: null
+    pids_limit: 128
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "28083"
+        protocol: tcp
+    pull_policy: never
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    user: 1000:1001
+    volumes:
+      - type: bind
+        source: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+        target: /course
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: true
+    working_dir: /course
+  echecker:
+    cpus: 0.5
+    command:
+      - python3
+      - labs/e13e14/service.py
+    environment:
+      E11E12_HOST_ROOT: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+      E14_EXECUTOR_URL: http://draft:8080
+      E14_ROLE: echecker
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)
+      timeout: 3s
+      interval: 3s
+      retries: 10
+    image: course-e11e12:241051006
+    mem_limit: "268435456"
+    networks:
+      default: null
+    pids_limit: 128
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "28082"
+        protocol: tcp
+    pull_policy: never
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    user: 1000:1001
+    volumes:
+      - type: bind
+        source: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+        target: /course
+        bind:
+          create_host_path: true
+    working_dir: /course
+  mdfixer:
+    cpus: 0.5
+    command:
+      - python3
+      - labs/e13e14/service.py
+    environment:
+      E11E12_HOST_ROOT: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+      E14_EXECUTOR_URL: http://draft:8080
+      E14_ROLE: mdfixer
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)
+      timeout: 3s
+      interval: 3s
+      retries: 10
+    image: course-e11e12:241051006
+    mem_limit: "268435456"
+    networks:
+      default: null
+    pids_limit: 128
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "28084"
+        protocol: tcp
+    pull_policy: never
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    user: 1000:1001
+    volumes:
+      - type: bind
+        source: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+        target: /course
+        bind:
+          create_host_path: true
+    working_dir: /course
+networks:
+  default:
+    name: e14-241051006_default
+x-common:
+  cpus: "0.5"
+  environment:
+    E11E12_HOST_ROOT: /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
+    E14_EXECUTOR_URL: http://draft:8080
+    HOME: /tmp
+    PYTHONDONTWRITEBYTECODE: "1"
+  healthcheck:
+    interval: 3s
+    retries: 10
+    test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)
+    timeout: 3s
+  image: course-e11e12:241051006
+  mem_limit: 256m
+  pids_limit: 128
+  pull_policy: never
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /tmp:rw,nosuid,size=64m
+  user: 1000:1001
+  volumes:
+    - /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo:/course
+  working_dir: /course

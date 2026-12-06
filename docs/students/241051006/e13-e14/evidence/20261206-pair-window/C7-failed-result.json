@@ -1,0 +1,24 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-0ddd1520dd7245c4a3f51856c88e7580",
+  "trace_id": "trace-65dabc20e924482d8612a45befc4fa15",
+  "status": "FAILED",
+  "stages": [],
+  "error": {
+    "code": "INVALID_REQUEST",
+    "message": "Use an original pinned clib full SHA for base"
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-0ddd1520dd7245c4a3f51856c88e7580/identity.json",
+      "sha256": "6f2777757317e3289f24bdb60b71be13209970effd1698d4296774e63550c8e2",
+      "bytes": 111
+    },
+    {
+      "uri": "artifact://job-0ddd1520dd7245c4a3f51856c88e7580/request.json",
+      "sha256": "62e9d801e6d7186cc907a3f973b17fe5a727cefbd774047084129e28277ba8ff",
+      "bytes": 579
+    }
+  ],
+  "deployment": "four HTTP roles; offline DRAFT-image workers launched only by DRAFT"
+}

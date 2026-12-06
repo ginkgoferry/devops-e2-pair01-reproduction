@@ -1,0 +1,16 @@
+{
+  "accepted": true,
+  "checks": {
+    "patch_applies": true,
+    "build": true,
+    "test": true,
+    "source_change": true,
+    "header_change": true,
+    "no_missing": true
+  },
+  "error": null,
+  "source_unchanged": false,
+  "rollback": false,
+  "profile": "clib-e3-posix",
+  "target": "clib-configure"
+}

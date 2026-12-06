@@ -1,0 +1,11 @@
+{
+  "http_status": 202,
+  "body": {
+    "schema_version": "e11e12-1",
+    "job_id": "job-59495a4e747e4d9f98c53f31200def69",
+    "status": "SUCCEEDED",
+    "idempotency_key": "ab-cross-a-project-c0-20261206",
+    "request_hash": "35cea6ecff75bd2aab9e9dbc6cdc790fe9cf672564cfde8ba3c5903a3ed7330e",
+    "trace_id": "trace-db1a14febcde429ca2b69babe5b0eba1"
+  }
+}

@@ -276,5 +276,107 @@
       "paired formal C1-C8 and teacher hidden tests",
       "formal E13 gate and RC approval"
     ]
+  },
+  "ab_cross_20261206": {
+    "status": "B_CROSS_TECHNICAL_COMPLETE_FORMAL_SIGNOFF_PENDING",
+    "record": "交叉记录_20261206.md",
+    "evidence": "evidence/20261206-cross/index.json",
+    "integration_main": "8258787386c07632039dae8ba65252bf388670e0",
+    "cloud_root": "/home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206",
+    "forward_full_consumption": {
+      "job_id": "job-d759d85da3314cd49d6fd106cf256c74",
+      "status": "SUCCEEDED",
+      "accepted": true,
+      "execution_image_id": "sha256:580cd2ffdfccce9a4e66be59a280c8b2f89355a55a4585f3db6a3a5fd15de56e"
+    },
+    "reverse_detection": {
+      "C0": "job-59495a4e747e4d9f98c53f31200def69",
+      "C1": "job-dcf0f0562c7948f6a10a9458fd34c19e",
+      "A_reverse_consumption": "A_REVERSE_CONSUMPTION_PASS"
+    },
+    "raw_archive": {
+      "name": "forward-full-out.tar.gz",
+      "sha256": "95c80f8e3d566f9b79285a6366c3e5613f2491cd509cc0cc45d9e81aafcb6fe0",
+      "location": "server-access/preparation-evidence/e13-e14-ab-cross-20261206/ 与云机 work/ab-cross/"
+    },
+    "remaining_external_inputs": [
+      "双方正式签收 partner_confirmed",
+      "A 侧今晚窗口执行记录回传",
+      "教师隐藏测试与 E13 门禁",
+      "E14 候选验收与 v0.9-rc"
+    ]
+  },
+  "pair_window_20261206_evening": {
+    "status": "BOTH_SIDES_EXECUTED_SIGNED_OFF_TEACHER_PENDING",
+    "record": "交叉记录_20261206晚_正式窗口.md",
+    "evidence": "evidence/20261206-pair-window/index.json",
+    "integration_main": "634509347a90f4a0889ea2f25b64da3f0415a8f9",
+    "mode": "文件交接+各自本机运行对方项目；B 四服务 e14-241051006 本机 HTTP（28081–28084）",
+    "cases": {
+      "C1": "SUCCEEDED accepted=true（A 当次报告 job-d759d85d… 完整消费重跑）",
+      "C2": "STALE_REPORT exit1",
+      "C3": "ARTIFACT_HASH_MISMATCH exit1（6b7da1ce…→f4ce341a…）",
+      "C4": "外层 DRAFT_FAILED 内层 TIMED_OUT，无残留构建客户端",
+      "C5": "PASSED accepted=false rollback=true，原 HEAD/209 文件不变",
+      "C6": "HIT_CODE=1 → CLEAN_CODE=0",
+      "C7": "失败 INVALID_REQUEST 与成功任务身份独立，4356 产物哈希核验 PASS",
+      "C8": "同键同输入 202 原 job-59495a4e…；不同输入 409 IDEMPOTENCY_CONFLICT"
+    },
+    "four_service_e12": {
+      "clib_C0": {
+        "job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce",
+        "status": "SUCCEEDED",
+        "artifacts": 4356,
+        "execution_image_id": "sha256:a4d6b9857ea641dd6bde0aefd7a76b8901020987544b244154ec08b68974a987"
+      },
+      "A_project_C0": {
+        "job_id": "job-424395228dca42688c255a334df4f1af",
+        "status": "SUCCEEDED",
+        "artifacts": 249,
+        "execution_image_id": "sha256:fc113f51cce6b00bbdffb5c5b4bcd5b6c2c5702d1dab8df9c7234cdd10d5d757"
+      }
+    },
+    "log_scan": {
+      "exit_code": 1,
+      "text_files": 7149,
+      "hits": 20,
+      "triage": "全部为上游 gumbo-parser/parser.c:1993 token 行误报，见 log-scan-triage.md"
+    },
+    "raw_archive": {
+      "name": "e13-pair-out.tar.gz",
+      "sha256": "2ca170f557607d9fc062f281c6d34c4791f9042cb5db56bf44d110bc62972957",
+      "location": "云机 ~/241051006/e13-e14-ab-cross-8258787-20261206/pair-window/（不入 Git）"
+    },
+    "remaining_external_inputs": [
+      "教师隐藏测试与 E13 门禁判定",
+      "E14 候选选定与 v0.9-rc（门禁后）",
+      "A 侧签收书面凭据补归档"
+    ],
+    "a_return_20261206": {
+      "status": "A_RETURN_VERIFIED_B_CONSUMED",
+      "verification": "evidence/20261206-pair-window/a-return-verification.json",
+      "a_zip_sha256": "78c854a03326d6a0c40ad6b49ef60a27c8279e6017eef103c967ce0649acb101",
+      "a_image_tar_sha256": "bd5daff370ee0449bc3fd7aa2e38dcc65307998e5addd48cbbd70ff88ae3b4ec",
+      "sha256sums_check": "30/30 OK",
+      "b_consumption": {
+        "out": "work/e13-pair/C1-forward-02",
+        "job_id": "job-5483903ab04a43518971188512922b59",
+        "trace_id": "trace-48529bba4fcc448685228ef89bbcabf8",
+        "report_sha256": "7ba7395fcb15e8db1f670fb943b5811f2551e2f1f923f3ac21070d65220d5b7f",
+        "execution_image_id": "sha256:0f4b24eb1435ef49f6a8a01a6afed25b60456342687c5241fb7ad0e4408deef6",
+        "status": "SUCCEEDED",
+        "accepted": true,
+        "consumer_exit": 0
+      }
+    },
+    "signoff_20261206": {
+      "confirmed_at": "2026-12-06T21:30:08+08:00",
+      "b_operator": "241051006",
+      "b_basis": "本人会话明确同意签收",
+      "a_operator": "241250087",
+      "a_basis": "A 本人同意，经 B 组长 241051006 会话转达",
+      "a_written_credential": "PENDING_ARCHIVE（建议 A 回填签收表或发确认消息存档）",
+      "record": "正式签收记录_20261206.md"
+    }
   }
 }

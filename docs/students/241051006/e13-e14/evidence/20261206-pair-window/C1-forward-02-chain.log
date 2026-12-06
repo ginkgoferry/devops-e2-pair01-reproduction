@@ -1,0 +1,12 @@
++ cd /home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
++ docker image inspect sha256:0f4b24eb1435ef49f6a8a01a6afed25b60456342687c5241fb7ad0e4408deef6 --format '{{.Id}}'
+sha256:0f4b24eb1435ef49f6a8a01a6afed25b60456342687c5241fb7ad0e4408deef6
++ cp -r ../pair-window/a-return-20261206/reports work/e13-pair/a-formal-reports-20261206
++ OUT=work/e13-pair/C1-forward-02
++ E11E12_HOST_ROOT=/home/s241051006/241051006/e13-e14-ab-cross-8258787-20261206/repo
++ python3 labs/e11e12/consumer.py --repo data/clib-integration/repo --target 29b81162e796c6efa45d2ad42db8b191a04f771f --report work/e13-pair/a-formal-reports-20261206/incremental-check.json --sha256 7ba7395fcb15e8db1f670fb943b5811f2551e2f1f923f3ac21070d65220d5b7f --bundle work/e13-pair/a-formal-reports-20261206 --profile clib-e3-posix --image-id sha256:0f4b24eb1435ef49f6a8a01a6afed25b60456342687c5241fb7ad0e4408deef6 --out work/e13-pair/C1-forward-02
++ echo CONSUMER_EXIT=0
++ tee work/e13-pair/C1-forward-02.exit
+CONSUMER_EXIT=0
++ echo CHAIN02_DONE
+CHAIN02_DONE

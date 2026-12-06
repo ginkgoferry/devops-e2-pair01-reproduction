@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-06",
+ "operator": "241051006",
+ "files": {
+  "A技术复核.json": {
+   "sha256": "7087fd52e45e0a936c810b7264700eea8e03148e9ef0747e3ca6ea86581abbd1",
+   "description": "A技术复核 cases C0/C1 accepted=true"
+  },
+  "a-receipt.json": {
+   "sha256": "7087fd52e45e0a936c810b7264700eea8e03148e9ef0747e3ca6ea86581abbd1",
+   "description": "A反向复验回执(A_REVERSE_CONSUMPTION_PASS)"
+  },
+  "forward-full-consume.json": {
+   "sha256": "2c92a7b858a608a7de5324c432719e06cd6e97d39b9bfbb689f8d7562d1ed5fb",
+   "description": "B完整正向消费A新当次报告(job-d759d85d) SUCCEEDED accepted=true"
+  },
+  "forward-full-image-inspect.txt": {
+   "sha256": "7ec7f9fec9240d3285718ac6a388706234b913f80f7f5ff4338ce1f9ea9d4f05",
+   "description": "A镜像load后inspect Id核验=580cd2ff"
+  },
+  "forward-image-mismatch-rejection.log": {
+   "sha256": "303ec2c823ec4985d3068e819e93c8e6d887cab4a083735b0b857da55fd5b9fd",
+   "description": "B自产镜像消费A报告被IMAGE_MISMATCH正确拒绝(负例)"
+  },
+  "forward-supp-verify-only.json": {
+   "sha256": "479462a8becb3745792fcebc71ed8d874a8fb154f40d8adf4568eb0925fb5d44",
+   "description": "B对A新当次报告verify-only VERIFIED"
+  },
+  "forward-verify-only.json": {
+   "sha256": "145dde2a999212633d0c4ab402c9a3d7d27c42eb9c427ddd6c2912393a887019",
+   "description": "B对A旧当次报告(job-7eca4b9e)verify-only VERIFIED(留档)"
+  },
+  "negative-results.json": {
+   "sha256": "5696525016e883a87ff5cb2910c5e98e8e6ab4ffb4f8339342a5aad2dad077e5",
+   "description": "C2/C3三负例按预期拒绝(STALE_REPORT/ARTIFACT_HASH_MISMATCH×2)"
+  },
+  "received-package-verification.json": {
+   "sha256": "c1fcd63a83d0b73b644e0455792553b83faa36388a6655ab9a3a70ad4bfdf47d",
+   "description": "A对B回传包外层10+内层685文件核验"
+  }
+ }
+}
