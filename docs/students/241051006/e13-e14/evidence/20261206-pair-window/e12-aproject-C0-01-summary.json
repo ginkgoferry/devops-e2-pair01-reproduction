@@ -1,0 +1,32 @@
+{
+  "status": "SUCCEEDED",
+  "job_id": "job-424395228dca42688c255a334df4f1af",
+  "trace_id": "trace-474884e1fc0a4d9a86c06c3f4b0355c6",
+  "base_commit": "9aad06b99284b6a9199bb8badd13bd5b47dc2772",
+  "target_commit": "9aad06b99284b6a9199bb8badd13bd5b47dc2772",
+  "execution_image_id": "sha256:fc113f51cce6b00bbdffb5c5b4bcd5b6c2c5702d1dab8df9c7234cdd10d5d757",
+  "deployment": "four HTTP roles; offline DRAFT-image workers launched only by DRAFT",
+  "stages": [
+    {
+      "name": "draft",
+      "artifact_sha256": "f3aad9ec9ff5f5f5f4ad82caa1ae8af42778e86c5359bc5ed80a3660e95eee5f"
+    },
+    {
+      "name": "full-check",
+      "artifact_sha256": "69a8eedc19686f2b0004230ed83d94500c732950e0c01971c92c54a530a427b2"
+    },
+    {
+      "name": "incremental-check",
+      "artifact_sha256": "3ebc8dbef2601b51ac4f43fc2208df4bb875c35381a9650b93548382075babfe"
+    },
+    {
+      "name": "repair",
+      "artifact_sha256": "80bd38ea01fbd1df821ed549dc9d2ed4beae48047bb8a93cd558611f99e955bd"
+    },
+    {
+      "name": "recheck",
+      "artifact_sha256": "c8d38a45ad9568cfbed0d37ae4c67bb72644a6d7d164426105ccf4de568c968d"
+    }
+  ],
+  "artifact_count": 249
+}

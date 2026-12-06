@@ -1,0 +1,5 @@
+NAME                           IMAGE                     COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+e14-241051006-buildchecker-1   course-e11e12:241051006   "python3 labs/e13e14…"   buildchecker   8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:28081->8080/tcp
+e14-241051006-draft-1          course-e11e12:241051006   "python3 labs/e13e14…"   draft          8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:28083->8080/tcp
+e14-241051006-echecker-1       course-e11e12:241051006   "python3 labs/e13e14…"   echecker       8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:28082->8080/tcp
+e14-241051006-mdfixer-1        course-e11e12:241051006   "python3 labs/e13e14…"   mdfixer        8 minutes ago   Up 8 minutes (healthy)   127.0.0.1:28084->8080/tcp

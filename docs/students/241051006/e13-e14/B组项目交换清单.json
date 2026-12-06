@@ -80,6 +80,15 @@
     "supersedes": "job-7eca4b9ebf9a42cdaafe628280aec98f (A 旧当次报告, 镜像 afccdb07…, verify-only VERIFIED 留档)"
   },
   "integration_main": "8258787386c07632039dae8ba65252bf388670e0",
+  "formal_window_20261206_evening": {
+    "status": "B_SIDE_EXECUTED_A_WAITING",
+    "record": "交叉记录_20261206晚_正式窗口.md",
+    "execution_base": "8258787386c07632039dae8ba65252bf388670e0（PR #52 合并后 main=634509347a90f4a0889ea2f25b64da3f0415a8f9）",
+    "mode": "文件交接+各自本机运行；B 四服务 e14-241051006（28081–28084）",
+    "B_side_C1_C8": "全部执行：C1 SUCCEEDED accepted=true；C2/C3 明确拒绝；C4 TIMED_OUT；C5 回滚 PASSED；C6 1→0；C7 隔离 PASS（4356 产物）；C8 202/409",
+    "four_service_e12": "clib C0 job-9a6d44b2… 与 A 项目 C0 job-424395228dca42688c255a334df4f1af 均五阶段 SUCCEEDED",
+    "raw_archive_sha256": "2ca170f557607d9fc062f281c6d34c4791f9042cb5db56bf44d110bc62972957"
+  },
   "partner_confirmed": false,
   "teacher_hidden_tests": "PENDING"
 }

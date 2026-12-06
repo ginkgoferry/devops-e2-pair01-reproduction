@@ -1,0 +1,21 @@
+FOUND work/e13-pair/C1-forward-01/final-full/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C1-forward-01/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C1-forward-01/validation/dynamic-recheck/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C1-forward-01/validation/sandbox/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C4-timeout-01/base-project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C4-timeout-01/draft-build/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C4-timeout-01/draft-context/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C4-timeout-01/target-project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C5-01/target-project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C5-01/validation/dynamic-recheck/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/C5-01/validation/sandbox/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/base-project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/baseline-a/full/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/draft-build/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/draft-context/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/final-full/full/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/target-a-reference/full/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/target-project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/validation/dynamic-recheck/project/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+FOUND work/e13-pair/e12-clib-C0-01/validation/sandbox/deps/gumbo-parser/parser.c:1993 secret assignment pars***
+runtime log scan: text_files=7149 hits=20 errors=0
