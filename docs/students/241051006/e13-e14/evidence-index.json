@@ -301,9 +301,41 @@
     },
     "remaining_external_inputs": [
       "双方正式签收 partner_confirmed",
-      "正式四服务窗口/端口",
+      "A 侧今晚窗口执行记录回传",
       "教师隐藏测试与 E13 门禁",
       "E14 候选验收与 v0.9-rc"
+    ]
+  },
+  "pair_window_20261206_evening": {
+    "status": "B_SIDE_FORMAL_WINDOW_EXECUTED_A_WAITING",
+    "record": "交叉记录_20261206晚_正式窗口.md",
+    "evidence": "evidence/20261206-pair-window/index.json",
+    "integration_main": "634509347a90f4a0889ea2f25b64da3f0415a8f9",
+    "mode": "文件交接+各自本机运行对方项目；B 四服务 e14-241051006 本机 HTTP（28081–28084）",
+    "cases": {
+      "C1": "SUCCEEDED accepted=true（A 当次报告 job-d759d85d… 完整消费重跑）",
+      "C2": "STALE_REPORT exit1",
+      "C3": "ARTIFACT_HASH_MISMATCH exit1（6b7da1ce…→f4ce341a…）",
+      "C4": "外层 DRAFT_FAILED 内层 TIMED_OUT，无残留构建客户端",
+      "C5": "PASSED accepted=false rollback=true，原 HEAD/209 文件不变",
+      "C6": "HIT_CODE=1 → CLEAN_CODE=0",
+      "C7": "失败 INVALID_REQUEST 与成功任务身份独立，4356 产物哈希核验 PASS",
+      "C8": "同键同输入 202 原 job-59495a4e…；不同输入 409 IDEMPOTENCY_CONFLICT"
+    },
+    "four_service_e12": {
+      "clib_C0": {"job_id": "job-9a6d44b2e4f54959bfec084ef6eb11ce", "status": "SUCCEEDED", "artifacts": 4356, "execution_image_id": "sha256:a4d6b9857ea641dd6bde0aefd7a76b8901020987544b244154ec08b68974a987"},
+      "A_project_C0": {"job_id": "job-424395228dca42688c255a334df4f1af", "status": "SUCCEEDED", "artifacts": 249, "execution_image_id": "sha256:fc113f51cce6b00bbdffb5c5b4bcd5b6c2c5702d1dab8df9c7234cdd10d5d757"}
+    },
+    "log_scan": {"exit_code": 1, "text_files": 7149, "hits": 20, "triage": "全部为上游 gumbo-parser/parser.c:1993 token 行误报，见 log-scan-triage.md"},
+    "raw_archive": {
+      "name": "e13-pair-out.tar.gz",
+      "sha256": "2ca170f557607d9fc062f281c6d34c4791f9042cb5db56bf44d110bc62972957",
+      "location": "云机 ~/241051006/e13-e14-ab-cross-8258787-20261206/pair-window/（不入 Git）"
+    },
+    "remaining_external_inputs": [
+      "A 侧今晚执行记录与结果目录回传",
+      "双方正式签收 partner_confirmed",
+      "教师隐藏测试与 E13 门禁判定"
     ]
   }
 }
