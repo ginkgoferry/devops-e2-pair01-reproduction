@@ -1,0 +1,662 @@
+{
+  "measured_source_sha": "cb888c1b03a4b1f2053d4b23b5ff95c13203f26e",
+  "job_id": "job-2cbfdb9d7e394c6cbbb47027cde16f10",
+  "trace_id": "trace-5b9096ea47f04963a3756a6d30398075",
+  "target": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e",
+  "image_id": "sha256:3e37f6a69a3957e7e19515b6d741fac3667fef754115b8455c95ea7c9c50c590",
+  "started_at": "2026-12-06T03:14:23+0000",
+  "negative_cases": [
+    {
+      "case": "C2-wrong-target",
+      "accepted": false,
+      "error_code": "STALE_REPORT",
+      "message": "Report belongs to another commit",
+      "cli_exit": 1
+    },
+    {
+      "case": "C3-payload-tamper",
+      "accepted": false,
+      "error_code": "ARTIFACT_HASH_MISMATCH",
+      "message": "artifact://job-2cbfdb9d7e394c6cbbb47027cde16f10/incremental-report.json",
+      "cli_exit": 1,
+      "original_sha256": "bb9ffe12a303c97951969ebcb494b28c2daa840076edc47254b00eb863687473",
+      "tampered_sha256": "f38c7e5923ff2d763fdd5bb4c4e1a86f44a03db80ed85d1770ef65a8d734a4fa",
+      "kept_original_reference": true
+    },
+    {
+      "case": "C3-data-mismatch",
+      "accepted": false,
+      "error_code": "ARTIFACT_HASH_MISMATCH",
+      "message": "Envelope data differs from transferred report",
+      "cli_exit": 1,
+      "envelope_sha256_recomputed": "2ac25834ca09050c031a624eaf0d9725735ba9c475e82fa234f7fa43ee722fc1",
+      "original_payload_sha256": "bb9ffe12a303c97951969ebcb494b28c2daa840076edc47254b00eb863687473"
+    }
+  ],
+  "independent_consume": {
+    "status": "SUCCEEDED",
+    "input_sha256": "607a5f2d13a1bb602ac0761984c8f25d178729915e29c899c95cfddaeacb5fcf",
+    "image_id": "sha256:3e37f6a69a3957e7e19515b6d741fac3667fef754115b8455c95ea7c9c50c590",
+    "validation": {
+      "accepted": true,
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "source_change": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "error": null,
+      "source_unchanged": false,
+      "rollback": false,
+      "profile": "clib-e3-posix",
+      "target": "clib-configure"
+    }
+  },
+  "original_source_unchanged": true,
+  "original_source_files": 235,
+  "C6": {
+    "injected_log_sha256": "659502d7d3a12dd0294b29bf68dc7d524c46a7e2a35eca4d5d14ee264bfe8d2c",
+    "hit_exit": 1,
+    "sanitized_hit": "FOUND /course/work/server/c6/injected.log:1 LLM/API Key sk-0***\nruntime log scan: text_files=1 hits=1 errors=0\n",
+    "secret_file_removed": true,
+    "clean_exit": 0,
+    "clean_output": "runtime log scan: text_files=1 hits=0 errors=0\n"
+  },
+  "C8": {
+    "persisted_jobs": 1,
+    "same_key_job": "job-2cbfdb9d7e394c6cbbb47027cde16f10",
+    "http_checks": [
+      {
+        "label": "health",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "submit",
+        "status": 202,
+        "expected": 202
+      },
+      {
+        "label": "same-key",
+        "status": 202,
+        "expected": 202
+      },
+      {
+        "label": "conflict",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "label": "invalid",
+        "status": 400,
+        "expected": 400
+      },
+      {
+        "label": "unknown",
+        "status": 404,
+        "expected": 404
+      },
+      {
+        "label": "not-ready",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "label": "poll-000",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-001",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-002",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-003",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-004",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-005",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-006",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-007",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-008",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-009",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-010",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-011",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-012",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-013",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-014",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-015",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-016",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-017",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-018",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-019",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-020",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-021",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-022",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-023",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-024",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-025",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-026",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-027",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-028",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-029",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-030",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-031",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-032",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-033",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-034",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-035",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-036",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-037",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-038",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-039",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-040",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-041",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-042",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-043",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-044",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-045",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-046",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-047",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-048",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-049",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-050",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-051",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-052",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-053",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-054",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-055",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-056",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-057",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-058",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-059",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-060",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-061",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-062",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-063",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-064",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-065",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-066",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-067",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-068",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-069",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "poll-070",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "artifacts",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "download-candidate.patch",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "download-incremental-check.json",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "download-incremental-report.json",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "download-repair.json",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "download-recheck.json",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "download-draft.json",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "download-full-check.json",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "download-target-full-findings.json",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "label": "traversal",
+        "status": 404,
+        "expected": 404
+      },
+      {
+        "label": "git-path",
+        "status": 404,
+        "expected": 404
+      },
+      {
+        "label": "missing-file",
+        "status": 404,
+        "expected": 404
+      }
+    ],
+    "draft_runs": 1
+  },
+  "artifacts_audited": 5275,
+  "recheck": {
+    "validation": {
+      "accepted": true,
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "source_change": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "error": null,
+      "source_unchanged": false,
+      "rollback": false,
+      "profile": "clib-e3-posix",
+      "target": "clib-configure"
+    },
+    "findings": [
+      {
+        "type": "REDUNDANT",
+        "target": "clib-configure",
+        "dependency": "src/clib-build.c",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1152,
+            "declaration": "clib-configure: src/clib-build.c src/clib-configure.c src/clib-init.c src/clib-install.c src/clib-search.c src/clib-uninstall.c src/clib-update.c src/clib-upgrade.c src/clib.c src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o deps/asprintf/asprintf.h deps/commander/commander.h deps/console-colors/console-colors.h deps/copy/copy.h deps/debug/debug.h deps/fs/fs.h deps/hash/hash.h deps/hash/khash.h deps/http-get/http-get.h deps/list/list.h deps/logger/logger.h deps/mkdirp/mkdirp.h deps/parse-repo/parse-repo.h deps/parson/parson.h deps/path-join/path-join.h deps/rimraf/rimraf.h deps/str-flatten/str-flatten.h deps/strdup/strdup.h deps/substr/substr.h deps/tempdir/tempdir.h deps/trim/trim.h src/common/clib-cache.h src/common/clib-package.h src/common/clib-settings.h src/version.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "clib-configure",
+        "dependency": "src/clib-init.c",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1152,
+            "declaration": "clib-configure: src/clib-build.c src/clib-configure.c src/clib-init.c src/clib-install.c src/clib-search.c src/clib-uninstall.c src/clib-update.c src/clib-upgrade.c src/clib.c src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o deps/asprintf/asprintf.h deps/commander/commander.h deps/console-colors/console-colors.h deps/copy/copy.h deps/debug/debug.h deps/fs/fs.h deps/hash/hash.h deps/hash/khash.h deps/http-get/http-get.h deps/list/list.h deps/logger/logger.h deps/mkdirp/mkdirp.h deps/parse-repo/parse-repo.h deps/parson/parson.h deps/path-join/path-join.h deps/rimraf/rimraf.h deps/str-flatten/str-flatten.h deps/strdup/strdup.h deps/substr/substr.h deps/tempdir/tempdir.h deps/trim/trim.h src/common/clib-cache.h src/common/clib-package.h src/common/clib-settings.h src/version.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "clib-configure",
+        "dependency": "src/clib-install.c",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1152,
+            "declaration": "clib-configure: src/clib-build.c src/clib-configure.c src/clib-init.c src/clib-install.c src/clib-search.c src/clib-uninstall.c src/clib-update.c src/clib-upgrade.c src/clib.c src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o deps/asprintf/asprintf.h deps/commander/commander.h deps/console-colors/console-colors.h deps/copy/copy.h deps/debug/debug.h deps/fs/fs.h deps/hash/hash.h deps/hash/khash.h deps/http-get/http-get.h deps/list/list.h deps/logger/logger.h deps/mkdirp/mkdirp.h deps/parse-repo/parse-repo.h deps/parson/parson.h deps/path-join/path-join.h deps/rimraf/rimraf.h deps/str-flatten/str-flatten.h deps/strdup/strdup.h deps/substr/substr.h deps/tempdir/tempdir.h deps/trim/trim.h src/common/clib-cache.h src/common/clib-package.h src/common/clib-settings.h src/version.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "clib-configure",
+        "dependency": "src/clib-search.c",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1152,
+            "declaration": "clib-configure: src/clib-build.c src/clib-configure.c src/clib-init.c src/clib-install.c src/clib-search.c src/clib-uninstall.c src/clib-update.c src/clib-upgrade.c src/clib.c src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o deps/asprintf/asprintf.h deps/commander/commander.h deps/console-colors/console-colors.h deps/copy/copy.h deps/debug/debug.h deps/fs/fs.h deps/hash/hash.h deps/hash/khash.h deps/http-get/http-get.h deps/list/list.h deps/logger/logger.h deps/mkdirp/mkdirp.h deps/parse-repo/parse-repo.h deps/parson/parson.h deps/path-join/path-join.h deps/rimraf/rimraf.h deps/str-flatten/str-flatten.h deps/strdup/strdup.h deps/substr/substr.h deps/tempdir/tempdir.h deps/trim/trim.h src/common/clib-cache.h src/common/clib-package.h src/common/clib-settings.h src/version.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "clib-configure",
+        "dependency": "src/clib-uninstall.c",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1152,
+            "declaration": "clib-configure: src/clib-build.c src/clib-configure.c src/clib-init.c src/clib-install.c src/clib-search.c src/clib-uninstall.c src/clib-update.c src/clib-upgrade.c src/clib.c src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o deps/asprintf/asprintf.h deps/commander/commander.h deps/console-colors/console-colors.h deps/copy/copy.h deps/debug/debug.h deps/fs/fs.h deps/hash/hash.h deps/hash/khash.h deps/http-get/http-get.h deps/list/list.h deps/logger/logger.h deps/mkdirp/mkdirp.h deps/parse-repo/parse-repo.h deps/parson/parson.h deps/path-join/path-join.h deps/rimraf/rimraf.h deps/str-flatten/str-flatten.h deps/strdup/strdup.h deps/substr/substr.h deps/tempdir/tempdir.h deps/trim/trim.h src/common/clib-cache.h src/common/clib-package.h src/common/clib-settings.h src/version.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "clib-configure",
+        "dependency": "src/clib-update.c",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1152,
+            "declaration": "clib-configure: src/clib-build.c src/clib-configure.c src/clib-init.c src/clib-install.c src/clib-search.c src/clib-uninstall.c src/clib-update.c src/clib-upgrade.c src/clib.c src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o deps/asprintf/asprintf.h deps/commander/commander.h deps/console-colors/console-colors.h deps/copy/copy.h deps/debug/debug.h deps/fs/fs.h deps/hash/hash.h deps/hash/khash.h deps/http-get/http-get.h deps/list/list.h deps/logger/logger.h deps/mkdirp/mkdirp.h deps/parse-repo/parse-repo.h deps/parson/parson.h deps/path-join/path-join.h deps/rimraf/rimraf.h deps/str-flatten/str-flatten.h deps/strdup/strdup.h deps/substr/substr.h deps/tempdir/tempdir.h deps/trim/trim.h src/common/clib-cache.h src/common/clib-package.h src/common/clib-settings.h src/version.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "clib-configure",
+        "dependency": "src/clib-upgrade.c",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1152,
+            "declaration": "clib-configure: src/clib-build.c src/clib-configure.c src/clib-init.c src/clib-install.c src/clib-search.c src/clib-uninstall.c src/clib-update.c src/clib-upgrade.c src/clib.c src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o deps/asprintf/asprintf.h deps/commander/commander.h deps/console-colors/console-colors.h deps/copy/copy.h deps/debug/debug.h deps/fs/fs.h deps/hash/hash.h deps/hash/khash.h deps/http-get/http-get.h deps/list/list.h deps/logger/logger.h deps/mkdirp/mkdirp.h deps/parse-repo/parse-repo.h deps/parson/parson.h deps/path-join/path-join.h deps/rimraf/rimraf.h deps/str-flatten/str-flatten.h deps/strdup/strdup.h deps/substr/substr.h deps/tempdir/tempdir.h deps/trim/trim.h src/common/clib-cache.h src/common/clib-package.h src/common/clib-settings.h src/version.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "clib-configure",
+        "dependency": "src/clib.c",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1152,
+            "declaration": "clib-configure: src/clib-build.c src/clib-configure.c src/clib-init.c src/clib-install.c src/clib-search.c src/clib-uninstall.c src/clib-update.c src/clib-upgrade.c src/clib.c src/common/clib-cache.c src/common/clib-package.c src/common/clib-release-info.c src/common/clib-settings.c src/common/clib-validate.c deps/asprintf/asprintf.o deps/case/case.o deps/commander/commander.o deps/console-colors/console-colors.o deps/copy/copy.o deps/debug/debug.o deps/fs/fs.o deps/gumbo-get-element-by-id/get-element-by-id.o deps/gumbo-get-elements-by-tag-name/get-elements-by-tag-name.o deps/gumbo-parser/attribute.o deps/gumbo-parser/char_ref.o deps/gumbo-parser/error.o deps/gumbo-parser/parser.o deps/gumbo-parser/string_buffer.o deps/gumbo-parser/string_piece.o deps/gumbo-parser/tag.o deps/gumbo-parser/tokenizer.o deps/gumbo-parser/utf8.o deps/gumbo-parser/util.o deps/gumbo-parser/vector.o deps/gumbo-text-content/gumbo-text-content.o deps/hash/hash.o deps/http-get/http-get.o deps/list/list.o deps/list/list_iterator.o deps/list/list_node.o deps/mkdirp/mkdirp.o deps/occurrences/occurrences.o deps/parse-repo/parse-repo.o deps/parson/parson.o deps/path-join/path-join.o deps/path-normalize/path-normalize.o deps/rimraf/rimraf.o deps/semver/semver.o deps/str-ends-with/str-ends-with.o deps/str-flatten/str-flatten.o deps/str-replace/str-replace.o deps/str-starts-with/str-starts-with.o deps/strdup/strdup.o deps/substr/substr.o deps/tempdir/tempdir.o deps/trim/trim.o deps/which/which.o deps/wiki-registry/wiki-registry.o deps/wildcardcmp/wildcardcmp.o deps/asprintf/asprintf.h deps/commander/commander.h deps/console-colors/console-colors.h deps/copy/copy.h deps/debug/debug.h deps/fs/fs.h deps/hash/hash.h deps/hash/khash.h deps/http-get/http-get.h deps/list/list.h deps/logger/logger.h deps/mkdirp/mkdirp.h deps/parse-repo/parse-repo.h deps/parson/parson.h deps/path-join/path-join.h deps/rimraf/rimraf.h deps/str-flatten/str-flatten.h deps/strdup/strdup.h deps/substr/substr.h deps/tempdir/tempdir.h deps/trim/trim.h src/common/clib-cache.h src/common/clib-package.h src/common/clib-settings.h src/version.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      }
+    ],
+    "other_target_missing": 138,
+    "recheck_scope": "clib-configure findings from A full clean build; all-target observations retained",
+    "patched_makefile_sha256": "40ede9bece57e6a094ab42f6a0d64646f819a5392f9c830b6ec3fd6c2cb69d3f"
+  },
+  "runtime_records": null,
+  "finished_at": "2026-12-06T03:14:42+0000"
+}

@@ -1,0 +1,7 @@
+inspiring_dijkstra Up 18 hours 127.0.0.1:8093->8080/tcp
+e13-241250099-mdfixer-1 Up 4 days (healthy) 127.0.0.1:38084->8080/tcp
+e13-241250099-draft-1 Up 4 days (healthy) 127.0.0.1:38083->8080/tcp
+e13-241250099-buildchecker-1 Up 4 days (healthy) 127.0.0.1:38081->8080/tcp
+e13-241250099-echecker-1 Up 4 days (healthy) 127.0.0.1:38082->8080/tcp
+e12-shared-api-241051006-20261130 Up 5 days 127.0.0.1:8081->8080/tcp
+sleepy_shockley Up 6 days 127.0.0.1:8099->8080/tcp

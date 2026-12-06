@@ -1,0 +1,471 @@
+{
+  "job_id": "job-2cbfdb9d7e394c6cbbb47027cde16f10",
+  "trace_id": "trace-5b9096ea47f04963a3756a6d30398075",
+  "status": "SUCCEEDED",
+  "checks": [
+    {
+      "label": "health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "submit",
+      "status": 202,
+      "expected": 202
+    },
+    {
+      "label": "same-key",
+      "status": 202,
+      "expected": 202
+    },
+    {
+      "label": "conflict",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "label": "invalid",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "label": "unknown",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "label": "not-ready",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "label": "poll-000",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-001",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-002",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-003",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-004",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-005",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-006",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-007",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-008",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-009",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-010",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-011",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-012",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-013",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-014",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-015",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-016",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-017",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-018",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-019",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-020",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-021",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-022",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-023",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-024",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-025",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-026",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-027",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-028",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-029",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-030",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-031",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-032",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-033",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-034",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-035",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-036",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-037",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-038",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-039",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-040",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-041",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-042",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-043",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-044",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-045",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-046",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-047",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-048",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-049",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-050",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-051",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-052",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-053",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-054",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-055",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-056",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-057",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-058",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-059",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-060",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-061",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-062",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-063",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-064",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-065",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-066",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-067",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-068",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-069",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "poll-070",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "artifacts",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "download-candidate.patch",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "download-incremental-check.json",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "download-incremental-report.json",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "download-repair.json",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "download-recheck.json",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "download-draft.json",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "download-full-check.json",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "download-target-full-findings.json",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "label": "traversal",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "label": "git-path",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "label": "missing-file",
+      "status": 404,
+      "expected": 404
+    }
+  ],
+  "input": {
+    "idempotency_key": "member2-http-clib",
+    "input": {
+      "mode": "e12",
+      "profile": "clib-e3-posix",
+      "repo": "/course/data/clib-a-integration/repo",
+      "candidate": "/course/data/clib-a-integration/candidate.Dockerfile",
+      "broken_dockerfile": "/course/data/clib-a-integration/Dockerfile.broken",
+      "expected_output": "2.8.5",
+      "build_timeout": 600,
+      "base": "29b81162e796c6efa45d2ad42db8b191a04f771f",
+      "target": "2e8f12fe76f21fb5f0fb09338f06743a17a7592e"
+    }
+  }
+}
