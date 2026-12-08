@@ -3,6 +3,7 @@ E7,服务27项和独立判定6项,PASS,work/gate-01/unit-tests/stdout.log; work/
 E7,重复三次和修复复检,PASS,work/gate-01/gate-result.json
 E7,构建失败多输出及超时清理,PASS,work/gate-01/results.csv; work/gate-01/timeout/cleanup.json
 CI,正常运行与artifact,PASS,work/ci-normal/; Actions 43375743626
-CI,A检查纳入main必需项,PENDING,MAIN_PROTECTION.md
-CI,失败PR被真实拒绝,PENDING,待管理员配置
-CI,同PR修复和最终合并,PENDING,待管理员配置后完成
+CI,A检查纳入main必需项,PASS,work/ci-rejection/main-protection.json
+CI,失败PR被真实拒绝,PASS,work/ci-rejection/merge-rejection.json; PR 33; Actions 43377546237
+CI,同PR修复和最终合并,PASS,work/ci-recovery/PR-merged.json; PR 33; Actions 43377884121
+CI,strict和独立管理员字段的详细核验,UNVERIFIED,当前协作者无权读取完整规则; 实际合并拦截已实证

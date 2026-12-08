@@ -2,6 +2,8 @@
 
 仓库管理员：GitHub 账号 `ginkgoferry`。当前协作者账号不能编辑保护规则。应修改已有规则，保留 B 组和 E8–E10 的必需检查。
 
+2026-11-13 已确认追加 A 组检查，另外两项保留。普通合并已在 PR #33 实际被 A 检查拦截，修复后同 PR 正常合并。快照与证据随包放在 `work/ci-rejection/` 和 `work/ci-recovery/`。当前账号不能读取详细规则中的 strict 等字段。
+
 1. 打开仓库 Settings → Branches → 编辑匹配 `main` 的保护规则。
 2. 在必需状态检查中**追加** `e7-a-quality-gate`，来源 GitHub Actions。首次正常运行 43375743626 已证实检查名和 App ID `15368`。
 3. 保留 `e7-b-quality-gate` 与 `e8e10-quality-gate`，以及其他现有规则。核对要求分支与 main 保持最新、通过 PR 合并、管理员也受规则约束。不要使用新的整份配置覆盖现有规则。
