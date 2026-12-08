@@ -1,11 +1,14 @@
-# A01 / B01：E2契约、E3测试基线与E4工程环境
+# A01 / B01：DevOps 课程集成仓库（E2—E14）
 
-本仓库保存E2接口设计、A/B两组E3测试基线及双方E4工程环境。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义契约，E3提供参考测试基线，E4建立可重复运行的服务骨架；这些成果不等于已实现完整自动工具。
+本仓库保存A/B两组的课程实验成果：E2接口契约、E3测试基线、E4工程环境、E5—E7复现与CI、E8—E10检测/修复实现、E11—E12五阶段流水线与真实项目接入、E13交叉测试与质量门禁、E14集成候选发布。A组负责 BuildChecker 和 EChecker，B组负责 DRAFT 和 MDFixer。E2只定义契约，E3提供参考测试基线，E4建立可重复运行的服务骨架；后续实验在此基础上实现并验证自动工具。期末验收统一从 [FINAL_INDEX.md](FINAL_INDEX.md) 进入。
 
 ## 从哪里开始
 
 | 目的 | 入口 |
 |---|---|
+| 期末报告、汇报与提交材料导航 | [FINAL_INDEX.md](FINAL_INDEX.md) |
+| 查看E13—E14交叉记录、门禁与候选发布 | [交叉记录](docs/students/241051006/e13-e14/交叉记录_20261206晚_正式窗口.md)、[候选发布说明](docs/students/241051006/e13-e14/候选发布说明.md)、[缺陷Issue与修复PR](docs/students/241051006/e13-e14/缺陷Issue与修复PR.md) |
+| 查看E10—E12最终验收 | [E10_E12_B_FINAL.md](E10_E12_B_FINAL.md)、[A组E10—E12](A_GROUP_E10_E12_SUBMISSION.md) |
 | 运行或检查A组E4环境 | [e4/A-buildchecker/README.md](e4/A-buildchecker/README.md) |
 | 查看A组E4交付范围 | [A_GROUP_E4_SUBMISSION.md](A_GROUP_E4_SUBMISSION.md) |
 | 查看A组241250102复跑与两轮对照 | [个人复跑报告](e4/A-buildchecker/MEMBER_241250102_VALIDATION.md)、[两轮记录](e4/A-buildchecker/RERUN_RECORD.md) |
@@ -68,7 +71,7 @@ python3 validate.py
 
 ## 可追溯记录
 
-- Private研究仓库：`https://github.com/ginkgoferry/devops-e2-pair01-reproduction`
+- 集成仓库（public，课程要求）：`https://github.com/ginkgoferry/devops-e2-pair01-reproduction`
 - B组初始提交：`6a4158e`
 - A组契约复核：PR #1
 - A组PR合并提交：`e1f8a08`
@@ -145,3 +148,26 @@ lab_ready
 ## B组E8—E9最终交付
 
 [验收与提交索引](E8_E9_B_SUBMISSION.md)、[最终状态](E8_E9_B_FINAL_STATE.json)。三人实现已整合；服务器30项测试、三风格补丁与原目录保护通过。E10正式验收后续。
+
+## E10—E12：五阶段流水线与真实项目
+
+课程代码位于 `labs/e8e10/`、`labs/e11e12/`，入口为 `run_e11e12.py`（build/prepare/run/serve/test）。B组完成draft→full-check→incremental-check→repair→recheck五阶段的CLI与HTTP实测、固定样例与真实clib项目接入，以及A组当次报告的独立消费。
+
+- B组最终验收：[E10_E12_B_FINAL.md](E10_E12_B_FINAL.md)；准备阶段版本与测试数量：[E10_E12_B_PREPARATION.md](E10_E12_B_PREPARATION.md)
+- A组交付：[A_GROUP_E10_E12_SUBMISSION.md](A_GROUP_E10_E12_SUBMISSION.md)
+- 个人报告与证据：`docs/students/*/e11-e12/`
+
+## E13—E14：交叉测试、质量门禁与候选发布
+
+课程代码位于 `labs/e13e14/`，模板位于 `labs/e13e14/templates/`。E13为A/B交叉测试与质量门禁，E14为集成候选发布。
+
+- B侧正式窗口交叉记录（C1—C8、四服务全链路、日志扫描、门禁状态）：[交叉记录_20261206晚_正式窗口.md](docs/students/241051006/e13-e14/交叉记录_20261206晚_正式窗口.md)
+- 候选发布说明（v0.9-rc 草稿、已知问题、Release Notes）：[候选发布说明.md](docs/students/241051006/e13-e14/候选发布说明.md)
+- 缺陷Issue与修复PR（#45/#48/#50）：[缺陷Issue与修复PR.md](docs/students/241051006/e13-e14/缺陷Issue与修复PR.md)
+- 双方签收：[正式签收记录_20261206.md](docs/students/241051006/e13-e14/正式签收记录_20261206.md)
+- A组交付：[A_GROUP_E13_E14_SUBMISSION.md](A_GROUP_E13_E14_SUBMISSION.md)
+- 状态：教师隐藏测试与E13门禁最终判定为PENDING（教师侧）；`v0.9-rc` 标签未创建。
+
+## 期末验收
+
+报告、汇报与提交材料的导航、报告7项章节的证据定位、阶段交付索引与待补清单见 [FINAL_INDEX.md](FINAL_INDEX.md)。
