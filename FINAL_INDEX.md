@@ -3,7 +3,7 @@
 本文件是期末验收的唯一入口：把《DevOps期末项目报告与汇报要求_2026秋》的三类材料与报告 7 项章节，映射到本仓库的实际文件、PR、Issue 与 CI 运行。历史阶段文档一律保留，不做删除式整理；被取代的文档在抬头注明去向。
 
 - 集成仓库：https://github.com/ginkgoferry/devops-e2-pair01-reproduction （public，课程要求，保持不变）
-- 撰写本索引时的 main：`bf6ba1ac178c448ba47656658ec8756a6d743035`（PR #56 合并，五项必需 CI 全绿）
+- 整理 PR 合并前的 main：`bf6ba1ac178c448ba47656658ec8756a6d743035`（PR #56 合并，五项必需 CI 全绿）；本文件合并后 main 以仓库实际 HEAD 为准
 - 仓库任何变更后，最终提交 ZIP 必须重建并重新自校验；ZIP 与其 `.sha256`、`.verification.json` 随交付件存放，不入库。
 
 ## 1. 三类提交材料
@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | 1 项目概述与完成目标 | README.md、BACKLOG.md、B_GROUP_ASSIGNMENT.md、各阶段 `*_SUBMISSION.md` | 须如实区分已完成/部分完成/未完成：教师隐藏测试、E13 门禁判定、v0.9-rc 均未完成 |
 | 2 系统设计与核心实现 | INTERFACE.md、task.schema.json、artifact.schema.json、contract-examples.json、ADR.md、labs/e11e12/、labs/e13e14/、docs/students/241051006/e13-e14/ADR.md | 架构图/模块关系图需新画（仓库内目前没有任何图） |
-| 3 DevOps 工程实践 | 版本管理与协作：PR #1–#56、Issue #45/#48/#50、CONTRIBUTIONS.md、B_GROUP_ASSIGNMENT.md；构建与依赖：e4/、e5/、e6/ 与对应 `*_SUBMISSION.md`；测试与质量保障：E3_SUBMISSION.md、E10_E12_B_FINAL.md、docs/students/241051006/e13-e14/followup-20261202/verification.json；持续集成与交付：.github/workflows/ 五项必需检查、docs/students/241051006/e13-e14/候选发布说明.md | 每环节按“方法—解决的问题—证据”写 |
+| 3 DevOps 工程实践 | 版本管理与协作：PR #1—#57（其中 #45/#48/#50 为 Issue）、CONTRIBUTIONS.md、B_GROUP_ASSIGNMENT.md；构建与依赖：e4/、e5/、e6/ 与对应 `*_SUBMISSION.md`；测试与质量保障：E3_SUBMISSION.md、E10_E12_B_FINAL.md、docs/students/241051006/e13-e14/followup-20261202/verification.json；持续集成与交付：.github/workflows/ 五项必需检查、docs/students/241051006/e13-e14/候选发布说明.md | 每环节按“方法—解决的问题—证据”写 |
 | 4 功能验证与项目结果 | docs/students/241051006/e13-e14/交叉记录_20261206晚_正式窗口.md（C1–C8 与四服务全链路）、候选发布说明.md、evidence-index.json、evidence/ | 代表性用例表（输入/预期/实际/环境）待从现有证据整理 |
 | 5 项目问题、迭代与反思 | Issue #45/#48/#50 与 PR #43/#44/#49；docs/students/241051006/e13-e14/缺陷Issue与修复PR.md；各阶段 ADR.md | 选 1–2 个真实问题写现象、定位、措施、验证 |
 | 6 团队分工与个人贡献 | B_GROUP_ASSIGNMENT.md、CONTRIBUTIONS.md、docs/students/*/个人报告.md | 成员贡献须本人确认，组长不代填 |
@@ -88,4 +88,4 @@ main 分支保护：strict + enforce_admins，五项必需检查（App ID 15368�
 
 - A 组书面签收凭据（正式签收记录_20261206.md 标注 PENDING_ARCHIVE）
 - A 组 `docs/students/241250087/e13-e14/` 无 AI_USAGE.md（A 组范围，B 不代填）
-- 课件门禁第 6 项要求“PR 经审查后合并”，而分支保护要求 0 approvals，PR #43/#44/#49/#56 均无同伴 review 记录；如实记录，不补造审查
+- 课件门禁第 6 项要求“PR 经审查后合并”，而分支保护要求 0 approvals，PR #43/#44/#49/#56/#57 均无同伴 review 记录；如实记录，不补造审查
