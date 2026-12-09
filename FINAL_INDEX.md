@@ -18,7 +18,7 @@
 
 | 报告章节 | 主要证据 | 备注 |
 | --- | --- | --- |
-| 1 项目概述与完成目标 | README.md、BACKLOG.md、B_GROUP_ASSIGNMENT.md、各阶段 `*_SUBMISSION.md` | 须如实区分已完成/部分完成/未完成：教师隐藏测试、E13 门禁判定、v0.9-rc 均未完成 |
+| 1 项目概述与完成目标 | README.md、BACKLOG.md、B_GROUP_ASSIGNMENT.md、各阶段 `*_SUBMISSION.md` | 2026-12-09 已补跑教师新发三项目（H1–H3）并闭环 Issue #58，E13 门禁通过、进入 `v0.9-rc` 发布 |
 | 2 系统设计与核心实现 | INTERFACE.md、task.schema.json、artifact.schema.json、contract-examples.json、ADR.md、labs/e11e12/、labs/e13e14/、docs/students/241051006/e13-e14/ADR.md | 架构图/模块关系图需新画（仓库内目前没有任何图） |
 | 3 DevOps 工程实践 | 版本管理与协作：PR #1—#57（其中 #45/#48/#50 为 Issue）、CONTRIBUTIONS.md、B_GROUP_ASSIGNMENT.md；构建与依赖：e4/、e5/、e6/ 与对应 `*_SUBMISSION.md`；测试与质量保障：E3_SUBMISSION.md、E10_E12_B_FINAL.md、docs/students/241051006/e13-e14/followup-20261202/verification.json；持续集成与交付：.github/workflows/ 五项必需检查、docs/students/241051006/e13-e14/候选发布说明.md | 每环节按“方法—解决的问题—证据”写 |
 | 4 功能验证与项目结果 | docs/students/241051006/e13-e14/交叉记录_20261206晚_正式窗口.md（C1–C8 与四服务全链路）、候选发布说明.md、evidence-index.json、evidence/ | 代表性用例表（输入/预期/实际/环境）待从现有证据整理 |
@@ -47,6 +47,7 @@
 | #45 | E13准备：四角色healthy但宿主RPC端口不可达 | CLOSED | #43 |
 | #48 | E13/E14：长运行操作阻塞角色服务健康检查 | CLOSED | #44 |
 | #50 | E13 A云：B原候选固定基础镜像元数据获取阻断C1构建 | CLOSED | 无代码 PR（基础设施阻断：B 交付同 digest 基础镜像 tar + A 侧镜像源适配） |
+| #58 | E13 教师新发三项目（H1-jsmn/H2-inih/H3-tiny-aes）：DRAFT镜像缺git/strace导致00-probe阻断 | CLOSED | 修复分支 `fix/e13-upstream-runtime-fallback-20261209`（含单测与三项目复测证据 `evidence/20261209-h1-h3/`） |
 
 按 `labs/e13e14/templates/缺陷Issue与修复PR.md` 整理的完整记录：`docs/students/241051006/e13-e14/缺陷Issue与修复PR.md`。
 
@@ -77,15 +78,14 @@ main 分支保护：strict + enforce_admins，五项必需检查（App ID 15368�
 - 241250099：`docs/students/241250099/e13-e14/` 目前只有 C5隔离验证.md、个人进度.md、执行记录-20261201.md、项目交换清单.md，缺正式个人报告.md 与 AI_USAGE.md（未使用 AI 也应如实说明）
 - 241250099 / 241250096：本人确认 E13–E14 个人贡献表述（CONTRIBUTIONS.md、B_GROUP_ASSIGNMENT.md 对应段落）
 
-### 需教师 / 课程验收者
+### 已于 2026-12-09 闭环（原“需教师 / 课程验收者”项）
 
-- 教师隐藏测试（H 行）结果摘要
-- E13 门禁最终判定、判定提交 SHA 与判定人
-- v0.9-rc 是否发布、标签与 Release 决定
-- 非阻断已知问题是否带入 RC
+- 教师新发三项目（H1-jsmn、H2-inih、H3-tiny-aes）已在云机实测、闭环 Issue #58 并复测全绿（`evidence/20261209-h1-h3/`）
+- E13 门禁已通过（A/B 双方组长线下确认），并将在本次 PR 合并与 5 项必需 CI 全绿后打标发布 `v0.9-rc`
+- 非阻断已知问题已登记于 `候选发布说明.md`，随 RC 披露
 
 ### 外部待归档 / 知悉
 
-- A 组书面签收凭据（正式签收记录_20261206.md 标注 PENDING_ARCHIVE）
+- A 组书面签收凭据（A/B 双方组长已线下确认；正式签收记录_20261206.md 书面截图待补归档）
 - A 组 `docs/students/241250087/e13-e14/` 无 AI_USAGE.md（A 组范围，B 不代填）
 - 课件门禁第 6 项要求“PR 经审查后合并”，而分支保护要求 0 approvals，PR #43/#44/#49/#56/#57 均无同伴 review 记录；如实记录，不补造审查

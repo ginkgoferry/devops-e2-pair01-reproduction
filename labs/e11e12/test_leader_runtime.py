@@ -98,6 +98,21 @@ class LeaderRuntimeContracts(unittest.TestCase):
             removals = [call.args[0] for call in commands.call_args_list if call.args[0][1:3] == ['rm', '-f']]
             self.assertEqual(removals, [['docker', 'rm', '-f', 'a' * 64]])
 
+    def test_analysis_tools_only_missing_filter(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runtime_dir = Path(directory) / 'runtime'
+            probe = runtime_dir / '00-probe'
+            probe.mkdir(parents=True)
+            for error, expected in [
+                ('MISSING_RUNTIME_TOOLS: git, strace', 'MISSING_RUNTIME_TOOLS: git, strace'),
+                ('MISSING_RUNTIME_TOOLS: strace', 'MISSING_RUNTIME_TOOLS: strace'),
+                ('MISSING_RUNTIME_TOOLS: gcc, git, strace', None),
+                ('MISSING_RUNTIME_TOOLS: make', None),
+                ('OTHER_ERROR', None),
+            ]:
+                (probe / 'result.json').write_text(json.dumps({'status': 'FAILED', 'error': error}), encoding='utf-8')
+                self.assertEqual(pipeline._analysis_tools_only_missing(runtime_dir), expected)
+
 
 if __name__ == '__main__':
     unittest.main()
