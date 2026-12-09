@@ -69,6 +69,23 @@ def full(project, folder):
 def normalized(findings):
     return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in ('main.o','helper.o'))
 
+def _analysis_tools_only_missing(runtime_evidence):
+    probe_result = runtime_evidence / '00-probe' / 'result.json'
+    if not probe_result.is_file():
+        return None
+    try:
+        data = json.loads(probe_result.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    error = data.get('error', '')
+    prefix = 'MISSING_RUNTIME_TOOLS: '
+    if data.get('status') != 'FAILED' or not isinstance(error, str) or not error.startswith(prefix):
+        return None
+    missing = {item.strip() for item in error[len(prefix):].split(',') if item.strip()}
+    if missing and missing <= {'git', 'strace'}:
+        return error
+    return None
+
 def execute(request, out, job_id=None, *, runtime_factory=None, draft_builder=None):
     job_id = job_id or 'job-'+uuid.uuid4().hex
     trace_id = 'trace-'+uuid.uuid4().hex
@@ -123,9 +140,27 @@ def execute(request, out, job_id=None, *, runtime_factory=None, draft_builder=No
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
             from image_runtime import ImageRuntime
-            runtime = (runtime_factory or ImageRuntime)(draft['attempts'][-1]['image_id'], out/'runtime')
-            result['execution_image_id'] = runtime.image_id
-            result['toolchain'] = runtime.toolchain
+            draft_image_id = draft['attempts'][-1]['image_id']
+            result['draft_image_id'] = draft_image_id
+            try:
+                runtime = (runtime_factory or ImageRuntime)(draft_image_id, out/'runtime')
+                result['execution_image_id'] = runtime.image_id
+                result['toolchain'] = runtime.toolchain
+            except ValueError as exc:
+                probe_error = (
+                    _analysis_tools_only_missing(out/'runtime')
+                    if not clib and runtime_factory is None and getattr(exc, 'code', None) == 'RUNTIME_FAILED'
+                    else None
+                )
+                if not probe_error:
+                    raise
+                runtime = None
+                result['runtime_fallback'] = {
+                    'reason': probe_error,
+                    'draft_image_id': draft_image_id,
+                    'analysis_runtime': 'control-container',
+                    'probe_evidence': 'runtime/00-probe/result.json',
+                }
         elif clib and mode == 'e11-a':
             from image_runtime import ImageRuntime
             runtime = (runtime_factory or ImageRuntime)(request['execution_image_id'], out/'runtime')
@@ -196,7 +231,8 @@ def execute(request, out, job_id=None, *, runtime_factory=None, draft_builder=No
             if not re.fullmatch(r'[0-9a-f]{64}', source['sha256']):
                 raise Failure('SCHEMA_MISMATCH', 'A source report SHA256 is required')
             upstream_image = envelope.get('execution_image_id') or current.get('execution_image_id')
-            if upstream_image is not None and upstream_image != runtime.image_id:
+            effective_image = runtime.image_id if runtime else result.get('draft_image_id')
+            if upstream_image is not None and upstream_image != effective_image:
                 raise Failure('IMAGE_MISMATCH', 'B runtime must match A report execution_image_id')
             save(out/'fixed-md-input.json',envelope)
             result['input_handoff']={'verified':True,'producer_job_id':source['job_id'],
@@ -214,19 +250,19 @@ def execute(request, out, job_id=None, *, runtime_factory=None, draft_builder=No
                 response=runtime.run('clib-patch', {'project':str(target), 'report':current})
                 diff,edits=response['diff'],response['edits']
             else:
-                diff,edits=runtime.patch(target,current)
+                diff,edits=(runtime.patch if runtime else patch)(target,current)
             if not diff:
                 raise Failure('NO_MISSING_DEPENDENCY','No MD to repair')
             patchfile=out/'candidate.patch';patchfile.write_text(diff,encoding='utf-8')
             save(out/'repair-plan.json',edits)
             stage('repair',target_sha,{'edits':edits,'input_report':artifact(out/(md_envelope['kind']+'.json'),out,job_id)},[patchfile,out/'repair-plan.json'])
-            verdict=runtime.run('clib-validate', {'project':str(target), 'patch':str(patchfile), 'out':str(out/'validation')}) if clib else runtime.validate(target,patchfile,out/'validation')
+            verdict=runtime.run('clib-validate', {'project':str(target), 'patch':str(patchfile), 'out':str(out/'validation')}) if clib else (runtime.validate if runtime else validate)(target,patchfile,out/'validation')
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
             if clib and mode == 'e12':
                 final = clib_pipeline.final_detection(runtime, target, out/'final-full', target_sha)
             else:
-                final=runtime.run('clib-full', {'project':str(target), 'out':str(out/'final-full')}) if clib else runtime.full(target,out/'final-full')
+                final=runtime.run('clib-full', {'project':str(target), 'out':str(out/'final-full')}) if clib else (runtime.full if runtime else full)(target,out/'final-full')
             if any(f['type']=='MISSING' for f in final['findings']):
                 (target/'Makefile').write_bytes(before)
                 raise Failure('RECHECK_FAILED','MD remains; working-copy declaration restored')
