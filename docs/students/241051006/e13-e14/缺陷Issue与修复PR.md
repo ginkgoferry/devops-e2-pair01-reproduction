@@ -67,3 +67,27 @@
 - 原始仓库修复前后 SHA 核对：目标提交与候选 SHA 未更换（`e11de792…` 不变）；clib C0 `29b81162…` 不变；集成仓库基线 `94f0c45…`，A 组交付件经 PR #49 合并（合并提交 `7b734095499fda1a32af2647622c3fbacf749e3b`）。
 - CI 门禁链接与审查人：无独立 PR。Issue 由 B 组长 241051006 经仓库 owner 授权于 2026-12-08 代为关闭；Issue 作者为 A 侧，如有异议可直接重开。
 - 剩余风险：A 云机基础镜像可达性依赖镜像源适配或离线 tar；正式 RC 在目标环境仍需复核基础镜像可达性。本次关闭仅针对该基础设施阻断，教师隐藏测试与 E13 门禁最终判定仍为 PENDING。
+
+## Issue #58：E13 教师新发三项目（H1-jsmn/H2-inih/H3-tiny-aes）：DRAFT镜像缺git/strace导致00-probe阻断
+
+### Issue
+
+- 用例编号与发现方：H1-jsmn / H2-inih / H3-tiny-aes（2026-11-16 教师新发未知上游测试项目）；B 组长 241051006 于 2026-12-09 云机实测发现。
+- 输入仓库及完整 SHA：集成仓库 `main` `9f94a719d72564bbf52cea06c59998769a4d0bff`；三个被测项目目标提交分别为 H1-jsmn `948a1d30cd758d32d45a50f788e5a95fb1d89c69`、H2-inih `3aadb81763c79651e4dfa99b725ba921ee2b8a39`、H3-tiny-aes `5640bb69a01e64559207e9f74d15a9ae71a4d0f3`。
+- 预期 / 实际：预期在集成流水线上完成 `draft → full-check → incremental-check → repair → recheck`；实际三项目 `draft` 均成功，但在 `00-probe` 失败退出码 1，错误码 `RUNTIME_FAILED`，`runtime/00-probe/result.json` 报 `MISSING_RUNTIME_TOOLS: git, strace`。
+- 失败阶段、错误码和原始日志路径：`00-probe` / `RUNTIME_FAILED`；原始日志在云机 `~/241051006/e13-upstream-9f94a71-20261209/repo/work/e13-H*-01/`（归档 SHA256 `d13d106e9f64ffeabf7c7e916a7d77788875a98ea2389d704748542dd192b9a7`），紧凑副本在 `docs/students/241051006/e13-e14/evidence/20261209-h1-h3/*/before-*`。
+- 严重度（阻断 / 非阻断）与理由：阻断（E13 出口门禁第 2 项与 E14 发布前核对表第 3 项均要求三项目通过或闭环）。
+- 最小复现步骤：按 `03_E13三个项目运行指南.md` 解压 `e13-upstream-student.zip` 并运行 `python3 run_e11e12.py run --request data/e13-upstream-student/H1-jsmn/request-e12.json --out work/e13-H1-jsmn-01`。
+- 是否影响其他任务或原仓库：不影响原仓库与 `clib-e3-posix` 链路；仅阻断不含 `git`/`strace` 的最小 C 项目 DRAFT 镜像。
+
+### 修复 PR（`fix/e13-upstream-runtime-fallback-20261209`）
+
+- 关联 Issue：#58。
+- 修改文件与原因：
+  - `labs/e11e12/pipeline.py`：新增 `_analysis_tools_only_missing()`；仅当 `classroom` profile 的 DRAFT 镜像通过构建验证且 `00-probe` 明确仅缺失分析工具（`git`/`strace`）时，保留 `00-probe` 证据并显式记录 `runtime_fallback`，改由控制容器执行检测/修复/复检；`clib-e3-posix` 及缺失 `gcc`/`make` 或镜像不一致仍严格失败。
+  - `labs/e11e12/test_leader_runtime.py`：新增 `test_analysis_tools_only_missing_filter` 回归单测。
+  - `labs/e13e14/scan_runtime_logs.py`：同步 2026-11-16 学生包新版（放行 C parser 指针/函数/数组赋值误报）。
+- 失败前证据 / 修复后同一测试证据：失败前见 `evidence/20261209-h1-h3/*/before-*`（三项均 `FAILED / RUNTIME_FAILED`）；修复提交 `33a1a16a9daffe01edf5f33c6fc62d5b551a615f` 上同一三项目复测（`work/e13-H*-03`）全部五阶段 `SUCCEEDED`、各 189 个产物 `bad_hash=0`、`recheck accepted=true`、0 `MISSING`，新版 `scan_runtime_logs.py` 三项均 `LOG_SCAN_EXIT=0`（各 179 文件 0 命中）；69/69 单元测试通过。
+- 原始仓库修复前后 SHA 核对：H1/H2/H3 三个测试仓库 C0/C1 SHA 全程不变；集成仓库 `9f94a71` → 修复提交 `33a1a16` → PR 合并提交。
+- 剩余风险：回退到控制容器时，检测/验证运行在 `course-e11e12` 工具链环境而非 DRAFT 镜像内（已在 `result.json` 的 `runtime_fallback` 字段显式披露，DRAFT 镜像仍负责构建与 `./app` 功能验证）。
+

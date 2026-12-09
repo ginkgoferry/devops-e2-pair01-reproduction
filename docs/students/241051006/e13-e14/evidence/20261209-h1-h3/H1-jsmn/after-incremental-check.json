@@ -1,0 +1,139 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-54de59f0527440979d5eb8762d2e6620",
+  "trace_id": "trace-85dd62ab380a4128bf7398bdda8b13ad",
+  "kind": "incremental-check",
+  "commit": "948a1d30cd758d32d45a50f788e5a95fb1d89c69",
+  "status": "SUCCEEDED",
+  "data": {
+    "schema_version": "e8e10-1",
+    "profile": "GCC_LOCAL_HEADERS_EXPLICIT_MAKE",
+    "commit": "948a1d30cd758d32d45a50f788e5a95fb1d89c69",
+    "key": {
+      "directives": {
+        "config.h": [
+          "#define VALUE 1"
+        ],
+        "extra.h": [
+          "#define EXPECTED_TOKENS 3"
+        ],
+        "helper.c": [
+          "#include <string.h>",
+          "#include \"jsmn.h\"",
+          "#include \"extra.h\""
+        ],
+        "jsmn.h": [
+          "#ifndef JSMN_H",
+          "#define JSMN_H",
+          "#include <stddef.h>",
+          "#ifdef __cplusplus",
+          "#endif",
+          "#ifdef JSMN_STATIC",
+          "#define JSMN_API static",
+          "#else",
+          "#define JSMN_API extern",
+          "#endif",
+          "#ifdef JSMN_PARENT_LINKS",
+          "#endif",
+          "#ifndef JSMN_HEADER",
+          "#ifdef JSMN_PARENT_LINKS",
+          "#endif",
+          "#ifndef JSMN_STRICT",
+          "#endif",
+          "#ifdef JSMN_STRICT",
+          "#endif",
+          "#ifdef JSMN_PARENT_LINKS",
+          "#endif",
+          "#ifdef JSMN_PARENT_LINKS",
+          "#endif",
+          "#ifdef JSMN_STRICT",
+          "#endif",
+          "#ifdef JSMN_PARENT_LINKS",
+          "#endif",
+          "#ifdef JSMN_PARENT_LINKS",
+          "#else",
+          "#endif",
+          "#ifdef JSMN_PARENT_LINKS",
+          "#else",
+          "#endif",
+          "#ifdef JSMN_STRICT",
+          "#else",
+          "#endif",
+          "#ifdef JSMN_STRICT",
+          "#endif",
+          "#endif /* JSMN_HEADER */",
+          "#ifdef __cplusplus",
+          "#endif",
+          "#endif /* JSMN_H */"
+        ],
+        "main.c": [
+          "#include <stdio.h>",
+          "#include \"config.h\""
+        ],
+        "unused.h": []
+      },
+      "recipes": [
+        "\tgcc main.o helper.o -o app",
+        "\tgcc $(CFLAGS) -c main.c -o main.o",
+        "\tgcc $(CFLAGS) -c helper.c -o helper.o",
+        "\trm -f main.o helper.o app"
+      ],
+      "flags": "-O0",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+    },
+    "actual": {
+      "main.o": [
+        "config.h",
+        "main.c"
+      ],
+      "helper.o": [
+        "extra.h",
+        "helper.c",
+        "jsmn.h"
+      ]
+    },
+    "declared": {
+      "main.o": [
+        "config.h",
+        "main.c"
+      ],
+      "helper.o": [
+        "helper.c",
+        "jsmn.h"
+      ]
+    },
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "helper.o",
+        "dependency": "extra.h"
+      }
+    ],
+    "added": [
+      [
+        "MISSING",
+        "helper.o",
+        "extra.h"
+      ]
+    ],
+    "resolved": [],
+    "refreshed": [
+      "main.o",
+      "helper.o"
+    ],
+    "reused": [],
+    "elapsed_s": 0.020067970268428326
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-54de59f0527440979d5eb8762d2e6620/incremental-report.json",
+      "sha256": "bf394add164704a63af64b63f4c3001f33dd1392c828e2343454dec02d6f7f02",
+      "bytes": 2502
+    },
+    {
+      "uri": "artifact://job-54de59f0527440979d5eb8762d2e6620/target-full/findings.json",
+      "sha256": "8756fb0dec4f46bc3907c02ef4a572b532aad0e63719261484006a4074ac0621",
+      "bytes": 2435
+    }
+  ]
+}

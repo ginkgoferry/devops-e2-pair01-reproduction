@@ -1,0 +1,4 @@
+{
+  "status": "FAILED",
+  "error": "MISSING_RUNTIME_TOOLS: git, strace"
+}

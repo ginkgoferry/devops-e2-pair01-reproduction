@@ -1,0 +1,214 @@
+{
+  "created_at": "2026-12-09T20:07:00+08:00",
+  "before_commit": "9f94a719d72564bbf52cea06c59998769a4d0bff",
+  "fix_commit": "33a1a16a9daffe01edf5f33c6fc62d5b551a615f",
+  "issue": "#58",
+  "server_archive": "~/241051006/e13-upstream-9f94a71-20261209/e13-upstream-H1-H3-work-20261209.tar.gz",
+  "files": [
+    {
+      "path": "H1-jsmn/UPSTREAM.md",
+      "sha256": "8a6f420be5af0e8e26322a722f1dbb73f03d7c12e2e9e4b5bc981ee4ee58da4e",
+      "bytes": 347
+    },
+    {
+      "path": "H1-jsmn/after-candidate.patch",
+      "sha256": "8598e9b539354b5b628a6d992932cf1602c8acf6c75e75af3a73ba32f3fe51ba",
+      "bytes": 261
+    },
+    {
+      "path": "H1-jsmn/after-exit.txt",
+      "sha256": "c661abc5dc45e3cb7dba9d01d34b10baf4eeacb250edfb2f8b8d591559ac1cb4",
+      "bytes": 18
+    },
+    {
+      "path": "H1-jsmn/after-incremental-check.json",
+      "sha256": "fabc69c1120dc260b6e3210f4827fe0b00489de93364ad9380436cf59d128c16",
+      "bytes": 3437
+    },
+    {
+      "path": "H1-jsmn/after-logscan.txt",
+      "sha256": "13a8bfef55b4d8858d65688370c5d5a293713dad7b1d75209bfef6fbfeb52607",
+      "bytes": 49
+    },
+    {
+      "path": "H1-jsmn/after-recheck.json",
+      "sha256": "a921c5f4852c0ca10f3cc5a3476d5972d54905e3cc637f5a19faee3e895ab3f7",
+      "bytes": 1164
+    },
+    {
+      "path": "H1-jsmn/after-repair.json",
+      "sha256": "803b28bfe16957f1a125a2e0a95c9806b7f14ea91e9bd86ef7e6f5e93930c2c1",
+      "bytes": 1020
+    },
+    {
+      "path": "H1-jsmn/after-result.json",
+      "sha256": "dc4a33f5832a3e096d02ac9be99091eacff12d0c965f0cb2507de6a568e3b79a",
+      "bytes": 41208
+    },
+    {
+      "path": "H1-jsmn/after-validation.json",
+      "sha256": "0aedd844e45d87669ff3c7ad42fcb15414453a14882df2fa6335997367390c37",
+      "bytes": 223
+    },
+    {
+      "path": "H1-jsmn/before-exit.txt",
+      "sha256": "3c1ed0d90fb99f50b052626a0454db9cd26b28757645565a108c0ac144bd905e",
+      "bytes": 15
+    },
+    {
+      "path": "H1-jsmn/before-probe-result.json",
+      "sha256": "571834c1396d2e8053055f16f8d3db7f339b2314e438082c38fc9c5379d312fd",
+      "bytes": 74
+    },
+    {
+      "path": "H1-jsmn/before-result.json",
+      "sha256": "40b738c36c59c31281dddd0b958efa6f6a6dc6c6b8cca113a8f4cf71d28c9473",
+      "bytes": 14370
+    },
+    {
+      "path": "H1-jsmn/request-e12.json",
+      "sha256": "9377e7663925d2490a7ea2f7d5733fc14438f774c7ce30a64093456944c4fb09",
+      "bytes": 321
+    },
+    {
+      "path": "H2-inih/UPSTREAM.md",
+      "sha256": "15632b15f9d53bccc5d7ac80dac00cfcfc9f6434c482cdf3a5d9802d214dc249",
+      "bytes": 427
+    },
+    {
+      "path": "H2-inih/after-candidate.patch",
+      "sha256": "2c9db75d9a84e3271257c94bae1fa67dd007c455d1db920c2d94b0ae92b5b4ac",
+      "bytes": 289
+    },
+    {
+      "path": "H2-inih/after-exit.txt",
+      "sha256": "bcf75b1fdc3bb31295b3b110b3fb9588d5b183d02c3202b55ab10144b2653bbc",
+      "bytes": 18
+    },
+    {
+      "path": "H2-inih/after-incremental-check.json",
+      "sha256": "df3e1fe21c96873597478dee68331b3b12798727ae0d8125031b6eb483daa5fb",
+      "bytes": 6924
+    },
+    {
+      "path": "H2-inih/after-logscan.txt",
+      "sha256": "13a8bfef55b4d8858d65688370c5d5a293713dad7b1d75209bfef6fbfeb52607",
+      "bytes": 49
+    },
+    {
+      "path": "H2-inih/after-recheck.json",
+      "sha256": "f5100eb64745e75f244862d3809ee855c4022a28ef02f5a7961e413a1c408dd1",
+      "bytes": 1589
+    },
+    {
+      "path": "H2-inih/after-repair.json",
+      "sha256": "70aae3b4aedc0a0527fe42ab34b7f2d282b99fb2cc70735c4d5e5ba9a667b807",
+      "bytes": 1018
+    },
+    {
+      "path": "H2-inih/after-result.json",
+      "sha256": "9e4694bfb03c8da3b11dfeb74e4695058b332be233f3f3dcfb931affb0ec6f02",
+      "bytes": 41204
+    },
+    {
+      "path": "H2-inih/after-validation.json",
+      "sha256": "0aedd844e45d87669ff3c7ad42fcb15414453a14882df2fa6335997367390c37",
+      "bytes": 223
+    },
+    {
+      "path": "H2-inih/before-exit.txt",
+      "sha256": "beb641307e4470e4315e617dfde1ab544d0393fc6626db0dfbe9148e18350cf3",
+      "bytes": 15
+    },
+    {
+      "path": "H2-inih/before-probe-result.json",
+      "sha256": "571834c1396d2e8053055f16f8d3db7f339b2314e438082c38fc9c5379d312fd",
+      "bytes": 74
+    },
+    {
+      "path": "H2-inih/before-result.json",
+      "sha256": "3d71b039cfdeadd5cbc9fe738414a2ecee379f0483973159889835fec85d193a",
+      "bytes": 14367
+    },
+    {
+      "path": "H2-inih/request-e12.json",
+      "sha256": "86a0687178f486f697ddab8415393526c0f5f198505c51c2c95f00f609503d9d",
+      "bytes": 321
+    },
+    {
+      "path": "H3-tiny-aes/UPSTREAM.md",
+      "sha256": "775a3bacabd697eff104c95c45833f3dcebc9c5a77daf5fb9a329cc20217dc66",
+      "bytes": 431
+    },
+    {
+      "path": "H3-tiny-aes/after-candidate.patch",
+      "sha256": "ccd510fc4ebbd03405bf0f0e73c1624e9d5a88480de0820aebe8f781e41773b5",
+      "bytes": 259
+    },
+    {
+      "path": "H3-tiny-aes/after-exit.txt",
+      "sha256": "ffdd37dc607f90413801ccb086dbc6d7fe1502d1bc76179710d952e1cc45f6b8",
+      "bytes": 22
+    },
+    {
+      "path": "H3-tiny-aes/after-incremental-check.json",
+      "sha256": "13171a1350d443a8ac17ad4aad03b4c25f1eed971206706e7f83266452f2544a",
+      "bytes": 5408
+    },
+    {
+      "path": "H3-tiny-aes/after-logscan.txt",
+      "sha256": "13a8bfef55b4d8858d65688370c5d5a293713dad7b1d75209bfef6fbfeb52607",
+      "bytes": 49
+    },
+    {
+      "path": "H3-tiny-aes/after-recheck.json",
+      "sha256": "8b104799b3fdb8feef191deb697fe94f1728c0f5d56a078a6e183c33fdea7cc5",
+      "bytes": 1164
+    },
+    {
+      "path": "H3-tiny-aes/after-repair.json",
+      "sha256": "28bd8e25abb9906afb02a39f131d290ac61f062cf218fd94cf435cad6c08e3bb",
+      "bytes": 1020
+    },
+    {
+      "path": "H3-tiny-aes/after-result.json",
+      "sha256": "b024decfc9486368045e4314b62031ce77cbec698186acce0d2de7e74b8a966d",
+      "bytes": 41208
+    },
+    {
+      "path": "H3-tiny-aes/after-validation.json",
+      "sha256": "0aedd844e45d87669ff3c7ad42fcb15414453a14882df2fa6335997367390c37",
+      "bytes": 223
+    },
+    {
+      "path": "H3-tiny-aes/before-exit.txt",
+      "sha256": "80badf3a088db2d266cbbaa0127f5fbaa5188f8ff7f812619db7f8901729a50c",
+      "bytes": 19
+    },
+    {
+      "path": "H3-tiny-aes/before-probe-result.json",
+      "sha256": "571834c1396d2e8053055f16f8d3db7f339b2314e438082c38fc9c5379d312fd",
+      "bytes": 74
+    },
+    {
+      "path": "H3-tiny-aes/before-result.json",
+      "sha256": "2d6737b5188537e1c32b3c8d21821a95643fc99d2231bf9e985b553ce8d66fe2",
+      "bytes": 14370
+    },
+    {
+      "path": "H3-tiny-aes/request-e12.json",
+      "sha256": "7ae23ad1461630e55c67e58ebc780612dea82d53e38ab4ea4982699ce7cbd7fd",
+      "bytes": 329
+    },
+    {
+      "path": "archive.sha256",
+      "sha256": "9444c059b9cd071c8799232bbedd0f9bd904f7da2cb000d7c0dadb78a79827c7",
+      "bytes": 106
+    },
+    {
+      "path": "unit-tests-after-fix.log",
+      "sha256": "da7e6f8b60321c43ec6cd057c1081daa7c2086181b9571f8ab0ae539b056e2dc",
+      "bytes": 14765
+    }
+  ]
+}
