@@ -73,10 +73,10 @@ main 分支保护：strict + enforce_admins，五项必需检查（App ID 15368�
 - 顶层 AI_USAGE.md 的 E13–E14 汇总（本次已补）
 - 提交打包；仓库变更后重建 ZIP 并全项自校验
 
-### 需成员本人补（组长不代填）
+### 已于 2026-12-10 补齐（原“需成员本人补”项）
 
-- 241250099：`docs/students/241250099/e13-e14/` 目前只有 C5隔离验证.md、个人进度.md、执行记录-20261201.md、项目交换清单.md，缺正式个人报告.md 与 AI_USAGE.md（未使用 AI 也应如实说明）
-- 241250099 / 241250096：本人确认 E13–E14 个人贡献表述（CONTRIBUTIONS.md、B_GROUP_ASSIGNMENT.md 对应段落）
+- 241250099：本人已通过提交 `c473643` 补齐 `docs/students/241250099/e13-e14/个人报告.md`、`AI_USAGE.md` 及 `CONTRIBUTIONS.md` 个人贡献补记（核对 `B_GROUP_ASSIGNMENT.md` 无误）
+- 241250096：本人已通过提交 `593b678` 在 `CONTRIBUTIONS.md` 完成 E13–E14 个人贡献及全部个人记录确认
 
 ### 已于 2026-12-09 闭环（原“需教师 / 课程验收者”项）
 
